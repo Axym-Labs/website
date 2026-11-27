@@ -318,22 +318,27 @@ def _ema(y, a=0.6):
 
 
 def prepretraining_card(fig):
-    """All 54 downstream training-loss curves of the post's run (6 curricula x
-    3 seeds): synthetic initialization (violet), random initialization (grey),
-    natural-text warmup (ink). Log step axis, loss zoomed to 5.35-8.4,
-    exponential moving average 0.6 as in TensorBoard's default smoothing."""
+    """Downstream training loss of each prepretrained run minus random
+    initialization on the same seed and batches, averaged over the three
+    seeds of each of the six curricula of the update's run: synthetic prepretraining (violet) stays at the
+    zero line (grey), natural-text prepretraining (ink) stays below it. Log step
+    axis, exponential moving average 0.6 as in TensorBoard's default smoothing."""
     d = load("prepretraining-not-ready-yet")["curves"]
     ax = _card_axes(fig)
-    style = {"scratch": (GREY, 2.6, 0.9), "nlp_prepretraining": (INK, 1.8, 0.92), "transferred": (BRAND, 3.4, 0.95)}
-    for variant in ("scratch", "nlp_prepretraining", "transferred"):
-        for c in d:
-            if c["variant"] != variant:
-                continue
-            col, lw, a = style[variant]
-            ax.plot(np.log(c["step"]), _ema(np.array(c["loss"])), color=col, lw=lw, alpha=a,
+    base = {(c["task"], c["seed"]): np.array(c["loss"]) for c in d if c["variant"] == "scratch"}
+    steps = np.array(next(c["step"] for c in d if c["variant"] == "scratch"))
+    ax.axhline(0.0, color=GREY, lw=2.6, alpha=0.9)
+    style = {"nlp_prepretraining": (INK, 2.2, 0.9), "transferred": (BRAND, 3.2, 0.95)}
+    tasks = sorted({c["task"] for c in d})
+    for variant in ("nlp_prepretraining", "transferred"):
+        col, lw, a = style[variant]
+        for task in tasks:
+            diffs = [np.array(c["loss"]) - base[(task, c["seed"])] for c in d
+                     if c["variant"] == variant and c["task"] == task]
+            ax.plot(np.log(steps), _ema(np.mean(diffs, axis=0)), color=col, lw=lw, alpha=a,
                     solid_capstyle="round", solid_joinstyle="round")
     ax.set_xlim(np.log(60), np.log(1760))
-    ax.set_ylim(5.35, 8.4)
+    ax.set_ylim(-0.4, 0.12)
 
 
 def irregular_parameter_sharing_card(fig):

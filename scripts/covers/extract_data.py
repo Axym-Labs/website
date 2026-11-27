@@ -44,9 +44,9 @@ def _r(values, digits=4):
 
 
 def prepretraining() -> None:
-    """Downstream training-loss curves of the 12k-context Pythia-410M proxy run
+    """Downstream training-loss curves of the 12k-context Qwen3-0.6B proxy run
     behind "Prepretraining is not ready yet" (6 curricula x 3 seeds x 3 inits)."""
-    run = WS / "pptrain/internal/runs/paper_proxy_pythia410m_12k_20260703_1552/replication_results.json"
+    run = WS / "pptrain/internal/runs/paper_proxy_qwen06b_adamw_ckpt_liger_12k_20261117_1609/replication_results.json"
     d = json.loads(run.read_text())
     curves = []
     for task, block in d["tasks"].items():

@@ -1,9 +1,10 @@
 """Figures for the research update "Prepretraining is not ready yet".
 
-Data: the three-seed Pythia-410M proxy run of pptrain,
+Data: the three-seed Qwen3-0.6B proxy run of pptrain,
   $PPTRAIN_RUN/replication_results.json
-(default: ~/main/workspace/pptrain/internal/runs/paper_proxy_pythia410m_12k_20260703_1552).
-Every plotted value is read from that file; nothing is smoothed or interpolated.
+(default: ~/main/workspace/pptrain/internal/runs/paper_proxy_qwen06b_adamw_ckpt_liger_12k_20261117_1609).
+Every plotted value is read from that file; nothing is smoothed or interpolated. All three
+initializations of a seed see the same downstream batches, so per-seed differences are paired.
 
 Run from the repository root:  python3 scripts/figures/prepretraining_figures.py
 """
@@ -23,7 +24,7 @@ SLUG = "prepretraining-not-ready-yet"
 RUN = Path(
     os.environ.get(
         "PPTRAIN_RUN",
-        Path.home() / "main/workspace/pptrain/internal/runs/paper_proxy_pythia410m_12k_20260703_1552",
+        Path.home() / "main/workspace/pptrain/internal/runs/paper_proxy_qwen06b_adamw_ckpt_liger_12k_20261117_1609",
     )
 )
 
@@ -35,12 +36,12 @@ TASKS = [
     ("dyck", "Dyck"),
     ("summarization", "Summarization"),
 ]
-# (key in replication_results.json, label, color, linestyle, z-order)
-CONDITIONS = [
-    ("scratch", "Random init", st.BASELINE, "-", 2),
-    ("nlp_prepretraining", "Text warmup", st.BASELINE_DARK, (0, (4, 2)), 3),
-    ("transferred", "Synthetic init", st.METHOD, "-", 4),
+# (variant key, label, color, linestyle)
+WARM_STARTS = [
+    ("transferred", "Synthetic prepretraining", st.METHOD, "-"),
+    ("nlp_prepretraining", "Natural-text prepretraining", st.BASELINE_DARK, (0, (4, 2))),
 ]
+SIZES = {"font.size": 10, "axes.labelsize": 10, "axes.titlesize": 10.5, "xtick.labelsize": 9, "ytick.labelsize": 9, "legend.fontsize": 10}
 
 
 def load() -> dict:
@@ -48,106 +49,77 @@ def load() -> dict:
         return json.load(fh)["tasks"]
 
 
-def train_curves(task: dict, variant: str) -> tuple[np.ndarray, np.ndarray]:
-    """Logged downstream training loss (every 10 steps), one row per seed."""
-    rows, steps = [], None
-    for seed_run in task["seed_runs"]:
-        log = [e for e in seed_run["variants"][variant]["log_history"] if "loss" in e]
-        s = np.array([e["step"] for e in log])
-        if steps is None:
-            steps = s
-        assert np.array_equal(steps, s), "seeds logged at different steps"
-        rows.append([e["loss"] for e in log])
-    return steps, np.array(rows)
+def train_loss(seed_run: dict, variant: str) -> tuple[np.ndarray, np.ndarray]:
+    log = [e for e in seed_run["variants"][variant]["log_history"] if "loss" in e]
+    return np.array([e["step"] for e in log]), np.array([e["loss"] for e in log])
 
 
-def final_eval(task: dict, variant: str) -> np.ndarray:
-    return np.array([s["variants"][variant]["metrics"]["eval_loss"] for s in task["seed_runs"]])
-
-
-def loss_curves(tasks: dict) -> None:
-    fig, axes = plt.subplots(2, 3, figsize=(7.2, 4.6), sharex=True)
+def loss_differences(tasks: dict) -> None:
+    """Downstream training loss of each warm start minus random init on the same seed."""
+    fig, axes = plt.subplots(2, 3, figsize=(6.4, 4.3), sharex=True, sharey=True)
     for ax, (key, label) in zip(axes.flat, TASKS):
-        lows = []
-        for variant, _name, color, ls, z in CONDITIONS:
-            steps, rows = train_curves(tasks[key], variant)
-            mean = rows.mean(axis=0)
-            ax.fill_between(steps, rows.min(axis=0), rows.max(axis=0), color=color, alpha=0.18, lw=0, zorder=z)
-            ax.plot(steps, mean, color=color, ls=ls, lw=1.5 if variant == "transferred" else 1.3, zorder=z + 1)
-            lows.append(rows.min())
-        lo = min(lows)
-        bottom = np.floor((lo - 0.15) * 2) / 2
-        ax.set_ylim(bottom, bottom + 3.0)  # same 3-nat span in every panel
+        for variant, _name, color, ls in WARM_STARTS:
+            rows, steps = [], None
+            for seed_run in tasks[key]["seed_runs"]:
+                s, base = train_loss(seed_run, "scratch")
+                s2, loss = train_loss(seed_run, variant)
+                assert np.array_equal(s, s2)
+                steps = s
+                rows.append(loss - base)
+            rows = np.array(rows)
+            ax.fill_between(steps, rows.min(axis=0), rows.max(axis=0), color=color, alpha=0.16, lw=0)
+            ax.plot(steps, rows.mean(axis=0), color=color, ls=ls, lw=1.3)
+        ax.axhline(0, color=st.INK, lw=0.7, zorder=1)
+        ax.set_title(label)
         ax.set_xlim(0, 1764)
         ax.set_xticks([0, 500, 1000, 1500])
-        ax.text(0.97, 0.95, label, transform=ax.transAxes, ha="right", va="top", fontsize=9.5, fontweight="bold")
-    for ax in axes[:, 0]:
-        ax.set_ylabel("Training loss (nats)")
+        ax.set_yticks([-0.4, -0.2, 0.0, 0.2])
+        ax.set_ylim(-0.5, 0.2)
+    fig.supylabel("Training loss minus random init (nats)", fontsize=10, x=0.01)
     for ax in axes[1]:
         ax.set_xlabel("Downstream step")
-    handles = [Line2D([], [], color=c, ls=ls, lw=1.6) for _k, _n, c, ls, _z in CONDITIONS]
-    fig.legend(handles, [n for _k, n, *_ in CONDITIONS], loc="upper left", ncol=3, bbox_to_anchor=(0.06, 1.035),
-               handlelength=2.2, columnspacing=1.8)
-    fig.tight_layout(rect=(0, 0, 1, 0.965), h_pad=1.2, w_pad=1.0)
-    st.save(fig, SLUG, "loss-curves")
+    handles = [Line2D([], [], color=c, ls=ls, lw=1.4) for _k, _n, c, ls in WARM_STARTS]
+    fig.legend(handles, [n for _k, n, *_ in WARM_STARTS], loc="lower center", ncol=2,
+               bbox_to_anchor=(0.5, 0.985), handlelength=2.4, columnspacing=2.0)
+    fig.tight_layout(h_pad=1.0, w_pad=0.8)
+    st.save(fig, SLUG, "loss-differences")
 
 
-def transfer_gaps(tasks: dict) -> None:
-    """Percentage gaps in final evaluation loss as stored by the run (per seed, and their mean)."""
-    fig, ax = plt.subplots(figsize=(6.4, 3.0))
+def perplexity_changes(tasks: dict) -> None:
+    """Relative change of final evaluation perplexity from synthetic prepretraining."""
+    fig, ax = plt.subplots(figsize=(6.2, 3.0))
     refs = [
-        ("transfer_gap_percent", "vs. random init", st.METHOD, -0.16),
-        ("compute_matched_gap_percent", "vs. text warmup", st.SECONDARY, 0.16),
+        ("scratch", "vs. random init", st.METHOD, -0.16),
+        ("nlp_prepretraining", "vs. natural-text prepretraining", st.BASELINE_DARK, 0.16),
     ]
     for i, (key, _label) in enumerate(TASKS):
-        metrics = tasks[key]["metrics"]
-        for metric, _name, color, dy in refs:
-            per_seed = np.array(metrics[metric]["values"])
+        runs = tasks[key]["seed_runs"]
+        synthetic = np.array([r["variants"]["transferred"]["metrics"]["eval_loss"] for r in runs])
+        for ref, _name, color, dy in refs:
+            reference = np.array([r["variants"][ref]["metrics"]["eval_loss"] for r in runs])
+            change = 100.0 * (np.exp(synthetic - reference) - 1.0)
             y = i + dy
-            ax.plot([per_seed.min(), per_seed.max()], [y, y], color=color, lw=1.0, alpha=0.45, zorder=2)
-            ax.scatter(per_seed, [y] * len(per_seed), s=13, facecolor="white", edgecolor=color, lw=0.9, zorder=3)
-            ax.scatter([metrics[metric]["mean"]], [y], s=44, color=color, zorder=4)
-    ax.axvline(0, color=st.INK, lw=0.8, zorder=1)
+            ax.plot([change.min(), change.max()], [y, y], color=color, lw=1.0, alpha=0.45, zorder=2)
+            ax.scatter(change, [y] * len(change), s=12, facecolor="white", edgecolor=color, lw=0.9, zorder=3)
+            ax.scatter([change.mean()], [y], s=36, color=color, zorder=4)
+    ax.axvline(0, color=st.INK, lw=0.7, zorder=1)
     ax.set_yticks(range(len(TASKS)), [label for _k, label in TASKS])
     ax.set_ylim(len(TASKS) - 0.5, -0.5)
     ax.grid(axis="y", visible=False)
-    ax.set_xlim(-34, 4)
-    ax.set_xlabel("Lower final evaluation loss with synthetic init (%)")
-    handles = [Line2D([], [], marker="o", ls="", color=c, ms=6) for _r, _n, c, _d in refs]
+    ax.set_xlabel("Change in final perplexity from synthetic prepretraining (%)")
+    handles = [Line2D([], [], marker="o", ls="", color=c, ms=5) for _r, _n, c, _d in refs]
     ax.legend(handles, [n for _r, n, _c, _d in refs], loc="lower left", bbox_to_anchor=(0.0, 1.0), ncol=2,
               handletextpad=0.3, columnspacing=1.6)
     fig.tight_layout()
-    st.save(fig, SLUG, "transfer-gaps")
-
-
-def effective_rank(tasks: dict) -> None:
-    fig, ax = plt.subplots(figsize=(6.4, 3.0))
-    offsets = {"scratch": -0.2, "nlp_prepretraining": 0.0, "transferred": 0.2}
-    for i, (key, _label) in enumerate(TASKS):
-        runs = tasks[key]["seed_runs"]
-        for variant, _name, color, _ls, z in CONDITIONS:
-            vals = np.array([r["diagnostics"]["activation_effective_rank"][variant] for r in runs])
-            y = i + offsets[variant]
-            ax.scatter(vals, [y] * len(vals), s=12, facecolor="white", edgecolor=color, lw=0.9, zorder=z)
-            ax.scatter([vals.mean()], [y], s=40, color=color, zorder=z + 1)
-    ax.set_yticks(range(len(TASKS)), [label for _k, label in TASKS])
-    ax.set_ylim(len(TASKS) - 0.5, -0.5)
-    ax.grid(axis="y", visible=False)
-    ax.set_xlim(0, None)
-    ax.set_xlabel("Effective rank of middle-layer activations")
-    handles = [Line2D([], [], marker="o", ls="", color=c, ms=6) for _k, _n, c, _ls, _z in CONDITIONS]
-    ax.legend(handles, [n for _k, n, *_ in CONDITIONS], loc="lower left", bbox_to_anchor=(0.0, 1.0), ncol=3,
-              handletextpad=0.3, columnspacing=1.6)
-    fig.tight_layout()
-    st.save(fig, SLUG, "effective-rank")
+    st.save(fig, SLUG, "perplexity-changes")
 
 
 def main() -> None:
     st.apply()
+    plt.rcParams.update(SIZES)
     tasks = load()
-    loss_curves(tasks)
-    transfer_gaps(tasks)
-    effective_rank(tasks)
+    loss_differences(tasks)
+    perplexity_changes(tasks)
 
 
 if __name__ == "__main__":

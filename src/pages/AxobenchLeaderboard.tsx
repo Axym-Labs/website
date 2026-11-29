@@ -46,7 +46,8 @@ function bars(split: Split, key: FidelityKey, scale: Scale): Bar[] {
   const out: Bar[] = shown(split).map((m) => ({ id: m.id, name: m.name, color: m.color, value: m[split]![scale][key], detail: detail(m) }));
   if (scale === "absolute") {
     if (key !== "mean_f1") out.push({ id: "trivial", name: TRIVIAL.name, color: "", value: TRIVIAL[split][key], reference: "trivial", detail: "Predicts each trace's mean voltage" });
-    out.push({ id: "ceiling", name: CEILING.name, color: "", value: CEILING[key], reference: "ceiling", detail: "NEURON re-run at half its time step, mean over the eleven Allen cells" });
+    out.push({ id: "ceiling", name: CEILING.name, color: "", value: CEILING[split][key], reference: "ceiling",
+      detail: `NEURON re-run at half its time step, mean over the ${split === "training" ? "eleven Allen training-set" : "three held-out"} cells` });
   }
   return out;
 }
@@ -205,6 +206,7 @@ const AxobenchLeaderboard = () => {
                   simulated neuron.
                   {population ? ` In its population runtime, ${population.name} runs ${Math.round(leaderboard.population_runtime.neurons / 2 ** 20)}M neurons with ${leaderboard.population_runtime.contacts} contacts each at about real time.` : ""}
                 </li>
+                <li>Skill: 0 is a prediction without spikes at each trace's mean voltage, 100 the simulator re-run at half its time step on the cells of the view.</li>
                 <li>Scores are averaged over cells, and over three training seeds for the TCN and the Branch-ELM.</li>
               </ul>
               <p className={`mt-4 ${PROSE}`}>

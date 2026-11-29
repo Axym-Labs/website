@@ -50,7 +50,8 @@ export interface Leaderboard {
     channels: number;
   };
   trivial: { name: string } & Record<Split, { event_error_mv: number; subthreshold_error_mv: number }>;
-  ceiling: { name: string } & Record<FidelityKey, number>;
+  /** The simulator re-run at half its time step, per view (mean over that view's cells). */
+  ceiling: { name: string } & Record<Split, Record<FidelityKey, number>>;
   population_runtime: { model: string; neurons: number; contacts: number; neuron_ms_per_s: number };
   models: Model[];
 }

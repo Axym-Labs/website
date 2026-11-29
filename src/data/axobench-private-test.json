@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29",
+ "updated": "2026-11-30",
  "test_set": {
   "traces": 1875,
   "cells": 15,
@@ -22,9 +22,16 @@
  },
  "ceiling": {
   "name": "Simulator, half step",
-  "mean_f1": 0.784,
-  "event_error_mv": 8.83,
-  "subthreshold_error_mv": 0.791
+  "training": {
+   "mean_f1": 0.784,
+   "event_error_mv": 8.83,
+   "subthreshold_error_mv": 0.791
+  },
+  "heldout": {
+   "mean_f1": 0.78,
+   "event_error_mv": 10.417,
+   "subthreshold_error_mv": 0.782
+  }
  },
  "population_runtime": {
   "model": "axosim-small",
@@ -68,9 +75,9 @@
      "subthreshold_error_mv": 3.1899
     },
     "skill": {
-     "mean_f1": 30.58,
-     "event_error_mv": 18.37,
-     "subthreshold_error_mv": -171.22
+     "mean_f1": 30.74,
+     "event_error_mv": 24.29,
+     "subthreshold_error_mv": -169.5
     },
     "f1_curve": [
      0.0447,
@@ -124,9 +131,9 @@
      "subthreshold_error_mv": 2.6898
     },
     "skill": {
-     "mean_f1": 31.27,
-     "event_error_mv": 24.37,
-     "subthreshold_error_mv": -114.68
+     "mean_f1": 31.43,
+     "event_error_mv": 32.22,
+     "subthreshold_error_mv": -113.53
     },
     "f1_curve": [
      0.0525,
@@ -218,9 +225,9 @@
      "subthreshold_error_mv": 3.9508
     },
     "skill": {
-     "mean_f1": 22.72,
-     "event_error_mv": 19.54,
-     "subthreshold_error_mv": -257.25
+     "mean_f1": 22.83,
+     "event_error_mv": 25.84,
+     "subthreshold_error_mv": -254.66
     },
     "f1_curve": [
      0.035,
@@ -275,9 +282,9 @@
      "subthreshold_error_mv": 3.2659
     },
     "skill": {
-     "mean_f1": 24.86,
-     "event_error_mv": 25.69,
-     "subthreshold_error_mv": -179.82
+     "mean_f1": 24.99,
+     "event_error_mv": 33.96,
+     "subthreshold_error_mv": -178.01
     },
     "f1_curve": [
      0.0365,

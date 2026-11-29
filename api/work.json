@@ -11,6 +11,15 @@
       "url": "https://axo.axym.org"
     },
     {
+      "slug": "axobench-private-test",
+      "title": "Results on the AxoBench Private Test Set",
+      "eyebrow": "BENCHMARK",
+      "category": "update",
+      "summary": "We score two AxoSim models and three published neuron surrogate architectures on the 1,875 withheld test traces of AxoBench v2, measuring spike timing, the voltage error near and between spikes, and the compute each model needs.",
+      "date": "2026-11-29",
+      "url": "https://axym.org/work/axobench-private-test/"
+    },
+    {
       "slug": "hierarchical-data-hypothesis",
       "title": "The Hierarchical Data Hypothesis",
       "eyebrow": "DATA DISTRIBUTIONS",

@@ -1,4 +1,4 @@
-/** Pareto frontier of points scored on two axes (higher y is better; x better when higher or lower). */
+/** Pareto frontier of points scored on two axes; each axis is better when higher or when lower. */
 
 export interface Point {
   id: string;
@@ -7,15 +7,16 @@ export interface Point {
 }
 
 /** Ids of the non-dominated points, ordered from the best x to the worst. */
-export function frontier(points: Point[], higherXIsBetter: boolean): string[] {
-  const better = (a: number, b: number) => (higherXIsBetter ? a > b : a < b);
-  const sorted = [...points].sort((a, b) => (better(a.x, b.x) ? -1 : better(b.x, a.x) ? 1 : b.y - a.y));
+export function frontier(points: Point[], higherXIsBetter: boolean, higherYIsBetter = true): string[] {
+  const sx = higherXIsBetter ? 1 : -1;
+  const sy = higherYIsBetter ? 1 : -1;
+  const sorted = [...points].sort((a, b) => sx * (b.x - a.x) || sy * (b.y - a.y));
   const out: string[] = [];
   let bestY = -Infinity;
   for (const p of sorted) {
-    if (p.y > bestY) {
+    if (sy * p.y > bestY) {
       out.push(p.id);
-      bestY = p.y;
+      bestY = sy * p.y;
     }
   }
   return out;

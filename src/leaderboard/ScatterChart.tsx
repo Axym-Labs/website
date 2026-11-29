@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ChartTooltip, type HoverState } from "./ChartCard";
 import { useWidth } from "./useWidth";
 import { compact, fixed, logDecades, niceTicks, tickDecimals } from "./format";
-import { frontier, median } from "./pareto";
+import { frontier } from "./pareto";
 
 export interface Dot {
   id: string;
@@ -16,23 +16,37 @@ export interface Dot {
 interface Props {
   dots: Dot[];
   higherXIsBetter: boolean;
+  higherYIsBetter?: boolean;
   xLabel: string;
   yLabel: string;
+  yDigits?: number;
   formatX?: (v: number) => string;
+  /** Corner of the region better than every baseline on both axes (its best x and its best y), if any. */
+  region?: { x: number; y: number } | null;
   height?: number;
 }
 
 const INK = "#18161F";
 const MUTED = "#6B6878";
 const GRID = "#ECEBF0";
-export const QUADRANT = "#E6F4EA";
+export const REGION = "#E6F4EA";
 export const FRONTIER = "#3A3842";
 
 /**
- * Score against a cost on a log axis: the attractive quadrant (better than the median model on both axes)
- * shaded, the Pareto frontier as a dotted line through the non-dominated models, every point labelled.
+ * Score against an efficiency measure on a log axis: the region better than every baseline on both axes shaded,
+ * the Pareto frontier as a dotted line through the non-dominated models, every point labelled.
  */
-export default function ScatterChart({ dots, higherXIsBetter, xLabel, yLabel, formatX = compact, height = 270 }: Props) {
+export default function ScatterChart({
+  dots,
+  higherXIsBetter,
+  higherYIsBetter = true,
+  xLabel,
+  yLabel,
+  yDigits = 3,
+  formatX = compact,
+  region = null,
+  height = 270,
+}: Props) {
   const [ref, width] = useWidth<HTMLDivElement>();
   const [hover, setHover] = useState<HoverState | null>(null);
   const margin = { top: 14, right: 12, bottom: 38, left: 40 };
@@ -43,14 +57,29 @@ export default function ScatterChart({ dots, higherXIsBetter, xLabel, yLabel, fo
   const [x0, x1] = [Math.log10(decades[0]), Math.log10(decades[decades.length - 1])];
   const pad = 0.25; // decades of room left and right
   const x = (v: number) => margin.left + ((Math.log10(v) - (x0 - pad)) / (x1 - x0 + 2 * pad)) * plotW;
-  const yTicks = niceTicks(0, Math.max(...dots.map((d) => d.ci?.[1] ?? d.y)) * 1.1, 4);
-  const yMax = yTicks[yTicks.length - 1];
-  const y = (v: number) => margin.top + (1 - v / yMax) * plotH;
+  const yValues = dots.flatMap((d) => [d.y, ...(d.ci ?? [])]);
+  // The y range starts at zero unless the values sit far from it (e.g. errors of 13-15 mV).
+  const dataLow = Math.min(...yValues);
+  const dataHigh = Math.max(...yValues);
+  const fromZero = dataLow < 0 || dataLow < 0.5 * dataHigh;
+  const yLow = fromZero ? Math.min(0, dataLow) : dataLow;
+  const yHigh = Math.max(fromZero ? 0 : dataLow, dataHigh);
+  const padY = 0.1 * (yHigh - yLow || Math.abs(yHigh) || 1);
+  const yTicks = niceTicks(yLow - (yLow < 0 || !fromZero ? padY : 0), yHigh + padY, 4);
+  const [yMin, yMax] = [yTicks[0], yTicks[yTicks.length - 1]];
+  const y = (v: number) => margin.top + ((yMax - v) / (yMax - yMin)) * plotH;
 
-  const mx = median(dots.map((d) => d.x));
-  const my = median(dots.map((d) => d.y));
-  const quadX = higherXIsBetter ? [x(mx), margin.left + plotW] : [margin.left, x(mx)];
-  const onFrontier = frontier(dots, higherXIsBetter);
+  const left = margin.left;
+  const right = margin.left + plotW;
+  const regionBox = region
+    ? {
+        x0: higherXIsBetter ? Math.min(Math.max(x(region.x), left), right) : left,
+        x1: higherXIsBetter ? right : Math.min(Math.max(x(region.x), left), right),
+        y0: higherYIsBetter ? margin.top : Math.min(Math.max(y(region.y), margin.top), margin.top + plotH),
+        y1: higherYIsBetter ? Math.min(Math.max(y(region.y), margin.top), margin.top + plotH) : margin.top + plotH,
+      }
+    : null;
+  const onFrontier = frontier(dots, higherXIsBetter, higherYIsBetter);
   const frontierDots = onFrontier.map((id) => dots.find((d) => d.id === id)!).sort((a, b) => a.x - b.x);
 
   // Each label takes the first of right, left, above and below of its point that stays inside the plot and
@@ -59,15 +88,19 @@ export default function ScatterChart({ dots, higherXIsBetter, xLabel, yLabel, fo
     x0: x(d.x) - 7, x1: x(d.x) + 7, y0: y(d.y) - 7, y1: y(d.y) + 7,
   }));
   const placed: { id: string; lx: number; ly: number; anchor: "start" | "middle" | "end" }[] = [];
-  for (const d of [...dots].sort((a, b) => b.y - a.y)) {
+  for (const d of [...dots].sort((a, b) => y(a.y) - y(b.y))) {
     const px = x(d.x);
     const py = y(d.y);
-    const w = d.name.length * 6.3;
+    const w = d.name.length * 6.9;
     const candidates: { lx: number; ly: number; anchor: "start" | "middle" | "end"; x0: number }[] = [
       { lx: px + 10, ly: py + 4, anchor: "start", x0: px + 10 },
       { lx: px - 10, ly: py + 4, anchor: "end", x0: px - 10 - w },
       { lx: px, ly: py - 11, anchor: "middle", x0: px - w / 2 },
       { lx: px, ly: py + 19, anchor: "middle", x0: px - w / 2 },
+      { lx: px + 6, ly: py - 10, anchor: "start", x0: px + 6 },
+      { lx: px + 6, ly: py + 18, anchor: "start", x0: px + 6 },
+      { lx: px - 6, ly: py - 10, anchor: "end", x0: px - 6 - w },
+      { lx: px - 6, ly: py + 18, anchor: "end", x0: px - 6 - w },
     ];
     const fits = (c: (typeof candidates)[number]) => {
       const box = { x0: c.x0, x1: c.x0 + w, y0: c.ly - 10, y1: c.ly + 3 };
@@ -82,7 +115,9 @@ export default function ScatterChart({ dots, higherXIsBetter, xLabel, yLabel, fo
   return (
     <div ref={ref} className="relative w-full min-w-0">
       <svg viewBox={`0 0 ${width} ${height}`} className="block h-auto w-full" role="img" aria-label={`${yLabel} against ${xLabel}`}>
-        <rect x={quadX[0]} y={margin.top} width={quadX[1] - quadX[0]} height={y(my) - margin.top} fill={QUADRANT} />
+        {regionBox && regionBox.x1 > regionBox.x0 && regionBox.y1 > regionBox.y0 ? (
+          <rect x={regionBox.x0} y={regionBox.y0} width={regionBox.x1 - regionBox.x0} height={regionBox.y1 - regionBox.y0} fill={REGION} />
+        ) : null}
         {yTicks.map((t) => (
           <g key={t}>
             <line x1={margin.left} x2={margin.left + plotW} y1={y(t)} y2={y(t)} stroke={GRID} />
@@ -100,6 +135,7 @@ export default function ScatterChart({ dots, higherXIsBetter, xLabel, yLabel, fo
           </g>
         ))}
         <line x1={margin.left} x2={margin.left + plotW} y1={margin.top + plotH} y2={margin.top + plotH} stroke="#C9C7D1" />
+        {yMin < 0 ? <line x1={margin.left} x2={margin.left + plotW} y1={y(0)} y2={y(0)} stroke="#C9C7D1" /> : null}
         <text x={margin.left + plotW / 2} y={height - 4} textAnchor="middle" fontSize={11} fill={MUTED}>
           {xLabel} (log scale)
         </text>
@@ -121,8 +157,8 @@ export default function ScatterChart({ dots, higherXIsBetter, xLabel, yLabel, fo
             <>
               <div className="font-semibold">{d.name}</div>
               <div>
-                {yLabel} {fixed(d.y, 3)}
-                {d.ci ? ` (${fixed(d.ci[0], 3)} to ${fixed(d.ci[1], 3)})` : ""}
+                {yLabel} {fixed(d.y, yDigits)}
+                {d.ci ? ` (${fixed(d.ci[0], yDigits)} to ${fixed(d.ci[1], yDigits)})` : ""}
               </div>
               <div>
                 {xLabel}: {formatX(d.x)}

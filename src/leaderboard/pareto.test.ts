@@ -17,6 +17,10 @@ describe("frontier", () => {
   it("keeps the non-dominated points when lower x is better", () => {
     expect(frontier(points, false)).toEqual(["slow-strong"]);
   });
+
+  it("keeps the non-dominated points when lower y is better", () => {
+    expect(frontier(points, true, false)).toEqual(["fast-weak", "dominated"]);
+  });
 });
 
 describe("bar labels", () => {

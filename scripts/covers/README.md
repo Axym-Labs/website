@@ -71,7 +71,14 @@ python scripts/covers/build.py kpsa terel           # some covers
 python scripts/covers/build.py --sheet /tmp/s.png   # plus a contact sheet
 ```
 
-The renderer reads only `data/*.json`. To refresh those from the project
+The KPSA demo and the two KPSA updates have plain 16:9 covers drawn by
+`kpsa_covers.py` from the KPSA adoption-demo artifacts and the demo's queries:
+
+```sh
+~/main/workspace/kpsa/.venv/bin/python scripts/covers/kpsa_covers.py
+```
+
+`build.py` reads only `data/*.json`. To refresh those from the project
 repositories (`$WORKSPACE`, default `~/main/workspace`):
 
 ```sh

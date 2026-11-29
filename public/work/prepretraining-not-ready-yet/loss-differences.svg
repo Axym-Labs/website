@@ -231,7 +231,7 @@ L 176.752 45.911
    </g>
    <g id="FillBetweenPolyCollection_1">
     <defs>
-     <path id="m72c4009890" d="M 51.864018 -246.86625 
+     <path id="m884f665e6d" d="M 51.864018 -246.86625 
 L 51.864018 -243.549393 
 L 52.576036 -245.175929 
 L 53.288054 -245.191875 
@@ -589,7 +589,7 @@ z
 "/>
     </defs>
     <g clip-path="url(#p7113792584)">
-     <use xlink:href="#m72c4009890" x="0" y="322.916" style="fill: #3f21b6; fill-opacity: 0.16"/>
+     <use xlink:href="#m884f665e6d" x="0" y="322.916" style="fill: #3f007d; fill-opacity: 0.16"/>
     </g>
    </g>
    <g id="FillBetweenPolyCollection_2">
@@ -1096,7 +1096,7 @@ L 175.043156 75.310899
 L 175.755175 75.002601 
 L 176.467193 75.252429 
 L 176.467193 75.252429 
-" clip-path="url(#p7113792584)" style="fill: none; stroke: #3f21b6; stroke-width: 1.3; stroke-linecap: round"/>
+" clip-path="url(#p7113792584)" style="fill: none; stroke: #3f007d; stroke-width: 1.3; stroke-linecap: round"/>
    </g>
    <g id="line2d_19">
     <path d="M 51.864018 209.154589 
@@ -1421,7 +1421,7 @@ L 312.512 45.911
    </g>
    <g id="FillBetweenPolyCollection_3">
     <defs>
-     <path id="mf49baf689e" d="M 187.624018 -243.932107 
+     <path id="mac1d5e2410" d="M 187.624018 -243.932107 
 L 187.624018 -241.890964 
 L 188.336036 -243.262357 
 L 189.048054 -242.305571 
@@ -1779,7 +1779,7 @@ z
 "/>
     </defs>
     <g clip-path="url(#p0515bc5c69)">
-     <use xlink:href="#mf49baf689e" x="0" y="322.916" style="fill: #3f21b6; fill-opacity: 0.16"/>
+     <use xlink:href="#mac1d5e2410" x="0" y="322.916" style="fill: #3f007d; fill-opacity: 0.16"/>
     </g>
    </g>
    <g id="FillBetweenPolyCollection_4">
@@ -2310,7 +2310,7 @@ L 310.803156 78.39919
 L 311.515175 78.149363 
 L 312.227193 78.324774 
 L 312.227193 78.324774 
-" clip-path="url(#p0515bc5c69)" style="fill: none; stroke: #3f21b6; stroke-width: 1.3; stroke-linecap: round"/>
+" clip-path="url(#p0515bc5c69)" style="fill: none; stroke: #3f007d; stroke-width: 1.3; stroke-linecap: round"/>
    </g>
    <g id="line2d_38">
     <path d="M 187.624018 230.129458 
@@ -2687,7 +2687,7 @@ L 448.272 45.911
    </g>
    <g id="FillBetweenPolyCollection_5">
     <defs>
-     <path id="m3a29c90e50" d="M 323.384018 -253.818893 
+     <path id="m902365b1c9" d="M 323.384018 -253.818893 
 L 323.384018 -245.558643 
 L 324.096036 -245.112143 
 L 324.808054 -244.745375 
@@ -3045,7 +3045,7 @@ z
 "/>
     </defs>
     <g clip-path="url(#p03e6191cfa)">
-     <use xlink:href="#m3a29c90e50" x="0" y="322.916" style="fill: #3f21b6; fill-opacity: 0.16"/>
+     <use xlink:href="#m902365b1c9" x="0" y="322.916" style="fill: #3f007d; fill-opacity: 0.16"/>
     </g>
    </g>
    <g id="FillBetweenPolyCollection_6">
@@ -3555,7 +3555,7 @@ L 446.563156 79.95131
 L 447.275175 79.685536 
 L 447.987193 79.850315 
 L 447.987193 79.850315 
-" clip-path="url(#p03e6191cfa)" style="fill: none; stroke: #3f21b6; stroke-width: 1.3; stroke-linecap: round"/>
+" clip-path="url(#p03e6191cfa)" style="fill: none; stroke: #3f007d; stroke-width: 1.3; stroke-linecap: round"/>
    </g>
    <g id="line2d_57">
     <path d="M 323.384018 170.76622 
@@ -4424,7 +4424,7 @@ L 176.752 181.411
    </g>
    <g id="FillBetweenPolyCollection_7">
     <defs>
-     <path id="mfe32f7f342" d="M 51.864018 -109.069964 
+     <path id="mbb90420efe" d="M 51.864018 -109.069964 
 L 51.864018 -105.785 
 L 52.576036 -107.060714 
 L 53.288054 -106.965036 
@@ -4782,7 +4782,7 @@ z
 "/>
     </defs>
     <g clip-path="url(#pf4c113605e)">
-     <use xlink:href="#mfe32f7f342" x="0" y="322.916" style="fill: #3f21b6; fill-opacity: 0.16"/>
+     <use xlink:href="#mbb90420efe" x="0" y="322.916" style="fill: #3f007d; fill-opacity: 0.16"/>
     </g>
    </g>
    <g id="FillBetweenPolyCollection_8">
@@ -5297,7 +5297,7 @@ L 175.043156 211.597589
 L 175.755175 211.411548 
 L 176.467193 211.677321 
 L 176.467193 211.677321 
-" clip-path="url(#pf4c113605e)" style="fill: none; stroke: #3f21b6; stroke-width: 1.3; stroke-linecap: round"/>
+" clip-path="url(#pf4c113605e)" style="fill: none; stroke: #3f007d; stroke-width: 1.3; stroke-linecap: round"/>
    </g>
    <g id="line2d_76">
     <path d="M 51.987273 323.916 
@@ -5722,7 +5722,7 @@ L 312.512 181.411
    </g>
    <g id="FillBetweenPolyCollection_9">
     <defs>
-     <path id="mc63b41b4e9" d="M 187.624018 -110.058643 
+     <path id="ma84853b895" d="M 187.624018 -110.058643 
 L 187.624018 -105.896625 
 L 188.336036 -108.097232 
 L 189.048054 -107.953714 
@@ -6080,7 +6080,7 @@ z
 "/>
     </defs>
     <g clip-path="url(#pe4d56767cd)">
-     <use xlink:href="#mc63b41b4e9" x="0" y="322.916" style="fill: #3f21b6; fill-opacity: 0.16"/>
+     <use xlink:href="#ma84853b895" x="0" y="322.916" style="fill: #3f007d; fill-opacity: 0.16"/>
     </g>
    </g>
    <g id="FillBetweenPolyCollection_10">
@@ -6594,7 +6594,7 @@ L 310.803156 212.735101
 L 311.515175 212.634107 
 L 312.227193 212.708524 
 L 312.227193 212.708524 
-" clip-path="url(#pe4d56767cd)" style="fill: none; stroke: #3f21b6; stroke-width: 1.3; stroke-linecap: round"/>
+" clip-path="url(#pe4d56767cd)" style="fill: none; stroke: #3f007d; stroke-width: 1.3; stroke-linecap: round"/>
    </g>
    <g id="line2d_95">
     <path d="M 187.789831 323.916 
@@ -6929,7 +6929,7 @@ L 448.272 181.411
    </g>
    <g id="FillBetweenPolyCollection_11">
     <defs>
-     <path id="m5411bc74dc" d="M 323.384018 -115.958821 
+     <path id="m27de02718a" d="M 323.384018 -115.958821 
 L 323.384018 -109.994857 
 L 324.096036 -108.766982 
 L 324.808054 -108.049393 
@@ -7287,7 +7287,7 @@ z
 "/>
     </defs>
     <g clip-path="url(#p5b5a038b23)">
-     <use xlink:href="#m5411bc74dc" x="0" y="322.916" style="fill: #3f21b6; fill-opacity: 0.16"/>
+     <use xlink:href="#m27de02718a" x="0" y="322.916" style="fill: #3f007d; fill-opacity: 0.16"/>
     </g>
    </g>
    <g id="FillBetweenPolyCollection_12">
@@ -7811,7 +7811,7 @@ L 445.13912 211.762369
 L 446.563156 211.974988 
 L 447.987193 211.677321 
 L 447.987193 211.677321 
-" clip-path="url(#p5b5a038b23)" style="fill: none; stroke: #3f21b6; stroke-width: 1.3; stroke-linecap: round"/>
+" clip-path="url(#p5b5a038b23)" style="fill: none; stroke: #3f007d; stroke-width: 1.3; stroke-linecap: round"/>
    </g>
    <g id="line2d_114">
     <path d="M 323.4845 323.916 
@@ -8176,7 +8176,7 @@ z
     <path d="M 84.833719 10.88 
 L 96.833719 10.88 
 L 108.833719 10.88 
-" style="fill: none; stroke: #3f21b6; stroke-width: 1.4; stroke-linecap: round"/>
+" style="fill: none; stroke: #3f007d; stroke-width: 1.4; stroke-linecap: round"/>
    </g>
    <g id="text_31">
     <!-- Synthetic prepretraining -->

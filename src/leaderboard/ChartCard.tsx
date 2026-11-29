@@ -24,13 +24,15 @@ export function ChartTooltip({ hover, width }: { hover: HoverState | null; width
 interface CardProps {
   title: string;
   note?: string;
+  /** No frame: for the charts that have a row of their own. */
+  plain?: boolean;
   children: ReactNode;
 }
 
 /** A chart card: title, optional one-line note, the chart. */
-export function ChartCard({ title, note, children }: CardProps) {
+export function ChartCard({ title, note, plain, children }: CardProps) {
   return (
-    <section className="flex min-w-0 flex-col rounded-xl border border-border bg-white p-4 sm:p-5">
+    <section className={`flex min-w-0 flex-col ${plain ? "" : "rounded-xl border border-border bg-white p-4 sm:p-6"}`}>
       <header className="min-w-0">
         <h3 className="flex items-center gap-2 font-serif text-[1.25rem] leading-tight text-foreground">
           <span aria-hidden className="inline-block h-2.5 w-2.5 shrink-0 rounded-[2px] bg-foreground" />
@@ -38,7 +40,7 @@ export function ChartCard({ title, note, children }: CardProps) {
         </h3>
         {note ? <p className="mt-1 text-[0.9rem] leading-snug text-muted-foreground">{note}</p> : null}
       </header>
-      <div className="mt-3 min-w-0">{children}</div>
+      <div className="mt-5 min-w-0">{children}</div>
     </section>
   );
 }

@@ -44,11 +44,11 @@ export default function BarChart({ bars, higherIsBetter, digits, unit, max, heig
   const maxChars = Math.max(6, Math.floor(((width - 38) / sorted.length - 4) / 6.4));
   const lines = sorted.map((b) => labelLines(b.name, maxChars));
   const lineCount = Math.max(...lines.map((l) => l.length));
-  const margin = { top: 22, right: 4, bottom: 12 + 13 * lineCount, left: 38 };
+  const margin = { top: 34, right: 4, bottom: 26 + 15 * lineCount, left: 38 };
   const height = baseHeight + margin.bottom - 38;
   const plotW = width - margin.left - margin.right;
   const plotH = height - margin.top - margin.bottom;
-  const negativeRoom = low < 0 ? 16 : 0; // room for value labels under negative bars
+  const negativeRoom = low < 0 ? 22 : 0; // room for value labels under negative bars
   const y = (v: number) => margin.top + ((domainHigh - v) / (domainHigh - domainLow)) * (plotH - negativeRoom);
   const band = plotW / sorted.length;
   const barW = Math.min(64, band * 0.62);
@@ -109,7 +109,7 @@ export default function BarChart({ bars, higherIsBetter, digits, unit, max, heig
               />
               <text
                 x={cx}
-                y={b.value >= 0 ? top - 6 : top + h + 14}
+                y={b.value >= 0 ? top - 11 : top + h + 18}
                 textAnchor="middle"
                 fontSize={13}
                 fontWeight={600}
@@ -117,9 +117,9 @@ export default function BarChart({ bars, higherIsBetter, digits, unit, max, heig
               >
                 {fixed(b.value, digits)}
               </text>
-              <text x={cx} y={height - margin.bottom + 16} textAnchor="middle" fontSize={12} fill={INK}>
+              <text x={cx} y={height - margin.bottom + 24} textAnchor="middle" fontSize={12.5} fill={INK}>
                 {lines[i].map((line, k) => (
-                  <tspan key={k} x={cx} dy={k === 0 ? 0 : 13}>
+                  <tspan key={k} x={cx} dy={k === 0 ? 0 : 15}>
                     {line}
                   </tspan>
                 ))}

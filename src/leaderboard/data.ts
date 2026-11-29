@@ -73,21 +73,21 @@ export const METRICS: Record<FidelityKey, MetricSpec> = {
     title: { skill: "Mean F1 skill", absolute: "Mean F1" },
     note: "Spike timing",
     higherIsBetter: { skill: true, absolute: true },
-    digits: { skill: 1, absolute: 3 },
+    digits: { skill: 0, absolute: 3 },
   },
   event_error_mv: {
     key: "event_error_mv",
     title: { skill: "Event skill", absolute: "Event error (mV) \u2193" },
-    note: "Voltage near spikes",
+    note: "Voltage at action potentials and other rare events",
     higherIsBetter: { skill: true, absolute: false },
-    digits: { skill: 1, absolute: 2 },
+    digits: { skill: 0, absolute: 2 },
   },
   subthreshold_error_mv: {
     key: "subthreshold_error_mv",
     title: { skill: "Subthreshold skill", absolute: "Subthreshold error (mV) \u2193" },
-    note: "Voltage between spikes",
+    note: "Voltage at all other times",
     higherIsBetter: { skill: true, absolute: false },
-    digits: { skill: 1, absolute: 2 },
+    digits: { skill: 0, absolute: 2 },
   },
 };
 

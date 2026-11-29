@@ -59,12 +59,12 @@ function dots(split: Split, key: FidelityKey, scale: Scale, efficiency: Efficien
 
 function Section({ title, children, aside }: { title: string; children: ReactNode; aside?: ReactNode }) {
   return (
-    <section className="mt-16">
+    <section className="mt-20 lg:mt-24">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
         <h2 className="font-serif text-[1.75rem] leading-tight text-foreground">{title}</h2>
         {aside}
       </div>
-      <div className="mt-5">{children}</div>
+      <div className="mt-8">{children}</div>
     </section>
   );
 }
@@ -80,7 +80,7 @@ const AxobenchLeaderboard = () => {
   const card = (key: FidelityKey) => {
     const spec = METRICS[key];
     return (
-      <ChartCard key={key} title={spec.title[scale]} note={spec.note}>
+      <ChartCard key={key} title={spec.title[scale]} note={spec.note} plain={key === "mean_f1"}>
         <BarChart
           bars={bars(split, key, scale)}
           higherIsBetter={spec.higherIsBetter[scale]}
@@ -138,7 +138,7 @@ const AxobenchLeaderboard = () => {
 
           <Section title="Fidelity">
             <div className="mx-auto w-full lg:w-3/4">{card("mean_f1")}</div>
-            <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
               {card("event_error_mv")}
               {card("subthreshold_error_mv")}
             </div>
@@ -152,10 +152,12 @@ const AxobenchLeaderboard = () => {
                   <line x1="1" x2="23" y1="5" y2="5" stroke={FRONTIER} strokeWidth="1.3" strokeDasharray="2 3" />
                 </svg>
                 Pareto frontier
+                <span className="mx-1"> · </span>
+                Throughput on an RTX 5090
               </p>
             }
           >
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-8">
               {FIDELITY_KEYS.flatMap((key) =>
                 EFFICIENCY.map((e) => {
                   const spec = METRICS[key];
@@ -178,8 +180,8 @@ const AxobenchLeaderboard = () => {
             </div>
           </Section>
 
-          <div className="mx-auto mt-16 w-full lg:w-3/4">
-            <ChartCard title="Spike F1 against matching tolerance" note="Mean F1 is the average of each curve">
+          <div className="mx-auto mt-20 w-full lg:mt-24 lg:w-3/4">
+            <ChartCard title="Spike F1 against matching tolerance" note="Mean F1 is the average of each curve" plain>
               <LineChart
                 series={shown(split).map((m) => ({ id: m.id, name: m.name, color: m.color, values: m[split]!.f1_curve }))}
                 xs={[0, 1, 2, 3, 4, 5]}
@@ -190,7 +192,7 @@ const AxobenchLeaderboard = () => {
             </ChartCard>
           </div>
 
-          <div className="mt-16 grid grid-cols-1 gap-10 lg:grid-cols-[1.4fr_1fr]">
+          <div className="mt-20 grid grid-cols-1 gap-10 lg:mt-24 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
             <section>
               <h2 className="font-serif text-[1.75rem] leading-tight text-foreground">Evaluation</h2>
               <ul className={`mt-4 list-disc space-y-2 pl-5 marker:text-muted-foreground ${PROSE}`}>

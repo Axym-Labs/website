@@ -29,7 +29,7 @@ runs before training on natural data.</dd></div> <div class='publication-summary
 pretraining, on synthetic tasks chosen for structure that transfers, available as
 one installable workflow with six paper-derived task families and transfer
 evaluation.</dd></div> </dl>
-   <nav aria-label='Links' class='publication-links'><a class='publication-link publication-link-github' href='https://github.com/Axym-Labs/pptrain'>Code</a><a class='publication-link publication-link-package' href='https://pypi.org/project/pptrain/'>Package</a><a class='publication-link publication-link-home' href='https://axym.org/work/prepretraining-not-ready-yet/'>Research update</a><a class='publication-link publication-link-email' href='mailto:dw@axym.org'>dw@axym.org</a></nav>
+   <nav aria-label='Links' class='publication-links'><a class='publication-link publication-link-github' href='https://github.com/Axym-Labs/pptrain'>Code</a><a class='publication-link publication-link-package' href='https://pypi.org/project/pptrain/'>Package</a><a class='publication-link publication-link-email' href='mailto:dw@axym.org'>dw@axym.org</a></nav>
    <section class='publication-citation' id='citation'><h2 class='publication-citation-heading'>Citation</h2>
                                                                      
 
@@ -42,6 +42,6 @@ evaluation.</dd></div> </dl>
   url    = {https://github.com/Axym-Labs/pptrain}
 }
 </pre>
-<!-- l. 52 --><p class='nopar'> </p></section>
+<!-- l. 51 --><p class='nopar'> </p></section>
 </div>
 `;export{a as default};

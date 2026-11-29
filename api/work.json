@@ -90,15 +90,6 @@
       "summary": "We compared nine ways of tying 256 MLP positions of a 16-layer Transformer to 128 shared blocks. Tying parallel MLP chunks within each layer, while keeping layers separate, gave the lowest validation loss across three seeds.",
       "date": "2026-06-28",
       "url": "https://axym.org/work/irregular-parameter-sharing/"
-    },
-    {
-      "slug": "prepretraining-not-ready-yet",
-      "title": "Prepretraining is not ready yet",
-      "eyebrow": "PRETRAINING",
-      "category": "update",
-      "summary": "Prepretraining puts a short stage of synthetic data before language-model pretraining, and several recent papers report that it saves pretraining tokens. We tested the published claims of six synthetic curricula on a Qwen3-0.6B architecture with three seeds. None of the claims replicated, and the same number of natural-text tokens lowered final perplexity by 4 to 13 percent, where no synthetic curriculum did.",
-      "date": "2026-11-27",
-      "url": "https://axym.org/work/prepretraining-not-ready-yet/"
     }
   ]
 }

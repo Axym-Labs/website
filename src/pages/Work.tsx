@@ -2,16 +2,14 @@ import Navbar from "@/components/Navbar";
 import WorkList from "@/components/WorkList";
 import UpdatesGrid from "@/components/UpdatesGrid";
 import Footer from "@/components/Footer";
-import type { WorkItem } from "@/data/work-items";
-import { getWorkItems, updateEntries, workEntries } from "@/data/work-items";
-import { useEffect, useState } from "react";
+import { updateEntries, workEntries, workIndex } from "@/data/work-items";
+import { useEffect } from "react";
 import { setPageMetadata } from "@/lib/seo";
 
 const Work = () => {
-  const [workItems, setWorkItems] = useState<WorkItem[]>([]);
+  const workItems = workIndex;
 
   useEffect(() => {
-    getWorkItems().then(setWorkItems);
     setPageMetadata({
       title: "Work | Axym Labs",
       description: "Papers, project pages, articles, and code from Axym Labs.",

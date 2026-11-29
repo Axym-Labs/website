@@ -9,9 +9,8 @@
   "trace_ms": 6000,
   "channels": 1278
  },
- "reference": {
+ "trivial": {
   "name": "Per-trace mean",
-  "color": "#A3A3A3",
   "training": {
    "event_error_mv": 15.8362,
    "subthreshold_error_mv": 2.0958
@@ -20,6 +19,12 @@
    "event_error_mv": 15.3423,
    "subthreshold_error_mv": 1.6755
   }
+ },
+ "ceiling": {
+  "name": "Simulator, half step",
+  "mean_f1": 0.784,
+  "event_error_mv": 8.83,
+  "subthreshold_error_mv": 0.791
  },
  "population_runtime": {
   "model": "axosim-small",
@@ -30,85 +35,51 @@
  "models": [
   {
    "id": "axosim-medium",
-   "name": "AxoSim medium",
+   "name": "AxoSim Medium",
    "source": "Axym Labs",
    "url": "https://axym.org/work/axosim/",
    "color": "#6950A3",
    "family": "axosim",
-   "data": "AxoBench training traces (8,000 per cell) and 16,000 more simulated traces per Allen cell",
+   "data": "8,000 public training traces per cell, plus 16,000 simulated ones per Allen cell",
    "training": {
-    "mean_f1": {
-     "value": 0.5915,
-     "ci": [
-      0.5831,
-      0.5993
-     ]
+    "absolute": {
+     "mean_f1": 0.5915,
+     "event_error_mv": 10.7262,
+     "subthreshold_error_mv": 0.913
     },
-    "event_error_mv": {
-     "value": 10.7262,
-     "ci": [
-      10.5913,
-      10.8513
-     ]
+    "skill": {
+     "mean_f1": 75.45,
+     "event_error_mv": 72.94,
+     "subthreshold_error_mv": 90.65
     },
-    "subthreshold_error_mv": {
-     "value": 0.913,
-     "ci": [
-      0.8965,
-      0.9298
-     ]
-    },
-    "event_skill": {
-     "value": 0.3166,
-     "ci": [
-      0.3111,
-      0.3224
-     ]
-    },
-    "subthreshold_skill": {
-     "value": 0.5676,
-     "ci": [
-      0.5591,
-      0.576
-     ]
-    }
+    "f1_curve": [
+     0.2632,
+     0.5393,
+     0.635,
+     0.6818,
+     0.7077,
+     0.7223
+    ]
    },
    "heldout": {
-    "mean_f1": {
-     "value": 0.2397,
-     "ci": [
-      0.2267,
-      0.2519
-     ]
+    "absolute": {
+     "mean_f1": 0.2397,
+     "event_error_mv": 14.1459,
+     "subthreshold_error_mv": 3.1899
     },
-    "event_error_mv": {
-     "value": 14.1459,
-     "ci": [
-      13.9122,
-      14.352
-     ]
+    "skill": {
+     "mean_f1": 30.58,
+     "event_error_mv": 18.37,
+     "subthreshold_error_mv": -171.22
     },
-    "subthreshold_error_mv": {
-     "value": 3.1899,
-     "ci": [
-      3.1497,
-      3.2293
-     ]
-    },
-    "event_skill": {
-     "value": 0.0776,
-     "ci": [
-      0.0721,
-      0.084
-     ]
-    },
-    "subthreshold_skill": {
-     "value": -0.9136,
-     "ci": [
-      -0.9558,
-      -0.8757
-     ]
-    }
+    "f1_curve": [
+     0.0447,
+     0.1493,
+     0.2267,
+     0.2902,
+     0.3422,
+     0.3852
+    ]
    },
    "efficiency": {
     "parameters": 525058,
@@ -120,85 +91,51 @@
   },
   {
    "id": "axosim-small",
-   "name": "AxoSim small",
+   "name": "AxoSim Small",
    "source": "Axym Labs",
    "url": "https://axym.org/work/axosim/",
    "color": "#9E9AC8",
    "family": "axosim",
-   "data": "AxoBench training traces (8,000 per cell) and 16,000 more simulated traces per Allen cell",
+   "data": "8,000 public training traces per cell, plus 16,000 simulated ones per Allen cell",
    "training": {
-    "mean_f1": {
-     "value": 0.476,
-     "ci": [
-      0.4672,
-      0.484
-     ]
+    "absolute": {
+     "mean_f1": 0.476,
+     "event_error_mv": 11.8968,
+     "subthreshold_error_mv": 1.0832
     },
-    "event_error_mv": {
-     "value": 11.8968,
-     "ci": [
-      11.7719,
-      12.0137
-     ]
+    "skill": {
+     "mean_f1": 60.72,
+     "event_error_mv": 56.23,
+     "subthreshold_error_mv": 77.6
     },
-    "subthreshold_error_mv": {
-     "value": 1.0832,
-     "ci": [
-      1.0678,
-      1.0986
-     ]
-    },
-    "event_skill": {
-     "value": 0.2413,
-     "ci": [
-      0.2375,
-      0.2452
-     ]
-    },
-    "subthreshold_skill": {
-     "value": 0.4852,
-     "ci": [
-      0.479,
-      0.4919
-     ]
-    }
+    "f1_curve": [
+     0.1666,
+     0.3944,
+     0.5078,
+     0.5654,
+     0.5985,
+     0.6234
+    ]
    },
    "heldout": {
-    "mean_f1": {
-     "value": 0.2451,
-     "ci": [
-      0.232,
-      0.2568
-     ]
+    "absolute": {
+     "mean_f1": 0.2451,
+     "event_error_mv": 13.7555,
+     "subthreshold_error_mv": 2.6898
     },
-    "event_error_mv": {
-     "value": 13.7555,
-     "ci": [
-      13.5302,
-      13.9416
-     ]
+    "skill": {
+     "mean_f1": 31.27,
+     "event_error_mv": 24.37,
+     "subthreshold_error_mv": -114.68
     },
-    "subthreshold_error_mv": {
-     "value": 2.6898,
-     "ci": [
-      2.6576,
-      2.7213
-     ]
-    },
-    "event_skill": {
-     "value": 0.1053,
-     "ci": [
-      0.1008,
-      0.1101
-     ]
-    },
-    "subthreshold_skill": {
-     "value": -0.5815,
-     "ci": [
-      -0.6041,
-      -0.5612
-     ]
-    }
+    "f1_curve": [
+     0.0525,
+     0.154,
+     0.2347,
+     0.2964,
+     0.3451,
+     0.3881
+    ]
    },
    "efficiency": {
     "parameters": 34466,
@@ -216,43 +153,26 @@
    "color": "#0072B2",
    "family": "baseline",
    "note": "with cell identity; AxoBench paper checkpoints, 3 seeds",
-   "data": "AxoBench training traces, 2,000 per cell",
+   "data": "2,000 public training traces per cell",
    "training": {
-    "mean_f1": {
-     "value": 0.3159,
-     "ci": [
-      0.3099,
-      0.3211
-     ]
+    "absolute": {
+     "mean_f1": 0.3159,
+     "event_error_mv": 13.264,
+     "subthreshold_error_mv": 1.1942
     },
-    "event_error_mv": {
-     "value": 13.264,
-     "ci": [
-      13.1426,
-      13.3775
-     ]
+    "skill": {
+     "mean_f1": 40.29,
+     "event_error_mv": 36.71,
+     "subthreshold_error_mv": 69.09
     },
-    "subthreshold_error_mv": {
-     "value": 1.1942,
-     "ci": [
-      1.1789,
-      1.2095
-     ]
-    },
-    "event_skill": {
-     "value": 0.1557,
-     "ci": [
-      0.1534,
-      0.1582
-     ]
-    },
-    "subthreshold_skill": {
-     "value": 0.4267,
-     "ci": [
-      0.4212,
-      0.4323
-     ]
-    }
+    "f1_curve": [
+     0.0775,
+     0.2123,
+     0.3189,
+     0.3886,
+     0.4329,
+     0.4649
+    ]
    },
    "efficiency": {
     "parameters": 9276410,
@@ -270,80 +190,46 @@
    "color": "#E69F00",
    "family": "baseline",
    "note": "one model per cell; AxoBench paper checkpoints, 3 seeds",
-   "data": "AxoBench training traces, 2,000 per cell",
+   "data": "2,000 public training traces per cell",
    "training": {
-    "mean_f1": {
-     "value": 0.3117,
-     "ci": [
-      0.3053,
-      0.3171
-     ]
+    "absolute": {
+     "mean_f1": 0.3117,
+     "event_error_mv": 13.3113,
+     "subthreshold_error_mv": 1.1214
     },
-    "event_error_mv": {
-     "value": 13.3113,
-     "ci": [
-      13.1857,
-      13.4252
-     ]
+    "skill": {
+     "mean_f1": 39.76,
+     "event_error_mv": 36.04,
+     "subthreshold_error_mv": 74.68
     },
-    "subthreshold_error_mv": {
-     "value": 1.1214,
-     "ci": [
-      1.1093,
-      1.1338
-     ]
-    },
-    "event_skill": {
-     "value": 0.1521,
-     "ci": [
-      0.1499,
-      0.1546
-     ]
-    },
-    "subthreshold_skill": {
-     "value": 0.4721,
-     "ci": [
-      0.4683,
-      0.476
-     ]
-    }
+    "f1_curve": [
+     0.075,
+     0.2131,
+     0.3182,
+     0.3845,
+     0.427,
+     0.4526
+    ]
    },
    "heldout": {
-    "mean_f1": {
-     "value": 0.1781,
-     "ci": [
-      0.1695,
-      0.1852
-     ]
+    "absolute": {
+     "mean_f1": 0.1781,
+     "event_error_mv": 14.0697,
+     "subthreshold_error_mv": 3.9508
     },
-    "event_error_mv": {
-     "value": 14.0697,
-     "ci": [
-      13.8431,
-      14.2565
-     ]
+    "skill": {
+     "mean_f1": 22.72,
+     "event_error_mv": 19.54,
+     "subthreshold_error_mv": -257.25
     },
-    "subthreshold_error_mv": {
-     "value": 3.9508,
-     "ci": [
-      3.9162,
-      3.9851
-     ]
-    },
-    "event_skill": {
-     "value": 0.0853,
-     "ci": [
-      0.0808,
-      0.0901
-     ]
-    },
-    "subthreshold_skill": {
-     "value": -1.3669,
-     "ci": [
-      -1.4167,
-      -1.3227
-     ]
-    }
+    "f1_curve": [
+     0.035,
+     0.106,
+     0.1687,
+     0.2174,
+     0.256,
+     0.2855
+    ]
    },
    "efficiency": {
     "parameters": 10952,
@@ -361,80 +247,46 @@
    "color": "#009E73",
    "family": "baseline",
    "note": "no cell input",
-   "data": "AxoBench training traces, 8,000 per cell",
+   "data": "8,000 public training traces per cell",
    "training": {
-    "mean_f1": {
-     "value": 0.2051,
-     "ci": [
-      0.1978,
-      0.2109
-     ]
+    "absolute": {
+     "mean_f1": 0.2051,
+     "event_error_mv": 14.8763,
+     "subthreshold_error_mv": 2.7015
     },
-    "event_error_mv": {
-     "value": 14.8763,
-     "ci": [
-      14.7427,
-      15.0003
-     ]
+    "skill": {
+     "mean_f1": 26.16,
+     "event_error_mv": 13.7,
+     "subthreshold_error_mv": -46.43
     },
-    "subthreshold_error_mv": {
-     "value": 2.7015,
-     "ci": [
-      2.6875,
-      2.715
-     ]
-    },
-    "event_skill": {
-     "value": 0.0575,
-     "ci": [
-      0.055,
-      0.0602
-     ]
-    },
-    "subthreshold_skill": {
-     "value": -0.4918,
-     "ci": [
-      -0.5119,
-      -0.4721
-     ]
-    }
+    "f1_curve": [
+     0.0444,
+     0.135,
+     0.2026,
+     0.2498,
+     0.2868,
+     0.312
+    ]
    },
    "heldout": {
-    "mean_f1": {
-     "value": 0.1949,
-     "ci": [
-      0.183,
-      0.2051
-     ]
+    "absolute": {
+     "mean_f1": 0.1949,
+     "event_error_mv": 13.6696,
+     "subthreshold_error_mv": 3.2659
     },
-    "event_error_mv": {
-     "value": 13.6696,
-     "ci": [
-      13.4375,
-      13.8569
-     ]
+    "skill": {
+     "mean_f1": 24.86,
+     "event_error_mv": 25.69,
+     "subthreshold_error_mv": -179.82
     },
-    "subthreshold_error_mv": {
-     "value": 3.2659,
-     "ci": [
-      3.2244,
-      3.3072
-     ]
-    },
-    "event_skill": {
-     "value": 0.1126,
-     "ci": [
-      0.1082,
-      0.1176
-     ]
-    },
-    "subthreshold_skill": {
-     "value": -0.9457,
-     "ci": [
-      -0.9871,
-      -0.9073
-     ]
-    }
+    "f1_curve": [
+     0.0365,
+     0.1118,
+     0.1861,
+     0.2408,
+     0.2819,
+     0.3125
+    ]
    },
    "efficiency": {
     "parameters": 1637122,

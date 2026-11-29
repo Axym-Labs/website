@@ -34,9 +34,17 @@ const Navbar = ({ section }: { section?: Section }) => {
           <Link to="/work/" className={link("work")} aria-current={aria("work")}>
             Work
           </Link>
-          <a href="/#updates" className={link("updates")} aria-current={aria("updates")}>
+          <Link
+            to="/#updates"
+            className={link("updates")}
+            aria-current={aria("updates")}
+            onClick={() => {
+              // Already on /#updates: the location does not change, so scroll here.
+              if (location.pathname === "/" && location.hash === "#updates") document.getElementById("updates")?.scrollIntoView();
+            }}
+          >
             Updates
-          </a>
+          </Link>
           <Link to="/about/" className={link("about")} aria-current={aria("about")}>
             About
           </Link>

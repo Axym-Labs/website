@@ -8,9 +8,8 @@ export interface Bar {
   name: string;
   color: string;
   value: number;
-  ci?: [number, number];
-  /** Reference bar (hatched, grey). */
-  reference?: boolean;
+  /** Reference bars: the trivial prediction (hatched) or the simulator at half its step (outlined). */
+  reference?: "trivial" | "ceiling";
   detail?: string;
 }
 
@@ -19,6 +18,8 @@ interface Props {
   higherIsBetter: boolean;
   digits: number;
   unit?: string;
+  /** Fixed top of the value axis (e.g. 100 for skills). */
+  max?: number;
   height?: number;
 }
 
@@ -27,29 +28,30 @@ const MUTED = "#6B6878";
 const GRID = "#ECEBF0";
 
 /** Vertical bars, one per model, best first; the value above each bar and the name under it. */
-export default function BarChart({ bars, higherIsBetter, digits, unit, height: baseHeight = 250 }: Props) {
+export default function BarChart({ bars, higherIsBetter, digits, unit, max, height: baseHeight = 260 }: Props) {
   const [ref, width] = useWidth<HTMLDivElement>();
   const [hover, setHover] = useState<HoverState | null>(null);
   const sorted = [...bars].sort((a, b) => (higherIsBetter ? b.value - a.value : a.value - b.value));
-  const values = sorted.flatMap((b) => [b.value, ...(b.ci ?? [])]);
+  const values = sorted.map((b) => b.value);
   const low = Math.min(0, ...values);
-  const high = Math.max(0, ...values);
+  const high = Math.max(0, max ?? 0, ...values);
   const ticks = niceTicks(low, high, 5);
   const domainLow = Math.min(ticks[0], low);
-  const domainHigh = Math.max(ticks[ticks.length - 1], high);
+  const domainHigh = max !== undefined && max >= Math.max(...values) ? max : Math.max(ticks[ticks.length - 1], high);
+  const shownTicks = ticks.filter((t) => t <= domainHigh + 1e-9);
 
   // Names go under their bars, wrapped to the width of a band.
   const maxChars = Math.max(6, Math.floor(((width - 38) / sorted.length - 4) / 6.4));
   const lines = sorted.map((b) => labelLines(b.name, maxChars));
   const lineCount = Math.max(...lines.map((l) => l.length));
-  const margin = { top: 22, right: 4, bottom: 12 + 13 * lineCount, left: 34 };
+  const margin = { top: 22, right: 4, bottom: 12 + 13 * lineCount, left: 38 };
   const height = baseHeight + margin.bottom - 38;
   const plotW = width - margin.left - margin.right;
   const plotH = height - margin.top - margin.bottom;
   const negativeRoom = low < 0 ? 16 : 0; // room for value labels under negative bars
   const y = (v: number) => margin.top + ((domainHigh - v) / (domainHigh - domainLow)) * (plotH - negativeRoom);
   const band = plotW / sorted.length;
-  const barW = Math.min(46, band * 0.64);
+  const barW = Math.min(64, band * 0.62);
   const zero = y(0);
 
   return (
@@ -61,10 +63,10 @@ export default function BarChart({ bars, higherIsBetter, digits, unit, height: b
             <line x1="0" y1="0" x2="0" y2="6" stroke="#B5B3BD" strokeWidth="2" />
           </pattern>
         </defs>
-        {ticks.map((t) => (
+        {shownTicks.map((t) => (
           <g key={t}>
             <line x1={margin.left} x2={width - margin.right} y1={y(t)} y2={y(t)} stroke={t === 0 ? "#C9C7D1" : GRID} strokeWidth={1} />
-            <text x={margin.left - 6} y={y(t)} dy="0.32em" textAnchor="end" fontSize={11} fill={MUTED}>
+            <text x={margin.left - 6} y={y(t)} dy="0.32em" textAnchor="end" fontSize={12} fill={MUTED}>
               {fixed(t, tickDecimals(ticks))}
             </text>
           </g>
@@ -73,18 +75,17 @@ export default function BarChart({ bars, higherIsBetter, digits, unit, height: b
           const cx = margin.left + band * i + band / 2;
           const top = Math.min(y(b.value), zero);
           const h = Math.max(1, Math.abs(y(b.value) - zero));
-          const end = b.ci ? (b.value >= 0 ? y(b.ci[1]) : y(b.ci[0])) : y(b.value);
           const tip = (
             <>
               <div className="font-semibold">{b.name}</div>
               <div>
                 {fixed(b.value, digits)}
                 {unit ? ` ${unit}` : ""}
-                {b.ci ? ` (95% CI ${fixed(b.ci[0], digits)} to ${fixed(b.ci[1], digits)})` : ""}
               </div>
               {b.detail ? <div className="text-muted-foreground">{b.detail}</div> : null}
             </>
           );
+          const fill = b.reference === "trivial" ? "url(#lb-hatch)" : b.reference === "ceiling" ? "#FFFFFF" : b.color;
           return (
             <g
               key={b.id}
@@ -102,27 +103,21 @@ export default function BarChart({ bars, higherIsBetter, digits, unit, height: b
                 width={barW}
                 height={h}
                 rx={2}
-                fill={b.reference ? "url(#lb-hatch)" : b.color}
-                stroke={b.reference ? "#B5B3BD" : "none"}
+                fill={fill}
+                stroke={b.reference ? (b.reference === "ceiling" ? "#6B6878" : "#B5B3BD") : "none"}
+                strokeDasharray={b.reference === "ceiling" ? "3 2" : undefined}
               />
-              {b.ci ? (
-                <g stroke="#3A3842" strokeWidth={1}>
-                  <line x1={cx} x2={cx} y1={y(b.ci[0])} y2={y(b.ci[1])} />
-                  <line x1={cx - 3} x2={cx + 3} y1={y(b.ci[0])} y2={y(b.ci[0])} />
-                  <line x1={cx - 3} x2={cx + 3} y1={y(b.ci[1])} y2={y(b.ci[1])} />
-                </g>
-              ) : null}
               <text
                 x={cx}
-                y={b.value >= 0 ? Math.min(end, top) - 5 : Math.max(end, top + h) + 12}
+                y={b.value >= 0 ? top - 6 : top + h + 14}
                 textAnchor="middle"
-                fontSize={12}
+                fontSize={13}
                 fontWeight={600}
                 fill={INK}
               >
                 {fixed(b.value, digits)}
               </text>
-              <text x={cx} y={height - margin.bottom + 16} textAnchor="middle" fontSize={11} fill={INK}>
+              <text x={cx} y={height - margin.bottom + 16} textAnchor="middle" fontSize={12} fill={INK}>
                 {lines[i].map((line, k) => (
                   <tspan key={k} x={cx} dy={k === 0 ? 0 : 13}>
                     {line}

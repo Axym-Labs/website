@@ -6,16 +6,14 @@ import Footer from "@/components/Footer";
 import SectionHeading from "@/components/SectionHeading";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import type { WorkItem } from "@/data/work-items";
-import { getWorkItems, updateEntries, workEntries } from "@/data/work-items";
-import { useEffect, useState } from "react";
+import { updateEntries, workEntries, workIndex } from "@/data/work-items";
+import { useEffect } from "react";
 import { setPageMetadata } from "@/lib/seo";
 
 const Index = () => {
-  const [workItems, setWorkItems] = useState<WorkItem[]>([]);
+  const workItems = workIndex;
 
   useEffect(() => {
-    getWorkItems().then(setWorkItems);
     setPageMetadata({
       title: "Axym Labs",
       description: "Axym Labs is a small deep learning research group working on learning methods, neuron simulation, and interpretability.",

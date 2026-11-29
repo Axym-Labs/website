@@ -19,12 +19,26 @@ const AxobenchLeaderboard = lazy(() => import("./pages/AxobenchLeaderboard"));
 
 const queryClient = new QueryClient();
 
+/** On navigation: scroll to the element named by the URL's hash (e.g. /#updates), else to the top. */
 export function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    if (!hash) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    // The target may render a few frames after the route; look for it for up to a second.
+    let frame = 0;
+    let tries = 0;
+    const seek = () => {
+      const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (target) target.scrollIntoView();
+      else if (tries++ < 60) frame = requestAnimationFrame(seek);
+    };
+    seek();
+    return () => cancelAnimationFrame(frame);
+  }, [pathname, hash]);
 
   return null;
 }

@@ -1,4 +1,6 @@
 import fm from "front-matter";
+import workIndexItems from "virtual:work-index";
+import { linksFromContent, type ResourceLink } from "./resource-links";
 
 export interface WorkItem {
   slug: string;
@@ -81,6 +83,12 @@ const latexHtmlFiles = import.meta.glob('../generated/work/*.html', {
   import: 'default',
 });
 
+/**
+ * Every work item without its page content, built from the front matter and the links line at build time
+ * (vite.config.ts, virtual:work-index), so lists render on the first paint without fetching each page.
+ */
+export const workIndex: WorkItem[] = workIndexItems;
+
 export async function getWorkItems(): Promise<WorkItem[]> {
   const entries = Object.entries({ ...markdownFiles, ...latexHtmlFiles });
 
@@ -94,31 +102,14 @@ export async function getWorkItems(): Promise<WorkItem[]> {
   return workItems;
 }
 
-export interface ResourceLink {
-  /** Icon kind: arxiv, alphaxiv, hfpapers, github, huggingface, code, data, docs, package, demo, home, email. */
-  kind: string;
-  label: string;
-  url: string;
-}
-
-const decodeEntities = (text: string) =>
-  text
-    .replace(/<[^>]+>/g, "")
-    .replace(/&amp;/g, "&")
-    .replace(/&#x([0-9a-f]+);/gi, (_m, hex: string) => String.fromCodePoint(parseInt(hex, 16)))
-    .replace(/&#(\d+);/g, (_m, dec: string) => String.fromCodePoint(Number(dec)))
-    .trim();
+export type { ResourceLink } from "./resource-links";
 
 /**
  * Links of an item: the links line of its LaTeX page (\makepublicationlinks),
  * or the front-matter `links` of a Markdown item.
  */
 export function resourceLinks(item: Pick<WorkItem, "content" | "links">): ResourceLink[] {
-  const links: ResourceLink[] = [];
-  const anchor = /<a\s+class=['"][^'"]*\bpublication-link-([a-z]+)['"]\s+href=['"]([^'"]+)['"][^>]*>([\s\S]*?)<\/a>/g;
-  for (const match of item.content?.matchAll(anchor) ?? []) {
-    links.push({ kind: match[1], url: match[2].replace(/&amp;/g, "&"), label: decodeEntities(match[3]) });
-  }
+  const links = linksFromContent(item.content);
   for (const link of item.links ?? []) {
     links.push({ kind: link.kind ?? "home", label: link.label, url: link.url });
   }

@@ -5,143 +5,94 @@ import Navbar from "@/components/Navbar";
 import { setPageMetadata } from "@/lib/seo";
 import BarChart, { type Bar } from "@/leaderboard/BarChart";
 import { ChartCard } from "@/leaderboard/ChartCard";
-import ScatterChart, { FRONTIER, REGION, type Dot } from "@/leaderboard/ScatterChart";
+import LineChart from "@/leaderboard/LineChart";
+import ScatterChart, { FRONTIER, type Dot } from "@/leaderboard/ScatterChart";
 import Toggle from "@/leaderboard/Toggle";
-import { leaderboard, METRICS, type Efficiency, type MetricKey, type Model, type Split } from "@/leaderboard/data";
+import { FIDELITY_KEYS, leaderboard, METRICS, type FidelityKey, type Model, type Scale, type Split } from "@/leaderboard/data";
 import { compact, fixed, formatDate } from "@/leaderboard/format";
 
 export const LEADERBOARD_SLUG = "axobench-private-test";
 const TITLE = "AxoBench Private Test Leaderboard";
 const SUMMARY = "Learned neuron models scored on 1,875 unreleased AxoBench v2 test traces: spike timing, voltage accuracy and efficiency.";
-const { test_set: SET, models: MODELS, reference: REFERENCE } = leaderboard;
+const { test_set: SET, models: MODELS, trivial: TRIVIAL, ceiling: CEILING } = leaderboard;
+
+/** Prose on this page uses the paragraph style of the research-update pages. */
+const PROSE = "text-[1.0625rem] leading-[1.66] text-foreground";
 
 const SPLITS: { value: Split; label: string }[] = [
   { value: "training", label: `Seen (${SET.seen_cells})` },
   { value: "heldout", label: `Held out (${SET.heldout_cells})` },
 ];
 const SPLIT_LINE: Record<Split, string> = {
-  training: "Seen cells have public training data; every model was trained on them.",
-  heldout: "Held-out cells were used by no model in training. The TCN learns one embedding per training cell and cannot run on them.",
+  training: "Seen cells have public training data, and every model was trained on them.",
+  heldout: "No model was trained on the held-out cells. The TCN learns one embedding per training cell and cannot run on them.",
 };
-type VoltageView = "skill" | "error";
-const VOLTAGE_VIEWS: { value: VoltageView; label: string }[] = [
+const SCALES: { value: Scale; label: string }[] = [
   { value: "skill", label: "Skill" },
-  { value: "error", label: "Absolute error" },
+  { value: "absolute", label: "Absolute" },
 ];
-
-/** The three fidelity metrics shown, following the voltage toggle. */
-const fidelityKeys = (view: VoltageView): MetricKey[] =>
-  view === "skill" ? ["mean_f1", "event_skill", "subthreshold_skill"] : ["mean_f1", "event_error_mv", "subthreshold_error_mv"];
 
 type EfficiencyKey = "throughput" | "memory_mib" | "macs_per_ms";
-const EFFICIENCY: { key: EfficiencyKey; label: string; axis: string; higher: boolean; format: (v: number) => string; unit: string }[] = [
-  { key: "throughput", label: "Throughput", axis: "Neuron-ms per second", higher: true, format: compact, unit: "neuron-ms/s" },
-  { key: "memory_mib", label: "Memory", axis: "MiB per neuron", higher: false, format: compact, unit: "MiB per neuron" },
-  { key: "macs_per_ms", label: "Multiply-adds", axis: "Multiply-adds per ms", higher: false, format: compact, unit: "per ms" },
+const EFFICIENCY: { key: EfficiencyKey; label: string; axis: string; higher: boolean }[] = [
+  { key: "throughput", label: "throughput", axis: "Neuron-ms per second", higher: true },
+  { key: "memory_mib", label: "memory", axis: "MiB per neuron", higher: false },
+  { key: "macs_per_ms", label: "multiply-adds", axis: "Multiply-adds per ms", higher: false },
 ];
 
-const detail = (m: Model) =>
-  `${m.source}${m.note ? ` · ${m.note}` : ""}${m.efficiency ? ` · ${compact(m.efficiency.parameters)} parameters` : ""}`;
-
 const shown = (split: Split) => MODELS.filter((m) => m[split]);
+const detail = (m: Model) => `${m.source}${m.note ? ` · ${m.note}` : ""}${m.efficiency ? ` · ${compact(m.efficiency.parameters)} parameters` : ""}`;
 
-function bars(split: Split, key: MetricKey): Bar[] {
-  const out: Bar[] = shown(split).map((m) => ({
-    id: m.id,
-    name: m.name,
-    color: m.color,
-    value: m[split]![key].value,
-    ci: m[split]![key].ci,
-    detail: detail(m),
-  }));
-  if (key === "event_error_mv" || key === "subthreshold_error_mv") {
-    out.push({ id: "reference", name: REFERENCE.name, color: REFERENCE.color, value: REFERENCE[split][key], reference: true, detail: "Predicts each trace's mean voltage" });
+function bars(split: Split, key: FidelityKey, scale: Scale): Bar[] {
+  const out: Bar[] = shown(split).map((m) => ({ id: m.id, name: m.name, color: m.color, value: m[split]![scale][key], detail: detail(m) }));
+  if (scale === "absolute") {
+    if (key !== "mean_f1") out.push({ id: "trivial", name: TRIVIAL.name, color: "", value: TRIVIAL[split][key], reference: "trivial", detail: "Predicts each trace's mean voltage" });
+    out.push({ id: "ceiling", name: CEILING.name, color: "", value: CEILING[key], reference: "ceiling", detail: "NEURON re-run at half its time step, mean over the eleven Allen cells" });
   }
   return out;
 }
 
-function dots(split: Split, metric: MetricKey, key: EfficiencyKey): Dot[] {
+function dots(split: Split, key: FidelityKey, scale: Scale, efficiency: EfficiencyKey): Dot[] {
   return shown(split)
     .filter((m) => m.efficiency)
-    .map((m) => ({ id: m.id, name: m.name, color: m.color, x: m.efficiency![key], y: m[split]![metric].value, ci: m[split]![metric].ci }));
+    .map((m) => ({ id: m.id, name: m.name, color: m.color, x: m.efficiency![efficiency], y: m[split]![scale][key] }));
 }
 
-/** Corner of the region that is better than every baseline on both axes. */
-function baselineCorner(split: Split, metric: MetricKey, key: EfficiencyKey, higherX: boolean): { x: number; y: number } | null {
-  const baselines = shown(split).filter((m) => m.family === "baseline" && m.efficiency);
-  if (!baselines.length) return null;
-  const ys = baselines.map((m) => m[split]![metric].value);
-  const xs = baselines.map((m) => m.efficiency![key]);
-  return {
-    x: higherX ? Math.max(...xs) : Math.min(...xs),
-    y: METRICS[metric].higherIsBetter ? Math.max(...ys) : Math.min(...ys),
-  };
-}
-
-function ranked(models: Model[], pick: (m: Model) => number | undefined, higherIsBetter: boolean) {
-  return models
-    .flatMap((m) => {
-      const value = pick(m);
-      return value === undefined ? [] : [{ model: m, value }];
-    })
-    .sort((a, b) => (higherIsBetter ? b.value - a.value : a.value - b.value));
-}
-
-/** The leader of a metric and the next two, as in the summary cards of artificialanalysis.ai. */
-function Leader({ label, rows, show }: { label: string; rows: { model: Model; value: number }[]; show: (v: number) => string }) {
-  const [first, ...rest] = rows;
-  if (!first) return null;
+function Section({ title, children, aside }: { title: string; children: ReactNode; aside?: ReactNode }) {
   return (
-    <div className="rounded-xl border border-border bg-white px-4 py-3">
-      <p className="text-[0.7rem] font-medium uppercase tracking-[0.08em] text-muted-foreground">{label}</p>
-      <p className="mt-1.5 flex flex-wrap items-baseline justify-between gap-x-2">
-        <span className="flex min-w-0 items-center gap-2 text-[0.95rem] font-semibold text-foreground">
-          <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-[2px]" style={{ background: first.model.color }} />
-          <span className="truncate">{first.model.name}</span>
-        </span>
-        <span className="text-[1.05rem] font-semibold tabular-nums text-foreground">{show(first.value)}</span>
-      </p>
-      <p className="mt-1 hidden truncate text-[0.75rem] text-muted-foreground sm:block">
-        then {rest.slice(0, 2).map((r) => `${r.model.name} ${show(r.value)}`).join(" · ")}
-      </p>
-    </div>
-  );
-}
-
-function SectionHeading({ title, children }: { title: string; children?: ReactNode }) {
-  return (
-    <div className="mt-14 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-      <h2 className="font-serif text-[1.6rem] leading-tight text-foreground">{title}</h2>
-      {children}
-    </div>
+    <section className="mt-16">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+        <h2 className="font-serif text-[1.75rem] leading-tight text-foreground">{title}</h2>
+        {aside}
+      </div>
+      <div className="mt-5">{children}</div>
+    </section>
   );
 }
 
 const AxobenchLeaderboard = () => {
   const [split, setSplit] = useState<Split>("training");
-  const [voltage, setVoltage] = useState<VoltageView>("skill");
+  const [scale, setScale] = useState<Scale>("skill");
 
   useEffect(() => {
     setPageMetadata({ title: `${TITLE} | Axym Labs`, description: SUMMARY, path: `/work/${LEADERBOARD_SLUG}/`, type: "article" });
   }, []);
 
-  const metrics = fidelityKeys(voltage);
-  const models = shown(split);
-  const fidelityLeaders = metrics.map((key) => {
+  const card = (key: FidelityKey) => {
     const spec = METRICS[key];
-    return {
-      label: spec.unit ? `${spec.label}, ${spec.unit}` : spec.label,
-      rows: ranked(models, (m) => m[split]?.[key].value, spec.higherIsBetter),
-      show: (v: number) => fixed(v, spec.digits),
-    };
-  });
-  const efficiencyLeaders = EFFICIENCY.map((e) => ({
-    label: `${e.label}, ${e.unit}`,
-    rows: ranked(models, (m) => m.efficiency?.[e.key as keyof Efficiency], e.higher),
-    show: e.format,
-  }));
+    return (
+      <ChartCard key={key} title={spec.title[scale]} note={spec.note}>
+        <BarChart
+          bars={bars(split, key, scale)}
+          higherIsBetter={spec.higherIsBetter[scale]}
+          digits={spec.digits[scale]}
+          unit={scale === "absolute" && key !== "mean_f1" ? "mV" : undefined}
+          max={scale === "skill" ? 100 : undefined}
+          height={key === "mean_f1" ? 300 : 260}
+        />
+      </ChartCard>
+    );
+  };
   const population = MODELS.find((m) => m.id === leaderboard.population_runtime.model);
-
   const facts: [string, string][] = [
     ["Traces", SET.traces.toLocaleString("en-US")],
     ["Cells", `${SET.cells}`],
@@ -155,24 +106,25 @@ const AxobenchLeaderboard = () => {
       <Navbar />
       <main className="pt-[var(--nav-h)]">
         <div className="mx-auto w-full max-w-[84rem] px-4 pb-20 pt-10 sm:px-8 sm:pt-14 lg:px-12">
-          <header>
-            <p className="text-[0.75rem] font-medium uppercase tracking-[0.12em] text-primary">
+          <header className="max-w-[52rem]">
+            <p className="text-[0.8rem] font-medium uppercase tracking-[0.12em] text-primary">
               Leaderboard <span className="mx-1.5 text-muted-foreground/60">·</span>
               <Link to="/work/axobench/" className="hover:underline">
                 AxoBench v2
               </Link>
             </p>
             <h1 className="mt-2 font-serif text-[2rem] leading-[1.1] text-foreground sm:text-[2.6rem]">{TITLE}</h1>
-            <p className="mt-3 max-w-[46rem] text-[1rem] leading-relaxed text-muted-foreground">
+            <p className={`mt-4 ${PROSE}`}>
               Learned models of single neurons, scored on test traces that were never released. Each model predicts the spikes and somatic voltage of a
-              detailed simulation from six seconds of synaptic input.
+              detailed simulation from six seconds of synaptic input. Skills run from 0, a constant prediction, to 100, the simulator re-run at half its
+              time step.
             </p>
-            <p className="mt-3 text-[0.85rem] leading-relaxed text-muted-foreground">
+            <p className={`mt-3 ${PROSE}`}>
               {facts.map(([key, value], i) => (
                 <Fragment key={key}>
-                  {i > 0 ? <span className="mx-1.5 text-muted-foreground/60"> · </span> : null}
+                  {i > 0 ? <span className="mx-1.5 text-muted-foreground"> · </span> : null}
                   <span className="whitespace-nowrap">
-                    {key}: <span className="font-semibold text-foreground">{value}</span>
+                    {key}: <span className="font-semibold">{value}</span>
                   </span>
                 </Fragment>
               ))}
@@ -181,119 +133,112 @@ const AxobenchLeaderboard = () => {
 
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
             <Toggle<Split> label="Cells" options={SPLITS} value={split} onChange={setSplit} />
-            <Toggle<VoltageView> label="Voltage" options={VOLTAGE_VIEWS} value={voltage} onChange={setVoltage} />
+            <Toggle<Scale> label="Scale" options={SCALES} value={scale} onChange={setScale} />
           </div>
-          <p className="mt-2 text-[0.82rem] text-muted-foreground">{SPLIT_LINE[split]}</p>
+          <p className={`mt-3 ${PROSE} text-muted-foreground`}>{SPLIT_LINE[split]}</p>
 
-          <SectionHeading title="Fidelity" />
-          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-            {fidelityLeaders.map((l) => (
-              <Leader key={l.label} {...l} />
-            ))}
-          </div>
-          <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
-            {metrics.map((key) => {
-              const spec = METRICS[key];
-              return (
-                <ChartCard key={key} title={spec.label} note={spec.note} definition={spec.definition}>
-                  <BarChart bars={bars(split, key)} higherIsBetter={spec.higherIsBetter} digits={spec.digits} unit={spec.unit} />
-                </ChartCard>
-              );
-            })}
-          </div>
+          <Section title="Fidelity">
+            <div className="mx-auto w-full lg:w-3/4">{card("mean_f1")}</div>
+            <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
+              {card("event_error_mv")}
+              {card("subthreshold_error_mv")}
+            </div>
+          </Section>
 
-          <SectionHeading title="Efficiency">
-            <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.8rem] text-muted-foreground">
-              <span className="inline-flex items-center gap-1.5">
-                <span aria-hidden className="inline-block h-3 w-4 rounded-[2px]" style={{ background: REGION }} /> More accurate and more efficient than every
-                baseline
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <svg width="22" height="10" aria-hidden>
-                  <line x1="1" x2="21" y1="5" y2="5" stroke={FRONTIER} strokeWidth="1.3" strokeDasharray="2 3" />
+          <Section
+            title="Efficiency"
+            aside={
+              <p className="inline-flex items-center gap-2 text-[0.95rem] text-muted-foreground">
+                <svg width="24" height="10" aria-hidden>
+                  <line x1="1" x2="23" y1="5" y2="5" stroke={FRONTIER} strokeWidth="1.3" strokeDasharray="2 3" />
                 </svg>
                 Pareto frontier
-              </span>
-            </p>
-          </SectionHeading>
-          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-            {efficiencyLeaders.map((l) => (
-              <Leader key={l.label} {...l} />
-            ))}
-          </div>
-          <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
-            {metrics.flatMap((metric) =>
-              EFFICIENCY.map((e) => {
-                const spec = METRICS[metric];
-                return (
-                  <ChartCard key={`${metric}-${e.key}`} title={`${spec.label} vs. ${e.label.toLowerCase()}`} note={`${spec.higherIsBetter ? "Upper" : "Lower"} ${e.higher ? "right" : "left"} is better`}>
-                    <ScatterChart
-                      dots={dots(split, metric, e.key)}
-                      higherXIsBetter={e.higher}
-                      higherYIsBetter={spec.higherIsBetter}
-                      xLabel={e.axis}
-                      yLabel={spec.unit ? `${spec.label} (${spec.unit})` : spec.label}
-                      yDigits={spec.digits}
-                      formatX={e.format}
-                      region={baselineCorner(split, metric, e.key, e.higher)}
-                    />
-                  </ChartCard>
-                );
-              }),
-            )}
+              </p>
+            }
+          >
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+              {FIDELITY_KEYS.flatMap((key) =>
+                EFFICIENCY.map((e) => {
+                  const spec = METRICS[key];
+                  return (
+                    <ChartCard key={`${key}-${e.key}`} title={`${spec.title[scale]} vs. ${e.label}`}>
+                      <ScatterChart
+                        dots={dots(split, key, scale, e.key)}
+                        higherXIsBetter={e.higher}
+                        higherYIsBetter={spec.higherIsBetter[scale]}
+                        xLabel={e.axis}
+                        yLabel={spec.title[scale]}
+                        yDigits={spec.digits[scale]}
+                        formatX={compact}
+                        yMax={scale === "skill" ? 100 : undefined}
+                      />
+                    </ChartCard>
+                  );
+                }),
+              )}
+            </div>
+          </Section>
+
+          <div className="mx-auto mt-16 w-full lg:w-3/4">
+            <ChartCard title="Spike F1 against matching tolerance" note="Mean F1 is the average of each curve">
+              <LineChart
+                series={shown(split).map((m) => ({ id: m.id, name: m.name, color: m.color, values: m[split]!.f1_curve }))}
+                xs={[0, 1, 2, 3, 4, 5]}
+                xLabel="Matching tolerance (ms)"
+                yLabel="F1"
+                formatX={(v) => `${v} ms`}
+              />
+            </ChartCard>
           </div>
 
-          <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-[1.4fr_1fr]">
+          <div className="mt-16 grid grid-cols-1 gap-10 lg:grid-cols-[1.4fr_1fr]">
             <section>
-              <h2 className="font-serif text-[1.35rem] leading-tight text-foreground">How models are evaluated</h2>
-              <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[0.9rem] leading-relaxed text-foreground/85 marker:text-muted-foreground">
+              <h2 className="font-serif text-[1.75rem] leading-tight text-foreground">Evaluation</h2>
+              <ul className={`mt-4 list-disc space-y-2 pl-5 marker:text-muted-foreground ${PROSE}`}>
                 <li>Input: 6 s of synaptic events on {SET.channels.toLocaleString("en-US")} channels at 1 ms. Target: the spikes and somatic voltage of a detailed NEURON model.</li>
                 <li>Test set: {SET.traces_per_cell} unreleased traces per cell from the same simulations as the public splits; the first 500 ms of each trace are not scored.</li>
-                <li>Mean F1: predicted spikes matched to true spikes within 0 to 5 ms, F1 averaged over the six tolerances; each model's spike threshold is set on the cell's public validation traces.</li>
-                <li>Voltage: RMSE near spikes and voltage extremes (event error) and at all other steps (subthreshold error); skill compares each error with predicting the trace's mean voltage.</li>
+                <li>Mean F1: predicted spikes are matched to true spikes within 0 to 5 ms, and F1 is averaged over the six tolerances. Each model's spike threshold is set on the cell's public validation traces.</li>
+                <li>Voltage: RMSE near spikes and voltage extremes (event error) and at all other time steps (subthreshold error).</li>
                 <li>
                   Efficiency: one RTX 5090, single precision, batches of 6 s traces at the fastest batch size up to 8 GB; memory is the peak GPU memory per
                   simulated neuron.
-                  {population ? (
-                    <>
-                      {" "}
-                      In its population runtime, {population.name} runs {(leaderboard.population_runtime.neurons / 2 ** 20).toFixed(0)}M neurons with{" "}
-                      {leaderboard.population_runtime.contacts} contacts each at about real time.
-                    </>
-                  ) : null}
+                  {population ? ` In its population runtime, ${population.name} runs ${Math.round(leaderboard.population_runtime.neurons / 2 ** 20)}M neurons with ${leaderboard.population_runtime.contacts} contacts each at about real time.` : ""}
                 </li>
-                <li>Scores are averaged over cells; whiskers show 95% bootstrap intervals over test traces.</li>
+                <li>Scores are averaged over cells, and over three training seeds for the TCN and the Branch-ELM.</li>
               </ul>
+              <p className={`mt-4 ${PROSE}`}>
+                More about the benchmark on the{" "}
+                <Link to="/work/axobench/" className="text-primary underline decoration-primary/30 underline-offset-2 hover:decoration-primary">
+                  AxoBench project page
+                </Link>
+                .
+              </p>
             </section>
             <section>
-              <h2 className="font-serif text-[1.35rem] leading-tight text-foreground">Models</h2>
-              <ul className="mt-3 space-y-2 text-[0.85rem] leading-snug">
+              <h2 className="font-serif text-[1.75rem] leading-tight text-foreground">Models</h2>
+              <ul className={`mt-4 space-y-2 ${PROSE}`}>
                 {MODELS.map((m) => (
                   <li key={m.id} className="flex gap-2.5">
-                    <span aria-hidden className="mt-[0.3rem] h-2.5 w-2.5 shrink-0 rounded-[2px]" style={{ background: m.color }} />
+                    <span aria-hidden className="mt-[0.55rem] h-2.5 w-2.5 shrink-0 rounded-[2px]" style={{ background: m.color }} />
                     <span>
                       <a href={m.url} className="font-medium text-foreground hover:text-primary hover:underline">
                         {m.name}
                       </a>
-                      <span className="text-muted-foreground">
-                        {" "}
-                        · {m.source}
-                        {m.note ? `, ${m.note}` : ""}. Trained on {m.data.replace("AxoBench training traces", "the public training traces")}.
-                      </span>
+                      <span className="text-muted-foreground"> · {m.source} · {m.data}</span>
                     </span>
                   </li>
                 ))}
               </ul>
-              <p className="mt-3 text-[0.8rem] leading-relaxed text-muted-foreground">
-                Held-out cells have no validation traces: models trained on several cells use the median threshold of their training cells, and the
-                twelve per-cell Branch-ELMs are each applied and averaged.
-              </p>
             </section>
           </div>
 
-          <p className="mt-10 border-t border-border pt-4 text-[0.8rem] leading-relaxed text-muted-foreground">
+          <p className={`mt-14 ${PROSE}`}>
             Further models can be scored on the private traces on request, from a checkpoint with inference code that maps AxoBench inputs to spikes and
-            somatic voltage (<a href="mailto:dw@axym.org" className="text-foreground underline decoration-border underline-offset-2 hover:text-primary">dw@axym.org</a>).
+            somatic voltage:{" "}
+            <a href="mailto:dw@axym.org" className="text-primary underline decoration-primary/30 underline-offset-2 hover:decoration-primary">
+              dw@axym.org
+            </a>
+            .
           </p>
         </div>
       </main>

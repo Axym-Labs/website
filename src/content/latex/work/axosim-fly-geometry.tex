@@ -163,18 +163,10 @@ These results support a flat-structure-plus-deviations picture in which the flat
   {A two-dimensional UMAP of the learned motion subspace colored by direction.}
   {Motion-subspace UMAP by direction.}
 
-\ifdefined\HCode
-  \refstepcounter{figure}%
-  \ifvmode\IgnorePar\fi\EndP
-  \HCode{<figure class="publication-figure"><video class="publication-video publication-loop" autoplay muted loop playsinline preload="auto" poster="/work/axosim/umap-rotation-poster.png" aria-label="Two three-dimensional UMAP point clouds of the 720 trials from the 60 analyzed photographs rotating side by side: the learned motion subspace forms a ring coloured by motion direction, with ovals marking four direction sectors; the raw T4/T5 voltage places the twelve directions of each photograph on nearly one point, coloured by image source, with ovals marking individual photographs."><source src="/work/axosim/umap-rotation.mp4" type="video/mp4"><source src="/work/axosim/umap-rotation.webm" type="video/webm"></video><figcaption>}%
-  \textbf{Figure \thefigure.} Three-dimensional UMAPs of the motion subspace and raw voltage.%
-  \HCode{</figcaption></figure>}\ShowPar
-\else
-  \publicationfigure[\linewidth]
-    {figures/umap-rotation-poster.png}{/work/axosim/umap-rotation-poster.png}
-    {Three-dimensional UMAPs of the learned motion subspace and raw voltage, with direction sectors and individual photographs outlined.}
-    {Three-dimensional UMAPs of the motion subspace and raw voltage.}
-\fi
+\publicationfigure[0.62\linewidth]
+  {figures/learned-subspace-3d.png}{/work/axosim/learned-subspace-3d.png}
+  {A three-dimensional UMAP of the learned motion subspace colored by direction, with ovals marking four direction sectors.}
+  {Three-dimensional UMAP of the motion subspace with four direction sectors.}
 
 The subspace and the classifier are fitted on 48 of the 60 photographs, and the correlation and accuracy above are measured on the other twelve.
 
@@ -221,6 +213,21 @@ Holding each of the 60 analyzed photographs still shows where the oscillation li
   {figures/held-oscillation-by-type.png}{/work/axosim/held-oscillation-by-type.png}
   {Oscillation of each cell type's mean voltage under 60 held photographs, colored by its dominant frequency.}
   {Oscillation by cell type under held photographs.}
+
+In the space of the mean voltages of T4a, T4c and Tm3, the held oscillation traces a ring in the T4a--T4c plane at about 28~Hz, which the 20~Hz rhythm of Tm3 spreads into a band.
+
+\ifdefined\HCode
+  \refstepcounter{figure}%
+  \ifvmode\IgnorePar\fi\EndP
+  \HCode{<figure class="publication-figure"><video class="publication-video publication-loop" autoplay muted loop playsinline preload="auto" poster="/work/axosim/held-orbit-rotation-poster.png" aria-label="Three panels rotating in sync, one per held photograph (an eastern gray squirrel, a suit and a common green darner), each showing the mean voltage of T4a, T4c and Tm3 from 0.42 to 1.42 seconds after the photograph appears as a three-dimensional trajectory with a moving head. Seen from above, each trajectory circles a ring in the T4a-T4c plane; seen from the side, the ring spreads into a band along Tm3."><source src="/work/axosim/held-orbit-rotation.mp4" type="video/mp4"><source src="/work/axosim/held-orbit-rotation.webm" type="video/webm"></video><figcaption>}%
+  \textbf{Figure \thefigure.} Held-photograph oscillation in the mean voltage of T4a, T4c and Tm3 for three of the 60 photographs.%
+  \HCode{</figcaption></figure>}\ShowPar
+\else
+  \publicationfigure[\linewidth]
+    {figures/held-orbit-rotation-poster.png}{/work/axosim/held-orbit-rotation-poster.png}
+    {Three held photographs as three-dimensional trajectories of the mean voltage of T4a, T4c and Tm3: rings in the T4a-T4c plane spread into bands along Tm3.}
+    {Held-photograph oscillation in the mean voltage of T4a, T4c and Tm3 for three of the 60 photographs.}
+\fi
 
 To test whether this phenomenon is replicated precisely rather than just conceptually, we hold six images constant for four seconds and then displace every free recurrent-state variable with Gaussian noise scaled to either $0.10$ or $0.25$ times its state component's standard deviation around the orbit. The state comprises 32 GRU state values, 64 synaptic filter traces and one propagated activity value for each of 39,901 recurrent cells. We exclude the 5,768 retinal-input cells because their propagated activity is externally clamped before every graph update, so their hidden states cannot affect the recurrent dynamics. At 20-millisecond intervals, we measure the minimum standardized RMS distance from the perturbed state to any phase of the pre-perturbation orbit and subtract the distance of a matched unperturbed continuation.
 

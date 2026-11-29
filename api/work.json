@@ -11,15 +11,6 @@
       "url": "https://axo.axym.org"
     },
     {
-      "slug": "axobench-private-test",
-      "title": "Results on the AxoBench Private Test Set",
-      "eyebrow": "BENCHMARK",
-      "category": "update",
-      "summary": "We score two AxoSim models and three published neuron surrogate architectures on the 1,875 withheld test traces of AxoBench v2, measuring spike timing, the voltage error near and between spikes, and the compute each model needs.",
-      "date": "2026-11-29",
-      "url": "https://axym.org/work/axobench-private-test/"
-    },
-    {
       "slug": "hierarchical-data-hypothesis",
       "title": "The Hierarchical Data Hypothesis",
       "eyebrow": "DATA DISTRIBUTIONS",
@@ -36,6 +27,15 @@
       "summary": "We measure which MLP parameter groups the training loss of a supervised and a self-supervised ViT-B/16 is sensitive to on 50,000 ImageNet images. Sensitivity becomes class-specific in the second half of both networks, it is carried increasingly by WordNet supergroups with depth, and its class geometry follows the WordNet hierarchy most closely in the middle blocks.",
       "date": "2026-11-17",
       "url": "https://axym.org/work/kpsa-class-sensitivity/"
+    },
+    {
+      "slug": "axobench-private-test",
+      "title": "AxoBench Private Test Leaderboard",
+      "eyebrow": "LEADERBOARD",
+      "category": "update",
+      "summary": "Learned neuron models scored on 1,875 unreleased AxoBench v2 test traces, for twelve seen and three held-out cells, by spike timing, voltage accuracy and efficiency.",
+      "date": "2026-11-29",
+      "url": "https://axym.org/work/axobench-private-test/"
     },
     {
       "slug": "qwen-sensitivity-hubs",

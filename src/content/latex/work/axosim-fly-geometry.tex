@@ -25,7 +25,7 @@
 
 \ifdefined\HCode
   \ifvmode\IgnorePar\fi\EndP
-  \HCode{<figure class="publication-figure"><video class="publication-video" controls muted playsinline preload="metadata" poster="/work/axosim/axosim-neural-landscape-poster.png?v=space-20261019"><source src="/work/axosim/axosim-neural-landscape.mp4?v=space-20261019" type="video/mp4">Your browser does not support embedded video.</video><figcaption>Neural-state trajectory under three video clips and three held ISS photographs.</figcaption></figure>}\ShowPar
+  \HCode{<figure class="publication-figure"><video class="publication-video" controls muted playsinline preload="metadata" poster="/work/axosim/axosim-neural-landscape-poster.png?v=small-20261129"><source src="/work/axosim/axosim-neural-landscape.mp4?v=small-20261129" type="video/mp4">Your browser does not support embedded video.</video><figcaption>Neural-state trajectory under three video clips and three held ISS photographs.</figcaption></figure>}\ShowPar
 \else
   \publicationfigure[\linewidth]
     {figures/axosim-neural-landscape-poster.png}{/work/axosim/axosim-neural-landscape-poster.png}
@@ -71,7 +71,7 @@ The display set contains 500 ImageNet validation images and 500 licensed iNatura
 
 \section{Dataset construction: disentangling motion from image texture}
 
-All 12,000 trials fit the unsupervised UMAPs, and 720 trials from the generalization metrics are measured on a separate 60-image cohort. UMAPs of the full recording show substantial structure.
+The unsupervised UMAPs are fitted on 4,680 trials from 390 photographs, the 60 scored photographs and 330 display photographs drawn alternately from both sources, and the generalization metrics are measured on the 720 trials of the 60-image cohort. The raw UMAPs are organized almost entirely by photograph, since the twelve motion directions of one photograph fall on nearly the same point.
 
 \publicationfigure[\linewidth]
   {figures/activation-umaps.jpg}{/work/axosim/activation-umaps.jpg}
@@ -92,7 +92,7 @@ Specifically, we construct the dataset as follows:
 \item Center-crop each photograph to square luminance and translate it by 48 pixels in each of twelve directions.
 \item Sample the moving image on the 721-column hexagonal retinal lattice and run the full 45,669-cell graph for 320 milliseconds.
 \item Record all 5,768 T4a--d and T5a--d cells, read their AxoSim soma voltage in millivolts, and average the last 120 milliseconds.
-\item Keep 48 complete photographs for representation development and open twelve additional photographs only for the final score. The other 940 images affect unsupervised display geometry only.
+\item Keep 48 complete photographs for representation development and open twelve additional photographs only for the final score. The 330 display photographs affect unsupervised display geometry only.
 \end{itemize}
 
 Visual networks trained specifically for motion estimation would likely show stronger direction structure in their raw states.
@@ -173,13 +173,13 @@ These results support a weak flat-structure-plus-deviations picture. A compact s
 \ifdefined\HCode
   \refstepcounter{figure}%
   \ifvmode\IgnorePar\fi\EndP
-  \HCode{<figure class="publication-figure"><video class="publication-video publication-loop" autoplay muted loop playsinline preload="auto" poster="/work/axosim/umap-rotation-poster.png" aria-label="Two three-dimensional UMAP point clouds rotating side by side: the learned motion subspace forms a ring coloured by motion direction, with ovals marking four direction sectors; the raw T4/T5 voltage forms a diffuse cloud coloured by image source, with ovals marking individual photographs."><source src="/work/axosim/umap-rotation.mp4" type="video/mp4"><source src="/work/axosim/umap-rotation.webm" type="video/webm"></video><figcaption>}%
+  \HCode{<figure class="publication-figure"><video class="publication-video publication-loop" autoplay muted loop playsinline preload="auto" poster="/work/axosim/umap-rotation-poster.png" aria-label="Two three-dimensional UMAP point clouds rotating side by side: the learned motion subspace forms a cloud coloured by motion direction in which directions mix; the raw T4/T5 voltage places the twelve directions of each photograph on nearly one point, coloured by image source, with ovals marking individual photographs."><source src="/work/axosim/umap-rotation.mp4" type="video/mp4"><source src="/work/axosim/umap-rotation.webm" type="video/webm"></video><figcaption>}%
   \textbf{Figure \thefigure.} Three-dimensional UMAPs of the motion subspace and raw voltage.%
   \HCode{</figcaption></figure>}\ShowPar
 \else
   \publicationfigure[\linewidth]
     {figures/umap-rotation-poster.png}{/work/axosim/umap-rotation-poster.png}
-    {Three-dimensional UMAPs of the learned motion subspace and raw voltage, with direction sectors and individual photographs outlined.}
+    {Three-dimensional UMAPs of the learned motion subspace and raw voltage, with individual photographs outlined.}
     {Three-dimensional UMAPs of the motion subspace and raw voltage.}
 \fi
 
@@ -218,7 +218,7 @@ Taken together, these figures separate two scales of the response. Retinotopic v
 
 \section{Testing the oscillatory attractor}
 
-The film at the top provides a temporal view of the same idea. It shows the slowly rotating state space of the interactive demo: each pale point is one complete 2,884-neuron population state from a database image or a preset clip, and the film's own states, one every 16~ms, are placed among their nearest neighbours. The line and its glowing red head follow one continuous AxoSim response across three 40-second clips, showing a first-person drone flight along a forest road, a walk down a graffiti-covered lane and koi turning just beneath the water surface, followed by three public-domain ISS photographs, each held for five seconds \cite{nasaiss}. Across the three transitions into the held photographs, the median distance to the photograph's late recurrent orbit falls by a factor of 4.14. The dominant frequency stays the same between consecutive 1.5-second windows in all three held intervals, at 28.00, 29.33 and 27.33~Hz. Oscillation amplitudes range from $0.991\times$ to $1.071\times$. The population descends towards a point in activation space, then oscillates stably around it at the very end. This connects to observed limit-cycle attractors from work on recurrent neural population dynamics, such as those reviewed by Miller, alongside stimulus-linked 20--30 Hz central-brain oscillations and coherent oscillations of membrane potential recorded across neuron pairs in \textit{Drosophila} \cite{miller2016,grabowska2020,franco2025}.
+The film at the top provides a temporal view of the same idea. It shows a slowly rotating three-dimensional embedding of the film's own population states: each pale point is one complete 2,884-neuron state, and the film's states, one every 16~ms, are placed among their nearest neighbours. The line and its glowing red head follow one continuous AxoSim response across three 40-second clips, showing a first-person drone flight along a forest road, a walk down a graffiti-covered lane and koi turning just beneath the water surface, followed by three public-domain ISS photographs, each held for five seconds \cite{nasaiss}. Across the three transitions into the held photographs, the median distance to the photograph's late recurrent orbit falls by a factor of 4.14. The dominant frequency stays the same between consecutive 1.5-second windows in all three held intervals, at 28.00, 29.33 and 27.33~Hz. Oscillation amplitudes range from $0.991\times$ to $1.071\times$. The population descends towards a point in activation space, then oscillates stably around it at the very end. This connects to observed limit-cycle attractors from work on recurrent neural population dynamics, such as those reviewed by Miller, alongside stimulus-linked 20--30 Hz central-brain oscillations and coherent oscillations of membrane potential recorded across neuron pairs in \textit{Drosophila} \cite{miller2016,grabowska2020,franco2025}.
 
 To test whether this phenomenon is replicated precisely rather than just conceptually, we hold six images constant for four seconds and then displace every free recurrent-state variable with Gaussian noise scaled to either $0.10$ or $0.25$ times its state component's standard deviation around the orbit. The state comprises 32 GRU state values, 64 synaptic filter traces and one propagated activity value for each of 39,901 recurrent cells. We exclude the 5,768 retinal-input cells because their propagated activity is externally clamped before every graph update, so their hidden states cannot affect the recurrent dynamics. At 20-millisecond intervals, we measure the minimum standardized RMS distance from the perturbed state to any phase of the pre-perturbation orbit and subtract the distance of a matched unperturbed continuation.
 

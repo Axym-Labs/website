@@ -124,6 +124,8 @@ export interface ReferenceStats {
   images: number;
   stableImages: number;
   stableFraction: number;
+  perturbedStableImages?: number; // stable images that ran the perturbation test (the τ reference)
+  latentImages?: number; // images whose hold states fit the latent space and the state cloud
   reliability: Record<string, number>;
   quantiles: Record<string, number[]>; // 1001 quantiles per statistic
 }

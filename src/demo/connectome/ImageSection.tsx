@@ -359,7 +359,7 @@ export default function ImageSection({ sim, cloud, db, dbError, reference, latti
                   <div className="h-full bg-[#9e9ac8] transition-[width]" style={{ width: `${fraction * 100}%` }} />
                 </div>
                 {PHASES[phase!] ?? phase}
-                {sim.kind === "cpu" && <span className="text-white/45">(CPU mode can take a few minutes)</span>}
+                {sim.kind === "cpu" && <span className="text-white/45">(CPU mode takes several hours)</span>}
               </div>
             )}
           </div>
@@ -483,8 +483,9 @@ export default function ImageSection({ sim, cloud, db, dbError, reference, latti
             {reference && (
               <p className="mt-3 text-xs leading-relaxed text-white/45">
                 Bars give the percentile among {reference.images.toLocaleString()} database images
-                {stable ? ` (orbit rows: among the ${reference.stableImages.toLocaleString()} that reached a stable orbit)` : ""}. Seed-to-seed reliability of
-                τ: {reference.reliability.return_time_spearman_brown.toFixed(2)}.
+                {stable ? ` (orbit rows: among the ${reference.stableImages.toLocaleString()} that reached a stable orbit` : ""}
+                {stable && reference.perturbedStableImages ? `; τ: among the ${reference.perturbedStableImages.toLocaleString()} of them that ran the perturbation test)` : stable ? ")" : ""}.
+                Seed-to-seed reliability of τ: {reference.reliability.return_time_spearman_brown.toFixed(2)}.
               </p>
             )}
           </section>

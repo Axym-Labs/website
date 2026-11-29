@@ -35,6 +35,11 @@ export function useSimulator(): SimulatorHandle {
         setReady(true);
         setStatus(message.kind === "webgpu" ? "Running on your GPU (WebGPU)" : "Running on your CPU (WebGPU unavailable; slower)");
       }
+      if (message.type === "unsupported") {
+        setStatus(
+          "Live simulation needs WebGPU, which this browser does not provide. The videos still play their recorded trajectories; add ?cpu to the address to simulate images on the processor, which takes several hours per image.",
+        );
+      }
       if (message.type === "error" && message.id === undefined) setError(String(message.message));
       listeners.current.forEach((listener) => listener(message));
     };

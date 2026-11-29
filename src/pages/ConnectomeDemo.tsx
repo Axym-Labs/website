@@ -36,6 +36,8 @@ const ConnectomeDemo = () => {
   }, []);
 
   const images = reference ? reference.images.toLocaleString() : "the";
+  const cloudImages = reference?.latentImages ? reference.latentImages.toLocaleString() : images;
+  const perturbedShare = reference?.perturbedStableImages ? reference.perturbedStableImages.toLocaleString() : null;
   const stableShare = useMemo(() => (reference ? `${Math.round(reference.stableFraction * 100)}%` : null), [reference]);
 
   return (
@@ -53,8 +55,8 @@ const ConnectomeDemo = () => {
             <p>
               This page runs the simulated fly visual circuit from our research update{" "}
               <Link to="/work/axosim-fly-geometry/">Finding Visual Dynamics in a Simulated Fly Brain</Link> in your browser. Each of the 45,669 cells of the
-              FlyVis connectome is one pretrained AxoSim–Lite neuron model, connected by 1.5 million synapses. The simulation runs on your graphics card through
-              WebGPU, or on your processor where WebGPU is unavailable, and nothing you choose or upload leaves your device. The demo is part of the{" "}
+              FlyVis connectome is one small AxoSim model, a pretrained neuron model that advances in one-millisecond steps, and the cells are connected by 1.5
+              million synapses. The simulation runs on your graphics card through WebGPU, and nothing you choose or upload leaves your device. The demo is part of the{" "}
               <a href="https://axo.axym.org">AxoSim line of work</a> on learned neuron models for fast population simulation.
             </p>
             <p className="text-sm text-[#4b5563]" aria-live="polite">
@@ -66,12 +68,12 @@ const ConnectomeDemo = () => {
             <h2 id="video-heading">Follow the circuit through a video</h2>
             <p>
               Pick a clip to watch the circuit's recorded response unfold alongside it. Every frame is converted to luminance, sampled at the 721 columns of the fly's hexagonal retina and contrast-normalized, then fed
-              to the photoreceptors every 4 milliseconds after one second of uniform gray. Each trajectory point is the state of 2,884 recorded neurons
+              to the photoreceptors every millisecond, interpolated between frames, after one second of uniform gray. Each trajectory point is the state of 2,884 recorded neurons
               (cell types L1, Mi1, T4c and T5c in every column), projected onto 50 principal components and placed into a three-dimensional UMAP by its
               nearest reference states, as in the article's film.
             </p>
             <p>
-              The pale cloud holds reference states from {images} database images and the preset clips. The line shows the path so far, its bright end
+              The pale cloud holds reference states from {cloudImages} database images and the preset clips. The line shows the path so far, its bright end
               the last 1.6 seconds and the glowing red dot the current state. Drag to rotate the view.
             </p>
           </section>
@@ -90,10 +92,11 @@ const ConnectomeDemo = () => {
               The statistics use the same 50-component latent space. Latent speed is the mean distance travelled per second. Density is the share of
               reference states in sparser regions, judged by the distance to the tenth-nearest neighbour. A stable orbit means that the state approached
               its late orbit by at least 1.25× and kept the same dominant frequency and amplitude across the last two 1.5-second windows, the gates used for
-              the film{stableShare ? `; ${stableShare} of database images pass them` : ""}. For stable orbits we then displace all 478,812 free recurrent
-              variables by 0.25 standard deviations of their orbit, in eight random directions, and record how quickly the recorded state returns: τ is the
-              integrated distance in excess of an unperturbed copy, normalized by the initial displacement. Every percentile compares against the identical
-              protocol run on the database.
+              the film{stableShare ? `; ${stableShare} of database images pass them` : ""}. For stable orbits we then displace all 3,870,397 free recurrent
+              variables (32 GRU values, 64 synaptic filter traces and the transmitted activity of each of 39,901 cells) by 0.25 standard deviations of their
+              orbit, in eight random directions, and record how quickly the recorded state returns: τ is the integrated distance in excess of an unperturbed
+              copy, normalized by the initial displacement. Every percentile compares against the identical protocol run on the database
+              {perturbedShare ? `; τ against the ${perturbedShare} stable database images that also ran the perturbation test` : ""}.
             </p>
           </section>
           <div className="mx-auto mt-8 w-full max-w-[72rem]">

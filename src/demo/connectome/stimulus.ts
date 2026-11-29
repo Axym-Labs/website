@@ -1,7 +1,7 @@
-import { SAMPLE_SECONDS, type Runtime } from "./runtime";
+import type { Runtime } from "./runtime";
 
 // Port of demo_reference.py stimulus functions (crop_box, area_weights,
-// frame_from_rgb, lattice_sample, normalize_samples, video_samples).
+// frame_from_rgb, lattice_sample, normalize_samples).
 
 export function cropBox(width: number, height: number) {
   const cropWidth = Math.min(width, Math.round((height * 16) / 9));
@@ -113,23 +113,4 @@ export function imageSamples(data: Uint8ClampedArray, width: number, height: num
   const { frame_width: fw, frame_height: fh } = rt.stimulus;
   const frame = frameFromRgba(data, width, height, fw, fh);
   return normalizeSamples(latticeSample(frame, fw, fh, rt), rt);
-}
-
-/** Block stimulus (blocks, 1, 4, 721) for a video given raw per-frame lattice samples. */
-export function videoBlocks(frames: Float32Array, frameCount: number, fps: number, firstSample: number, samples: number, rt: Runtime) {
-  const columns = rt.columns;
-  const out = new Float32Array(samples * columns);
-  const raw = new Float64Array(columns);
-  for (let k = 0; k < samples; k++) {
-    const position = (firstSample + k) * SAMPLE_SECONDS * fps;
-    const floor = Math.floor(position);
-    const lower = Math.min(floor, frameCount - 1);
-    const upper = Math.min(lower + 1, frameCount - 1);
-    const alpha = position - floor;
-    for (let i = 0; i < columns; i++) {
-      raw[i] = frames[lower * columns + i] * (1 - alpha) + frames[upper * columns + i] * alpha;
-    }
-    out.set(normalizeSamples(raw, rt), k * columns);
-  }
-  return out;
 }

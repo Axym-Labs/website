@@ -1,17 +1,17 @@
 import { imageStatistics, ReturnTracker, type ImageStatistics, type LatentModel } from "./analysis";
-import { BLOCK_SAMPLES, blocksFor, sampleIndex, type Runtime, type Simulator } from "./runtime";
+import { BLOCK_SAMPLES, blocksFor, sampleIndex, type Runtime, type Simulator, type Snapshot } from "./runtime";
 
-// Port of demo_database.Runner (warmup, hold) and demo_reference.perturbation_stability.
+// Port of demo_small.SmallRunner (warmup, hold) and demo_small.perturbation_stability.
 
 export interface Warm {
-  snapshot: { hidden: Float32Array; activity: Float32Array };
+  snapshot: Snapshot;
   record: Float32Array; // samples x R
   samples: number;
 }
 
 export async function warmup(sim: Simulator, rt: Runtime): Promise<Warm> {
   sim.reset(1);
-  const gray = new Float32Array(BLOCK_SAMPLES * rt.columns).fill(rt.stimulus.gray_level);
+  const gray = new Float32Array(rt.columns).fill(rt.stimulus.gray_level);
   const blocks = blocksFor(rt.protocol.warmup_seconds);
   const record = await sim.run(gray, blocks);
   return { snapshot: await sim.snapshot(), record, samples: blocks * BLOCK_SAMPLES };
@@ -35,7 +35,7 @@ export type Phase = "hold" | "analysis" | "perturbation" | "done";
 
 export interface ImageResult {
   stats: ImageStatistics;
-  stability: ReturnType<ReturnTracker["result"]>;
+  stability: ReturnType<ReturnTracker["result"]> | null; // only for stable orbits
   timings: Record<string, number>;
 }
 
@@ -50,8 +50,7 @@ export async function runImage(
   const timings: Record<string, number> = {};
   const R = rt.recordIndex.length;
   const protocol = rt.protocol;
-  const stimulus = new Float32Array(BLOCK_SAMPLES * rt.columns);
-  for (let t = 0; t < BLOCK_SAMPLES; t++) stimulus.set(samples, t * rt.columns);
+  const stimulus = samples;
   await sim.restore(warm.snapshot);
   sim.resetSigma();
   const blocks = blocksFor(protocol.hold_seconds);
@@ -74,6 +73,11 @@ export async function runImage(
   );
   timings.analysis = performance.now() - started;
 
+  if (!stats.stableOrbit) {
+    // The perturbation test is defined around a stable orbit; the database reference uses stable orbits only.
+    onProgress("done", 1);
+    return { stats, stability: null, timings };
+  }
   started = performance.now();
   const cfg = protocol.perturbation;
   const branches = cfg.seeds.length + 1;
@@ -81,13 +85,12 @@ export async function runImage(
   const tracker = new ReturnTracker(recorded, lo, hi, R, cfg.sigma_floor, branches);
   await sim.broadcast(branches);
   await sim.perturb(cfg.amplitude_sigma, cfg.seeds, cfg.sigma_floor);
-  const branchStimulus = new Float32Array(branches * stimulus.length);
-  for (let b = 0; b < branches; b++) branchStimulus.set(stimulus, b * stimulus.length);
+  const branchStimulus = stimulus; // the same held sample for every branch
   const steps = blocksFor(cfg.continuation_seconds);
   const perBranch = BLOCK_SAMPLES * R;
   const last = new Float32Array(branches * R);
-  for (let start = 0; start < steps; start += 8) {
-    const count = Math.min(8, steps - start);
+  for (let start = 0; start < steps; start += 4) {
+    const count = Math.min(4, steps - start);
     const part = await sim.run(branchStimulus, count);
     for (let k = 0; k < count; k++) {
       for (let b = 0; b < branches; b++) {

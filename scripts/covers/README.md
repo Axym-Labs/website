@@ -5,7 +5,8 @@ and research updates. Front matter references them as
 `cover_image: /work/covers/<slug>.svg`.
 
 Two layouts, one palette (warm paper `#FAF8F4`, ink `#17132A`, Axym violet
-`#3F21B6` and its tints), so the covers read as cards on the white site:
+`#3F007D` and its shades `#6950A3`, `#9E9AC8`, `#DCDCEC`), so the covers read
+as cards on the white site:
 
 - **blueprint** (papers, products, libraries): one large figure centred on a
   transparent canvas, on a spacious paper backdrop (`#F5F1E9`) of its own
@@ -31,7 +32,7 @@ fraction of the frame's width (use it to scale, or keep pixel values fixed if
 the frame grows around a whole entry).
 
 Colours: paper `#FAF8F4`; card edge `#E4DFD5`; rules `#CBC4B6`; tick labels
-`#9C9485`; corner-box text `#5E5868`, "AXYM LABS" in `#3F21B6`.
+`#9C9485`; corner-box text `#5E5868`, "AXYM LABS" in `#3F007D`.
 
 - **Card:** fill `#FAF8F4`, 1.5 px border `#E4DFD5`, corner radius 14 px
   (0.875%).
@@ -52,7 +53,7 @@ Colours: paper `#FAF8F4`; card edge `#E4DFD5`; rules `#CBC4B6`; tick labels
 - **Corner box:** flush with the inner rule's lower-right corner (right and
   bottom edges on the inner rule), 34 px high (2.1%), fill `#FAF8F4`, 1.1 px
   `#CBC4B6` border and 1.1 px dividers between cells. Cells left to right:
-  `AXYM LABS` (`#3F21B6`), kind (`PAPER`, `PRODUCT`, `LIBRARY`, `UPDATE`),
+  `AXYM LABS` (`#3F007D`), kind (`PAPER`, `PRODUCT`, `LIBRARY`, `UPDATE`),
   date (`2026-10`), both `#5E5868`. Text JetBrains Mono Regular 12.5 px,
   uppercase, letter spacing 0.12 em, centred; each cell is its text width plus
   16 px padding left and right (≈ 111, 75 and 93 px wide for

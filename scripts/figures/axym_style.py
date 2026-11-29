@@ -13,8 +13,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-METHOD = "#3F21B6"
-SECONDARY = "#8C7AD3"
+METHOD = "#3F007D"
+SECONDARY = "#6950A3"
 BASELINE = "#BDBDBD"
 BASELINE_DARK = "#6E6E6E"
 INK = "#1F1F1F"

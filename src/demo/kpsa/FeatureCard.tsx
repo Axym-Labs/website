@@ -23,7 +23,7 @@ const FeatureCard = forwardRef<HTMLElement, Props>(function FeatureCard({ modali
       <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b border-[#18161f]/[0.08] pb-4 sm:pr-10">
         <div className="min-w-0">
           <p className="kpsa-eyebrow mb-1">Feature</p>
-          <h3 id="kpsa-card-title" className="text-[1.4rem] font-semibold tabular-nums tracking-tight text-[#3f21b6]">
+          <h3 id="kpsa-card-title" className="text-[1.4rem] font-semibold tabular-nums tracking-tight text-[#3f007d]">
             {featureLabel(feature.l, feature.f)}
           </h3>
           <p className="mt-1 text-[0.8rem] text-[#5c5966]">
@@ -53,7 +53,7 @@ const FeatureCard = forwardRef<HTMLElement, Props>(function FeatureCard({ modali
             type="button"
             onClick={onClose}
             aria-label="Close feature card"
-            className="absolute right-3 top-3 rounded-full p-1.5 sm:right-4 sm:top-4 text-[#6b6875] transition-colors hover:bg-[#18161f]/[0.06] hover:text-[#18161f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3f21b6]"
+            className="absolute right-3 top-3 rounded-full p-1.5 sm:right-4 sm:top-4 text-[#6b6875] transition-colors hover:bg-[#18161f]/[0.06] hover:text-[#18161f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3f007d]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -97,7 +97,7 @@ function VisionTop({ path }: { path: string }) {
 }
 
 /** Background for a token activation scaled to 0..255. */
-const activationColor = (act: number) => `rgb(63 33 182 / ${((act / 255) * 0.82).toFixed(3)})`;
+const activationColor = (act: number) => `rgb(63 0 125 / ${((act / 255) * 0.82).toFixed(3)})`;
 
 function LanguageTop({ path }: { path: string }) {
   const { data, error } = useJson<LanguageFeatureCard>(path);

@@ -31,7 +31,7 @@
 }
 
 .latex-publication {
-  --publication-accent: #3f21b6;
+  --publication-accent: #3f007d;
   box-sizing: border-box;
   width: 100%;
   color: inherit;
@@ -200,8 +200,8 @@
 }
 
 .latex-publication .publication-action:hover {
-  border-color: #2f1889;
-  background: #2f1889;
+  border-color: #2f005e;
+  background: #2f005e;
   color: #fff;
   transform: translateY(-1px);
 }
@@ -306,7 +306,7 @@
   margin: 1.5rem 0;
   padding: 0.85rem 1rem;
   border-left: 3px solid var(--publication-accent);
-  background: #f3f1fb;
+  background: #f3f3f8;
 }
 
 .latex-publication .publication-interactive summary {

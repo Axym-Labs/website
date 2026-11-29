@@ -78,10 +78,10 @@ export default function DepthDiagram({ layers, features, layerMass, massOf, sele
                     onMouseEnter={(event) => show(feature, event.currentTarget)}
                     onFocus={(event) => show(feature, event.currentTarget)}
                     onBlur={() => setHover(null)}
-                    className={`relative z-[1] shrink-0 rounded-full transition-[transform,box-shadow] duration-150 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3f21b6] focus-visible:ring-offset-2 ${
+                    className={`relative z-[1] shrink-0 rounded-full transition-[transform,box-shadow] duration-150 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3f007d] focus-visible:ring-offset-2 ${
                       selected ? "ring-2 ring-[#18161f] ring-offset-2 ring-offset-[#f7f5f1]" : ""
                     }`}
-                    style={{ width: d, height: d, backgroundColor: `rgb(63 33 182 / ${(0.3 + 0.7 * strength).toFixed(3)})` }}
+                    style={{ width: d, height: d, backgroundColor: `rgb(63 0 125 / ${(0.3 + 0.7 * strength).toFixed(3)})` }}
                   />
                 );
               })}
@@ -92,7 +92,7 @@ export default function DepthDiagram({ layers, features, layerMass, massOf, sele
         <div className="mt-3 grid items-end border-b border-[#18161f]/20" style={{ gridTemplateColumns: `repeat(${layers}, minmax(0, 1fr))`, height: MASS_H }}>
           {layerMass.slice(0, layers).map((mass, l) => (
             <div key={l} className="flex h-full items-end justify-center" title={`Block ${l + 1}: ${share(mass)} of the top-${massOf} score`}>
-              <div className="w-[58%] max-w-6 rounded-t-[3px] bg-[#9c8ee0]/70" style={{ height: `${Math.max(mass > 0 ? 2 : 0, (mass / maxMass) * 100)}%` }} />
+              <div className="w-[58%] max-w-6 rounded-t-[3px] bg-[#9e9ac8]/70" style={{ height: `${Math.max(mass > 0 ? 2 : 0, (mass / maxMass) * 100)}%` }} />
             </div>
           ))}
         </div>
@@ -115,7 +115,7 @@ export default function DepthDiagram({ layers, features, layerMass, massOf, sele
               transform: `translate(-50%, ${hover.below ? "0" : "-100%"})`,
             }}
           >
-            <p className="font-mono text-[0.8rem] font-semibold text-[#3f21b6]">{featureLabel(hover.feature.l, hover.feature.f)}</p>
+            <p className="font-mono text-[0.8rem] font-semibold text-[#3f007d]">{featureLabel(hover.feature.l, hover.feature.f)}</p>
             <p className="mt-0.5 tabular-nums text-[#4b4857]">
               Rank {hover.feature.rank} · score {share(hover.feature.s)}
             </p>

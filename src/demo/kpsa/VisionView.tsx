@@ -59,7 +59,7 @@ export default function VisionView({ app, sel, update }: Props) {
           <Skeleton className="aspect-square w-full" />
         )}
         {feature?.map && (
-          <span className="absolute left-2.5 top-2.5 rounded-full bg-white/90 px-2.5 py-1 font-mono text-[0.72rem] font-medium text-[#3f21b6] shadow-sm backdrop-blur">
+          <span className="absolute left-2.5 top-2.5 rounded-full bg-white/90 px-2.5 py-1 font-mono text-[0.72rem] font-medium text-[#3f007d] shadow-sm backdrop-blur">
             {featureLabel(feature.l, feature.f)} activation
           </span>
         )}
@@ -186,8 +186,8 @@ function Gallery({ info, selected, onSelect }: { info: VisionIndex; selected: st
                     aria-pressed={active}
                     aria-label={`${group}: ${im.id}`}
                     onClick={() => onSelect(im.id)}
-                    className={`relative h-14 w-14 shrink-0 overflow-hidden rounded-md bg-[#ebe8e1] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3f21b6] focus-visible:ring-offset-2 sm:h-16 sm:w-16 ${
-                      active ? "ring-2 ring-[#3f21b6] ring-offset-2 ring-offset-[#f7f5f1]" : "opacity-80 hover:opacity-100"
+                    className={`relative h-14 w-14 shrink-0 overflow-hidden rounded-md bg-[#ebe8e1] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3f007d] focus-visible:ring-offset-2 sm:h-16 sm:w-16 ${
+                      active ? "ring-2 ring-[#3f007d] ring-offset-2 ring-offset-[#f7f5f1]" : "opacity-80 hover:opacity-100"
                     }`}
                   >
                     <img src={assetUrl(im.thumb)} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
@@ -217,7 +217,7 @@ function Prediction({ query, error }: { query: VisionQuery | null; error: string
       <p className="kpsa-eyebrow mb-1">Prediction</p>
       <p className="flex items-baseline justify-between gap-3">
         <span className="font-serif text-[1.35rem] leading-tight text-[#18161f]">{label}</span>
-        <span className="text-lg font-medium tabular-nums text-[#3f21b6]">{prob(p)}</span>
+        <span className="text-lg font-medium tabular-nums text-[#3f007d]">{prob(p)}</span>
       </p>
       <ul className="mt-2.5 space-y-1.5">
         {top5.map(([name, value], i) => (

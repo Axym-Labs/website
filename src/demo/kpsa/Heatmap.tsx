@@ -45,8 +45,8 @@ function upscale(map: number[]): Float32Array {
 
 // Inactive area: a light paper veil that fades the photo; active area: Axym purple, opaque at the peak.
 const PAPER = [247, 245, 240];
-const LOW = [63, 33, 182];
-const HIGH = [122, 92, 230];
+const LOW = [63, 0, 125]; // #3F007D
+const HIGH = [105, 80, 163]; // #6950A3
 
 function paint(canvas: HTMLCanvasElement, map: number[]) {
   const ctx = canvas.getContext("2d");

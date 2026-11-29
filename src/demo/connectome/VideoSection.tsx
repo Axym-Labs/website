@@ -130,7 +130,7 @@ export default function VideoSection({ sim, cloud }: Props) {
             onClick={() => start(preset)}
             aria-pressed={active?.id === preset.id}
             className={`group overflow-hidden rounded-md border text-left transition-colors disabled:opacity-50 ${
-              active?.id === preset.id ? "border-[#8f7cf0] bg-white/10" : "border-white/10 bg-white/[0.03] hover:border-white/30"
+              active?.id === preset.id ? "border-[#9e9ac8] bg-white/10" : "border-white/10 bg-white/[0.03] hover:border-white/30"
             }`}
           >
             <img src={`${ASSET_BASE}/videos/${preset.id}.jpg`} alt="" loading="lazy" className="aspect-video w-full object-cover opacity-90 group-hover:opacity-100" />

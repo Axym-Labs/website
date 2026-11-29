@@ -168,7 +168,7 @@ def hierarchical_data_hypothesis(fig):
     ax.patch.set_alpha(0)
     from mpl_toolkits.mplot3d.art3d import Line3DCollection
 
-    lo, hi = "#8C78D8", BRAND
+    lo, hi = BRAND_LIGHT, BRAND
     step = 6  # one colour per 6-sample stretch keeps the SVG small
     for j in range(0, len(y), 2):
         pts = np.c_[x, np.full_like(x, y[j]), z[j]]
@@ -182,8 +182,8 @@ def hierarchical_data_hypothesis(fig):
         ax.add_collection3d(Line3DCollection(segs, colors=cols, linewidths=lws, capstyle="round", joinstyle="round"))
     # floor regions of the lead figure (two parents, one root)
     par = np.linspace(0, 2 * np.pi, 160)
-    for (cx, cy), (rx, ry), col, lw in [((-1.22, 0.02), (1.22, 1.30), "#8C78D8", 1.1),
-                                        ((1.25, 0.0), (1.25, 1.32), "#6C4FD0", 1.1),
+    for (cx, cy), (rx, ry), col, lw in [((-1.22, 0.02), (1.22, 1.30), BRAND_LIGHT, 1.1),
+                                        ((1.25, 0.0), (1.25, 1.32), BRAND_MID, 1.1),
                                         ((0, 0), (2.35, 1.72), BRAND, 1.4)]:
         ax.plot(cx + rx * np.cos(par), cy + ry * np.sin(par), np.full_like(par, -0.05), color=col, lw=lw, alpha=0.8)
     ax.set_xlim(-2.55, 2.55)
@@ -257,7 +257,7 @@ def terel(fig):
     d = load("terel")
     xy = np.array(d["xy"])
     lab = np.array(d["label"])
-    pal = ["#17132A", "#3F21B6", "#7560D0", "#B4A7E8", "#176B68", "#64A7A2", "#A85B35", "#D59765", "#8E3F67", "#D181A4"]
+    pal = ["#17132A", BRAND, BRAND_MID, BRAND_LIGHT, "#176B68", "#64A7A2", "#A85B35", "#D59765", "#8E3F67", "#D181A4"]
     ax = fig.add_axes([0.06, 0.06, 0.88, 0.88])
     _bare(ax)
     order = np.random.default_rng(0).permutation(len(xy))
@@ -269,7 +269,7 @@ def terel(fig):
 def pptrain(fig):
     """pptrain NCA rollout (steps 0, 8, 16, 24) as stacked layers, step 0 at the bottom."""
     d = load("pptrain")
-    pal = ["#17132A", "#3F21B6", "#7560D0", "#B4A7E8", "#176B68", "#64A7A2", "#A85B35", "#D59765", "#8E3F67", "#D181A4"]
+    pal = ["#17132A", BRAND, BRAND_MID, BRAND_LIGHT, "#176B68", "#64A7A2", "#A85B35", "#D59765", "#8E3F67", "#D181A4"]
     ax = fig.add_axes([0, 0, 1, 1])
     _bare(ax)
     asp = fig.get_figwidth() / fig.get_figheight()

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-export const BRAND = "#3f21b6";
+export const BRAND = "#3f007d";
 
 /** A light plate on the canvas, the demo's basic container. */
 export function Panel({ children, className = "", label }: { children: ReactNode; className?: string; label?: string }) {
@@ -38,7 +38,7 @@ export function ErrorText({ children }: { children: ReactNode }) {
 /** Horizontal bar for a value in 0..1, relative to `max`. */
 export function Bar({ value, max = 1, tone = "brand", className = "" }: { value: number; max?: number; tone?: "brand" | "muted" | "soft"; className?: string }) {
   const width = max > 0 ? Math.max(0, Math.min(1, value / max)) * 100 : 0;
-  const color = tone === "brand" ? "bg-[#3f21b6]" : tone === "soft" ? "bg-[#9c8ee0]" : "bg-[#b9b5c4]";
+  const color = tone === "brand" ? "bg-[#3f007d]" : tone === "soft" ? "bg-[#9e9ac8]" : "bg-[#b9b5c4]";
   return (
     <div aria-hidden className={`h-1.5 overflow-hidden rounded-full bg-[#18161f]/[0.07] ${className}`}>
       <div className={`h-full rounded-full ${color} transition-[width] duration-300`} style={{ width: `${width}%` }} />
@@ -69,8 +69,8 @@ export function PillChoice<T extends string | number>({
             role="radio"
             aria-checked={checked}
             onClick={() => onChange(option.value)}
-            className={`rounded-full border px-2.5 py-0.5 text-xs font-medium tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3f21b6] focus-visible:ring-offset-1 ${
-              checked ? "border-[#3f21b6] bg-[#3f21b6] text-white" : "border-[#18161f]/15 bg-white text-[#4b4857] hover:border-[#3f21b6]/50 hover:text-[#3f21b6]"
+            className={`rounded-full border px-2.5 py-0.5 text-xs font-medium tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3f007d] focus-visible:ring-offset-1 ${
+              checked ? "border-[#3f007d] bg-[#3f007d] text-white" : "border-[#18161f]/15 bg-white text-[#4b4857] hover:border-[#3f007d]/50 hover:text-[#3f007d]"
             }`}
           >
             {option.label}

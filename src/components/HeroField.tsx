@@ -95,7 +95,7 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, t: n
         }
       }
     }
-    ctx.strokeStyle = accent ? "rgba(63, 33, 182, 0.62)" : "rgba(29, 26, 43, 0.17)";
+    ctx.strokeStyle = accent ? "rgba(63, 0, 125, 0.62)" : "rgba(29, 26, 43, 0.17)";
     ctx.lineWidth = accent ? 1.25 : 0.8;
     ctx.stroke();
   }

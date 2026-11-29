@@ -43,12 +43,12 @@ export function FeatureList({ features, selectedId, onSelect, outcome, inputKey 
                 type="button"
                 aria-pressed={selected}
                 onClick={() => onSelect(feature.id)}
-                className={`group grid w-full grid-cols-[1.75rem_minmax(6.5rem,1fr)_minmax(5rem,1.2fr)_4.75rem] items-center gap-x-3 rounded-md py-[0.4rem] text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#3f21b6] ${
-                  selected ? "bg-[#3f21b6]/[0.08]" : "hover:bg-[#18161f]/[0.035]"
+                className={`group grid w-full grid-cols-[1.75rem_minmax(6.5rem,1fr)_minmax(5rem,1.2fr)_4.75rem] items-center gap-x-3 rounded-md py-[0.4rem] text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#3f007d] ${
+                  selected ? "bg-[#3f007d]/[0.08]" : "hover:bg-[#18161f]/[0.035]"
                 }`}
               >
                 <span className="text-right text-xs tabular-nums text-[#8a8794]">{feature.rank}</span>
-                <span className={`font-mono text-[0.8rem] ${selected ? "font-semibold text-[#3f21b6]" : "text-[#18161f]"}`}>{featureLabel(feature.l, feature.f)}</span>
+                <span className={`font-mono text-[0.8rem] ${selected ? "font-semibold text-[#3f007d]" : "text-[#18161f]"}`}>{featureLabel(feature.l, feature.f)}</span>
                 <span className="flex min-w-0 items-center gap-2">
                   <Bar value={feature.s} max={top} tone={selected ? "brand" : "soft"} className="flex-1" />
                   <span className="w-11 shrink-0 text-right text-xs tabular-nums text-[#4b4857]">{share(feature.s)}</span>
@@ -63,7 +63,7 @@ export function FeatureList({ features, selectedId, onSelect, outcome, inputKey 
         <button
           type="button"
           onClick={() => setShown((n) => n + STEP)}
-          className="mt-2 w-full rounded-md border border-dashed border-[#18161f]/15 py-1.5 text-xs font-medium text-[#4b4857] transition-colors hover:border-[#3f21b6]/40 hover:text-[#3f21b6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3f21b6]"
+          className="mt-2 w-full rounded-md border border-dashed border-[#18161f]/15 py-1.5 text-xs font-medium text-[#4b4857] transition-colors hover:border-[#3f007d]/40 hover:text-[#3f007d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3f007d]"
         >
           Show {Math.min(STEP, features.length - shown)} more
         </button>
@@ -77,7 +77,7 @@ function changeTint(p: number, intact: number): string {
   if (!Number.isFinite(p)) return "transparent";
   const change = Math.min(1, Math.abs(Math.log((p + 1e-4) / (intact + 1e-4))) / Math.log(100));
   const alpha = (0.04 + 0.26 * change).toFixed(3);
-  return p < intact ? `rgba(63, 33, 182, ${alpha})` : `rgba(24, 22, 31, ${(0.03 + 0.1 * change).toFixed(3)})`;
+  return p < intact ? `rgba(63, 0, 125, ${alpha})` : `rgba(24, 22, 31, ${(0.03 + 0.1 * change).toFixed(3)})`;
 }
 
 interface InterventionProps {

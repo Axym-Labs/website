@@ -32,7 +32,7 @@ export function ImageNeighbors({ neighbors, half, atlasSources }: { neighbors: {
             </p>
             <div className="mt-1 flex items-center gap-1.5">
               <div aria-hidden className="h-1 flex-1 overflow-hidden rounded-full bg-[#18161f]/[0.07]">
-                <div className="h-full rounded-full bg-[#9c8ee0]" style={{ width: `${Math.min(100, n.w * 100 / Math.max(...neighbors.map((m) => m.w)))}%` }} />
+                <div className="h-full rounded-full bg-[#9e9ac8]" style={{ width: `${Math.min(100, n.w * 100 / Math.max(...neighbors.map((m) => m.w)))}%` }} />
               </div>
               <span className="text-[0.68rem] tabular-nums text-[#6b6875]" title="Share of the atlas readout weight">
                 {weight(n.w)}
@@ -58,11 +58,11 @@ export function TextNeighbors({ neighbors, half, atlasSources }: { neighbors: { 
             <p className="text-[0.82rem] leading-snug text-[#4b4857]">
               <span>{n.text.replace(/^\s+/, "")}</span>
               {/^\s/.test(n.target) && " "}
-              <mark className="rounded-[2px] bg-[#3f21b6] font-medium text-white shadow-[0_0_0_2px_#3f21b6]">{tokenText(n.target)}</mark>
+              <mark className="rounded-[2px] bg-[#3f007d] font-medium text-white shadow-[0_0_0_2px_#3f007d]">{tokenText(n.target)}</mark>
             </p>
             <div className="pt-1.5">
               <div aria-hidden className="h-1 overflow-hidden rounded-full bg-[#18161f]/[0.07]">
-                <div className="h-full rounded-full bg-[#9c8ee0]" style={{ width: `${(n.w / max) * 100}%` }} />
+                <div className="h-full rounded-full bg-[#9e9ac8]" style={{ width: `${(n.w / max) * 100}%` }} />
               </div>
               <p className="mt-0.5 text-right text-[0.68rem] tabular-nums text-[#6b6875]" title="Share of the atlas readout weight">
                 {weight(n.w)}

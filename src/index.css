@@ -18,7 +18,7 @@ All colors MUST be HSL.
     --paper: 40 23% 96%;             /* #F7F5F1 - figure and card panels */
     --paper-foreground: 250 16% 11%;
 
-    --accent: 252 69% 42%;           /* #3F21B6 - Axym purple */
+    --accent: 270 100% 24.6%;        /* #3F007D - Axym purple */
     --accent-foreground: 0 0% 100%;
 
     --card: 0 0% 100%;
@@ -27,7 +27,7 @@ All colors MUST be HSL.
     --popover: 0 0% 100%;
     --popover-foreground: 250 16% 11%;
 
-    --primary: 252 69% 42%;          /* #3F21B6 */
+    --primary: 270 100% 24.6%;       /* #3F007D */
     --primary-foreground: 0 0% 100%;
 
     --secondary: 40 23% 96%;
@@ -41,7 +41,7 @@ All colors MUST be HSL.
 
     --border: 250 10% 89%;           /* #E2E1E7 */
     --input: 250 10% 89%;
-    --ring: 252 69% 42%;
+    --ring: 270 100% 24.6%;
 
     --radius: 0.375rem;
 
@@ -134,11 +134,11 @@ All colors MUST be HSL.
   }
 
   .publication-canvas .prose a {
-    color: #3f21b6;
+    color: #3f007d;
   }
 
   .publication-canvas .prose blockquote {
-    border-color: #3f21b6;
+    border-color: #3f007d;
   }
 
   .prose code {
@@ -211,8 +211,8 @@ All colors MUST be HSL.
 }
 
 .publication-canvas .latex-publication a {
-  color: #3f21b6;
-  text-decoration-color: rgb(63 33 182 / 35%);
+  color: #3f007d;
+  text-decoration-color: rgb(63 0 125 / 35%);
   text-decoration-thickness: 1px;
 }
 
@@ -336,7 +336,7 @@ All colors MUST be HSL.
 .publication-canvas .latex-publication .publication-summary-label {
   display: inline;
   margin-right: 0.45rem;
-  color: #3f21b6;
+  color: #3f007d;
   font-family: var(--font-serif);
   font-size: 1.12em;
   font-style: italic;
@@ -391,7 +391,7 @@ All colors MUST be HSL.
 }
 
 .publication-canvas .latex-publication .publication-link:hover {
-  color: #3f21b6;
+  color: #3f007d;
 }
 
 .publication-canvas .latex-publication .publication-link-disabled,
@@ -441,7 +441,7 @@ All colors MUST be HSL.
 /* Demo links: Axym purple and underlined on the white canvas, a lighter purple inside dark panels. */
 .connectome-page .latex-publication a,
 .kpsa-page .latex-publication a {
-  color: #3f21b6;
+  color: #3f007d;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
@@ -449,13 +449,13 @@ All colors MUST be HSL.
 
 .connectome-page .latex-publication a:hover,
 .kpsa-page .latex-publication a:hover {
-  color: #2f1889;
+  color: #2f005e;
 }
 
 .connectome-link {
-  color: #b3a7f7;
+  color: #9e9ac8;
   text-decoration: underline;
-  text-decoration-color: rgb(179 167 247 / 55%);
+  text-decoration-color: rgb(158 154 200 / 55%);
   text-underline-offset: 2px;
 }
 
@@ -497,14 +497,14 @@ All colors MUST be HSL.
 }
 
 .kpsa-toggle-indicator {
-  background: #3f21b6;
-  box-shadow: 0 1px 2px rgb(18 15 35 / 18%), 0 4px 12px rgb(63 33 182 / 22%);
+  background: #3f007d;
+  box-shadow: 0 1px 2px rgb(18 15 35 / 18%), 0 4px 12px rgb(63 0 125 / 22%);
 }
 
 .kpsa-link {
-  color: #3f21b6;
+  color: #3f007d;
   text-decoration: underline;
-  text-decoration-color: rgb(63 33 182 / 35%);
+  text-decoration-color: rgb(63 0 125 / 35%);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
 }
@@ -597,12 +597,12 @@ All colors MUST be HSL.
 
 .publication-canvas .latex-publication .publication-copy:hover,
 .publication-canvas .latex-publication .publication-copy:focus-visible {
-  border-color: #3f21b6;
-  color: #3f21b6;
+  border-color: #3f007d;
+  color: #3f007d;
 }
 
 .publication-canvas .latex-publication .publication-copy:focus-visible {
-  outline: 2px solid #3f21b6;
+  outline: 2px solid #3f007d;
   outline-offset: 2px;
 }
 
@@ -736,9 +736,9 @@ All colors MUST be HSL.
 }
 
 .site-prose a {
-  color: #3f21b6;
+  color: #3f007d;
   text-decoration: underline;
-  text-decoration-color: rgb(63 33 182 / 30%);
+  text-decoration-color: rgb(63 0 125 / 30%);
   text-underline-offset: 0.2em;
 }
 
@@ -882,7 +882,7 @@ All colors MUST be HSL.
 }
 
 .sheet-block-brand {
-  color: #3f21b6;
+  color: #3f007d;
 }
 
 @media (min-width: 64rem) {

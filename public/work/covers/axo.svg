@@ -8287,7 +8287,7 @@ L 785.994146 213.75351
 L 788.133073 213.623668 
 L 790.272 213.073547 
 L 790.272 213.073547 
-" clip-path="url(#axo-p6d8147d742)" style="fill: none; stroke: #3f21b6; stroke-width: 2.2; stroke-linecap: round"/>
+" clip-path="url(#axo-p6d8147d742)" style="fill: none; stroke: #3f007d; stroke-width: 2.2; stroke-linecap: round"/>
    </g>
    <g id="axo-FillBetweenPolyCollection_14">
     <defs>
@@ -8876,7 +8876,7 @@ L 785.994146 224.915381
 L 788.133073 224.778705 
 L 790.272 224.269587 
 L 790.272 224.269587 
-" clip-path="url(#axo-p6d8147d742)" style="fill: none; stroke: #3f21b6; stroke-width: 2.2; stroke-linecap: round"/>
+" clip-path="url(#axo-p6d8147d742)" style="fill: none; stroke: #3f007d; stroke-width: 2.2; stroke-linecap: round"/>
    </g>
    <g id="axo-FillBetweenPolyCollection_15">
     <defs>
@@ -9499,7 +9499,7 @@ L 785.994146 240.379129
 L 788.133073 240.239036 
 L 790.272 239.702582 
 L 790.272 239.702582 
-" clip-path="url(#axo-p6d8147d742)" style="fill: none; stroke: #3f21b6; stroke-width: 2.2; stroke-linecap: round"/>
+" clip-path="url(#axo-p6d8147d742)" style="fill: none; stroke: #3f007d; stroke-width: 2.2; stroke-linecap: round"/>
    </g>
    <g id="axo-FillBetweenPolyCollection_16">
     <defs>
@@ -10031,7 +10031,7 @@ L 785.994146 264.788318
 L 788.133073 264.935245 
 L 790.272 264.733648 
 L 790.272 264.733648 
-" clip-path="url(#axo-p6d8147d742)" style="fill: none; stroke: #3f21b6; stroke-width: 2.2; stroke-linecap: round"/>
+" clip-path="url(#axo-p6d8147d742)" style="fill: none; stroke: #3f007d; stroke-width: 2.2; stroke-linecap: round"/>
    </g>
    <g id="axo-FillBetweenPolyCollection_17">
     <defs>
@@ -10601,7 +10601,7 @@ L 783.85522 283.077841
 L 788.133073 281.963932 
 L 790.272 283.149596 
 L 790.272 283.149596 
-" clip-path="url(#axo-p6d8147d742)" style="fill: none; stroke: #3f21b6; stroke-width: 2.2; stroke-linecap: round"/>
+" clip-path="url(#axo-p6d8147d742)" style="fill: none; stroke: #3f007d; stroke-width: 2.2; stroke-linecap: round"/>
    </g>
    <g id="axo-FillBetweenPolyCollection_18">
     <defs>
@@ -15479,7 +15479,7 @@ z
    </g>
    <g id="axo-text_14">
     <!-- T4a -->
-    <g style="fill: #3f21b6" transform="translate(61.126793 224.239251) scale(0.108 -0.108)">
+    <g style="fill: #3f007d" transform="translate(61.126793 224.239251) scale(0.108 -0.108)">
      <use xlink:href="#axo-Inter-18pt-19b"/>
      <use xlink:href="#axo-Inter-18pt-542" transform="translate(56.984375 0)"/>
      <use xlink:href="#axo-Inter-18pt-1fb" transform="translate(120.953125 0)"/>
@@ -15487,7 +15487,7 @@ z
    </g>
    <g id="axo-text_15">
     <!-- T4b -->
-    <g style="fill: #3f21b6" transform="translate(60.583418 238.476331) scale(0.108 -0.108)">
+    <g style="fill: #3f007d" transform="translate(60.583418 238.476331) scale(0.108 -0.108)">
      <defs>
       <path id="axo-Inter-18pt-242" d="M 2081 -72 
 Q 1778 -72 1576 29 
@@ -15533,7 +15533,7 @@ z
    </g>
    <g id="axo-text_16">
     <!-- T4c -->
-    <g style="fill: #3f21b6" transform="translate(61.030605 252.713412) scale(0.108 -0.108)">
+    <g style="fill: #3f007d" transform="translate(61.030605 252.713412) scale(0.108 -0.108)">
      <defs>
       <path id="axo-Inter-18pt-24a" d="M 1881 -75 
 Q 1409 -75 1054 148 
@@ -15576,7 +15576,7 @@ z
    </g>
    <g id="axo-text_17">
     <!-- T5a -->
-    <g style="fill: #3f21b6" transform="translate(60.937793 266.950492) scale(0.108 -0.108)">
+    <g style="fill: #3f007d" transform="translate(60.937793 266.950492) scale(0.108 -0.108)">
      <use xlink:href="#axo-Inter-18pt-19b"/>
      <use xlink:href="#axo-Inter-18pt-543" transform="translate(63.765625 0)"/>
      <use xlink:href="#axo-Inter-18pt-1fb" transform="translate(122.703125 0)"/>
@@ -15584,7 +15584,7 @@ z
    </g>
    <g id="axo-text_18">
     <!-- T5c -->
-    <g style="fill: #3f21b6" transform="translate(60.841605 281.187572) scale(0.108 -0.108)">
+    <g style="fill: #3f007d" transform="translate(60.841605 281.187572) scale(0.108 -0.108)">
      <use xlink:href="#axo-Inter-18pt-19b"/>
      <use xlink:href="#axo-Inter-18pt-543" transform="translate(63.765625 0)"/>
      <use xlink:href="#axo-Inter-18pt-24a" transform="translate(122.703125 0)"/>

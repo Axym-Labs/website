@@ -89,7 +89,7 @@ function PercentBar({ value, label }: { value: number; label: string }) {
   return (
     <div className="flex items-center gap-2" title={label}>
       <div className="h-1.5 w-24 overflow-hidden rounded-full bg-white/10" aria-hidden>
-        <div className="h-full rounded-full bg-[#8f7cf0]" style={{ width: `${Math.max(2, Math.min(100, value))}%` }} />
+        <div className="h-full rounded-full bg-[#9e9ac8]" style={{ width: `${Math.max(2, Math.min(100, value))}%` }} />
       </div>
       <span className="w-12 text-right tabular-nums text-white/70">{Math.round(value)}%</span>
     </div>
@@ -321,7 +321,7 @@ export default function ImageSection({ sim, cloud, db, dbError, reference, latti
               onFiles(e.dataTransfer.files);
             }}
             className={`relative flex aspect-video cursor-pointer items-center justify-center overflow-hidden rounded-md border border-dashed bg-black text-center transition-colors ${
-              dragging ? "border-[#8f7cf0]" : "border-white/20 hover:border-white/40"
+              dragging ? "border-[#9e9ac8]" : "border-white/20 hover:border-white/40"
             }`}
           >
             <input type="file" accept="image/*" className="sr-only" disabled={!sim.ready || busy} onChange={(e) => onFiles(e.target.files)} />
@@ -356,7 +356,7 @@ export default function ImageSection({ sim, cloud, db, dbError, reference, latti
             {busy && (
               <div className="flex items-center gap-3 text-sm text-white/70">
                 <div className="h-1 w-40 overflow-hidden rounded-full bg-white/10">
-                  <div className="h-full bg-[#8f7cf0] transition-[width]" style={{ width: `${fraction * 100}%` }} />
+                  <div className="h-full bg-[#9e9ac8] transition-[width]" style={{ width: `${fraction * 100}%` }} />
                 </div>
                 {PHASES[phase!] ?? phase}
                 {sim.kind === "cpu" && <span className="text-white/45">(CPU mode can take a few minutes)</span>}

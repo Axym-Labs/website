@@ -23,7 +23,7 @@ export interface Marker {
   label?: string;
 }
 
-const PATH_COLOR = new THREE.Color("#8f7cf0");
+const PATH_COLOR = new THREE.Color("#9e9ac8");
 const TRAIL_COLOR = new THREE.Color("#f4f1ff");
 // Current state: the article film's warm core inside a red-magenta glow.
 const HEAD_CORE_COLOR = new THREE.Color("#ffefc7");

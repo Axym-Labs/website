@@ -74,7 +74,7 @@ export default function SegmentedToggle<T extends string>({ label, options, valu
             aria-checked={checked}
             tabIndex={checked ? 0 : -1}
             onClick={() => onChange(option.value)}
-            className={`relative z-10 whitespace-nowrap rounded-full px-3 py-1.5 text-[0.84rem] font-medium leading-5 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3f21b6] focus-visible:ring-offset-2 sm:px-4 sm:text-[0.9rem] ${
+            className={`relative z-10 whitespace-nowrap rounded-full px-3 py-1.5 text-[0.84rem] font-medium leading-5 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3f007d] focus-visible:ring-offset-2 sm:px-4 sm:text-[0.9rem] ${
               checked ? "text-white" : "text-[#4b4857] hover:text-[#18161f]"
             }`}
           >

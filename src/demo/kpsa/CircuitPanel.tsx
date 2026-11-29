@@ -49,7 +49,7 @@ export default function CircuitPanel({ budgets, budget, onBudget, features, laye
               <p className="text-[0.7rem] text-[#6b6875]">
                 <span className="font-mono text-[#18161f]">{label.short}</span> {label.long}
               </p>
-              <p className={`text-base font-medium tabular-nums ${p !== undefined && p < intact ? "text-[#3f21b6]" : "text-[#18161f]"}`}>{p !== undefined ? prob(p) : "–"}</p>
+              <p className={`text-base font-medium tabular-nums ${p !== undefined && p < intact ? "text-[#3f007d]" : "text-[#18161f]"}`}>{p !== undefined ? prob(p) : "–"}</p>
             </div>
           );
         })}
@@ -57,10 +57,10 @@ export default function CircuitPanel({ budgets, budget, onBudget, features, laye
       <DepthDiagram layers={layers} features={circuit} layerMass={layerMass} massOf={features.length} selectedId={selectedId} onSelect={onSelect} outcome={outcome} />
       <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-[0.72rem] text-[#6b6875]">
         <span className="inline-flex items-center gap-1.5">
-          <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#3f21b6]" /> feature, sized by KPSA score
+          <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#3f007d]" /> feature, sized by KPSA score
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="inline-block h-2.5 w-2 rounded-t-[2px] bg-[#9c8ee0]/70" /> block's share of the top-{features.length} score
+          <span className="inline-block h-2.5 w-2 rounded-t-[2px] bg-[#9e9ac8]/70" /> block's share of the top-{features.length} score
         </span>
       </div>
     </Panel>

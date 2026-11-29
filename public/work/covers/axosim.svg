@@ -104,17 +104,17 @@ L 389.227742 341.644657
 L 250.654124 324.189565 
 L 165.036755 189.280876 
 L 313.6 173.81056 
-" clip-path="url(#axosim-p0a989e2955)" style="fill: none; stroke: #7560d0; stroke-width: 1.8; stroke-linecap: square"/>
+" clip-path="url(#axosim-p0a989e2955)" style="fill: none; stroke: #6950a3; stroke-width: 1.8; stroke-linecap: square"/>
    </g>
    <g id="axosim-line2d_9">
     <path d="M 591.36 189.168 
 L 620.032 189.168 
-" clip-path="url(#axosim-p0a989e2955)" style="fill: none; stroke: #3f21b6; stroke-width: 2.6; stroke-linecap: square"/>
+" clip-path="url(#axosim-p0a989e2955)" style="fill: none; stroke: #3f007d; stroke-width: 2.6; stroke-linecap: square"/>
    </g>
    <g id="axosim-line2d_10">
     <path d="M 591.36 216.048 
 L 620.032 216.048 
-" clip-path="url(#axosim-p0a989e2955)" style="fill: none; stroke: #7560d0; stroke-width: 1.8; stroke-linecap: square"/>
+" clip-path="url(#axosim-p0a989e2955)" style="fill: none; stroke: #6950a3; stroke-width: 1.8; stroke-linecap: square"/>
    </g>
    <g id="axosim-line2d_11">
     <path d="M 591.36 242.928 
@@ -1452,7 +1452,7 @@ L 387.911103 339.832459
 L 249.706144 325.494348 
 L 165.991159 189.59098 
 z
-" clip-path="url(#axosim-p0a989e2955)" style="fill: #3f21b6; opacity: 0.12"/>
+" clip-path="url(#axosim-p0a989e2955)" style="fill: #3f007d; opacity: 0.12"/>
    </g>
    <g id="axosim-line2d_13">
     <path d="M 313.6 91.71904 
@@ -1461,7 +1461,7 @@ L 387.911103 339.832459
 L 249.706144 325.494348 
 L 165.991159 189.59098 
 L 313.6 91.71904 
-" clip-path="url(#axosim-p0a989e2955)" style="fill: none; stroke: #3f21b6; stroke-width: 2.6; stroke-linecap: square"/>
+" clip-path="url(#axosim-p0a989e2955)" style="fill: none; stroke: #3f007d; stroke-width: 2.6; stroke-linecap: square"/>
    </g>
   </g>
  </g>

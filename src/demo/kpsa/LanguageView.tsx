@@ -156,7 +156,7 @@ function highlight(text: string, pattern: RegExp | null): ReactNode {
   if (!pattern) return text;
   return text.split(pattern).map((part, i) =>
     i % 2 === 1 ? (
-      <mark key={i} className="rounded-[2px] bg-[#3f21b6]/15 px-[1px] text-[#18161f]">
+      <mark key={i} className="rounded-[2px] bg-[#3f007d]/15 px-[1px] text-[#18161f]">
         {part}
       </mark>
     ) : (
@@ -212,14 +212,14 @@ function PassageSearch({ passages, selected, onSelect }: { passages: Passage[]; 
           autoComplete="off"
           spellCheck={false}
           aria-controls="kpsa-results"
-          className="kpsa-search h-10 w-full rounded-full border border-[#18161f]/15 bg-white pl-9 pr-9 text-sm text-[#18161f] placeholder:text-[#8a8794] focus:border-[#3f21b6] focus:outline-none focus:ring-2 focus:ring-[#3f21b6]/20"
+          className="kpsa-search h-10 w-full rounded-full border border-[#18161f]/15 bg-white pl-9 pr-9 text-sm text-[#18161f] placeholder:text-[#8a8794] focus:border-[#3f007d] focus:outline-none focus:ring-2 focus:ring-[#3f007d]/20"
         />
         {input && (
           <button
             type="button"
             onClick={() => setInput("")}
             aria-label="Clear search"
-            className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-1 text-[#8a8794] hover:text-[#18161f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3f21b6]"
+            className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-1 text-[#8a8794] hover:text-[#18161f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3f007d]"
           >
             <X className="h-3.5 w-3.5" />
           </button>
@@ -238,11 +238,11 @@ function PassageSearch({ passages, selected, onSelect }: { passages: Passage[]; 
                 type="button"
                 aria-current={active ? "true" : undefined}
                 onClick={() => onSelect(p.id)}
-                className={`w-full rounded-md px-2 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#3f21b6] ${
-                  active ? "bg-[#3f21b6]/[0.08]" : "hover:bg-[#18161f]/[0.035]"
+                className={`w-full rounded-md px-2 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#3f007d] ${
+                  active ? "bg-[#3f007d]/[0.08]" : "hover:bg-[#18161f]/[0.035]"
                 }`}
               >
-                <span className={`block truncate text-sm font-medium ${active ? "text-[#3f21b6]" : "text-[#18161f]"}`}>{highlight(p.title, pattern)}</span>
+                <span className={`block truncate text-sm font-medium ${active ? "text-[#3f007d]" : "text-[#18161f]"}`}>{highlight(p.title, pattern)}</span>
                 <span className="mt-0.5 line-clamp-2 text-xs leading-snug text-[#5c5966]">{highlight(snippet(p.text, terms), pattern)}</span>
               </button>
             </li>
@@ -311,8 +311,8 @@ function PassageReader({
                       data-selected={active}
                       aria-pressed={active}
                       onClick={() => onSelect(word.start)}
-                      className={`kpsa-word rounded-[4px] px-[2px] -mx-[2px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3f21b6] ${
-                        active ? "bg-[#3f21b6] text-white" : "hover:bg-[#3f21b6]/10 hover:text-[#3f21b6]"
+                      className={`kpsa-word rounded-[4px] px-[2px] -mx-[2px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3f007d] ${
+                        active ? "bg-[#3f007d] text-white" : "hover:bg-[#3f007d]/10 hover:text-[#3f007d]"
                       }`}
                     >
                       {text}
@@ -348,20 +348,20 @@ function WordPrediction({ tokens, t, target }: { tokens: string[]; t: number; ta
         {t > 12 && "…"}
         {context.replace(/\s+/g, " ").replace(/^\s/, "")}
         {/^\s/.test(actual) && " "}
-        <span className="rounded-[2px] bg-[#3f21b6] font-medium text-white shadow-[0_0_0_2px_#3f21b6]">{tokenText(actual)}</span>
+        <span className="rounded-[2px] bg-[#3f007d] font-medium text-white shadow-[0_0_0_2px_#3f007d]">{tokenText(actual)}</span>
       </p>
       <p className="flex items-baseline justify-between gap-3">
         <span className="text-sm text-[#4b4857]">
           Probability of <span className="font-mono text-[0.85rem] text-[#18161f]">{tokenText(actual)}</span>
         </span>
-        <span className="text-lg font-medium tabular-nums text-[#3f21b6]">{prob(target.p)}</span>
+        <span className="text-lg font-medium tabular-nums text-[#3f007d]">{prob(target.p)}</span>
       </p>
       <ul className="mt-2.5 space-y-1.5">
         {alternatives.map(([token, value]) => {
           const isActual = token === actual;
           return (
             <li key={token} className="grid grid-cols-[minmax(0,7rem)_minmax(0,1fr)_3rem] items-center gap-x-3 text-xs">
-              <span className={`truncate font-mono ${isActual ? "font-semibold text-[#3f21b6]" : "text-[#4b4857]"}`} title={JSON.stringify(token)}>
+              <span className={`truncate font-mono ${isActual ? "font-semibold text-[#3f007d]" : "text-[#4b4857]"}`} title={JSON.stringify(token)}>
                 {tokenText(token)}
               </span>
               <Bar value={value} tone={isActual ? "brand" : "muted"} />

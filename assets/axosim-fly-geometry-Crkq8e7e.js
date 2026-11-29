@@ -39,8 +39,8 @@ be extracted from a simpler anatomically structured subspace. Under
 sustained visual stimuli, the fly brain model first descends towards a point in
 activation space, then oscillates stably around it, with the oscillation
 concentrated in the ON motion pathway. Across six constant images, full-state
-perturbation-and-return tests establish evidence for input-dependent limit
-cycles, replicating observed stable oscillatory population dynamics with
+perturbation-and-return tests establish evidence for input-dependent oscillatory
+attractors, replicating observed stable oscillatory population dynamics with
 AxoSim models trained on a different cell type. This article follows the
 structure of Goodfire’s <span class='pplri7t-x-x-109'>Finding the Tree of Life in Evo 2</span>, including its choices
 of visualization <span class='cite'>[<a href='#Xgoodfire'>3</a>]</span>. We release the code used for these experiments at
@@ -318,7 +318,7 @@ the T4c cells of the film’s four recorded types: 671 of the 721 T4c cells
 fluctuate by more than 1 mV throughout each held photograph, while
 L1, Mi1 and T5c cells stay nearly constant. The population descends
 towards a point in activation space, then oscillates stably around it at the
-very end. This connects to observed limit-cycle attractors from work on
+very end. This connects to oscillatory attractors observed in work on
 recurrent neural population dynamics, such as those reviewed by Miller,
 alongside stimulus-linked 20–30 Hz central-brain oscillations and coherent
 oscillations of membrane potential recorded across neuron pairs in <span class='pplri7t-x-x-109'>Drosophila
@@ -366,8 +366,8 @@ upper bound is 0.0160, and again all 30 trials return.
 orbit.</figcaption></figure>
 <!-- l. 241 --><p class='indent'>   Because the distance is measured to any phase of the orbit in the full
 3,870,397-dimensional free recurrent state, the return at both amplitudes
-establishes evidence for input-dependent limit cycles across the six tested
-images.
+establishes evidence for input-dependent oscillatory attractors across the six
+tested images.
    
 </p>
    <h2 class='sectionHead' id='discussion'>  <a id='x1-9000'></a>Discussion</h2>
@@ -390,9 +390,9 @@ population geometry:
      visual statistics.
      </li>
      <li class='itemize'>Full-state    perturbation-and-return    tests    establish    evidence    for
-     input-dependent limit cycles across six images, replicating observed
-     stable oscillatory population dynamics with AxoSim models trained
-     on mammalian layer-5 pyramidal neurons.</li></ul>
+     input-dependent oscillatory attractors across six images, replicating
+     observed   stable   oscillatory   population   dynamics   with   AxoSim
+     models trained on mammalian layer-5 pyramidal neurons.</li></ul>
 <!-- l. 256 --><p class='indent'>   Population manifolds appear useful, but methods that treat neural features
 as isolated directions do not capture their geometry well <span class='cite'>[<a href='#Xmodell2025'>8</a>, <a href='#Xgoodfire'>3</a>]</span>. Here we use a
 supervised distance objective to expose the motion subspace, alongside

@@ -432,6 +432,34 @@ def axosim_fly_geometry_card(fig):
 FLY_SPACE = "umap2d"
 
 
+def axobench_private_test_card(fig):
+    """Mean F1 per neuron on the AxoBench private test set: one line per model
+    through the twelve training neurons, sorted by AxoSim medium's score, then
+    the three held-out neurons. AxoSim medium (violet) and small (light violet)
+    above the TCN, the per-cell Branch-ELM and the DBNN (greys); the TCN has no
+    held-out values."""
+    d = load("axobench-private-test")
+    f1 = d["mean_f1"]
+    medium = f1["AxoSim medium"]
+    train = sorted((c for c in medium if c not in d["heldout"]), key=medium.get)
+    order = train + d["heldout"]
+    x = {c: i + (0.8 if c in d["heldout"] else 0.0) for i, c in enumerate(order)}
+    ax = _card_axes(fig)
+    style = {"DBNN": (GREY_LIGHT, 2.2), "TCN, cell identity": (GREY, 2.2), "Branch-ELM, per cell": (_mix(GREY, INK, 0.45), 2.2),
+             "AxoSim small": (BRAND_LIGHT, 3.0), "AxoSim medium": (BRAND, 3.4)}
+    for group, (col, lw) in style.items():
+        values = f1.get(group, {})
+        for part in (train, d["heldout"]):
+            cells = [c for c in part if c in values]
+            if not cells:
+                continue
+            xs, ys = [x[c] for c in cells], [values[c] for c in cells]
+            ax.plot(xs, ys, color=col, lw=lw, alpha=0.95, solid_joinstyle="round", solid_capstyle="round")
+            ax.scatter(xs, ys, s=lw * 14, color=col, lw=0, zorder=3)
+    ax.set_xlim(-0.8, len(order) + 0.6)
+    ax.set_ylim(0.0, 0.9)
+
+
 def axosim_connectome_demo_card(fig):
     """The connectome demo's state space as the demo draws it: the reference
     cloud of population states as faint points, and the population trajectory

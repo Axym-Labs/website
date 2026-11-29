@@ -319,7 +319,18 @@ def axosim_connectome_demo() -> None:
                                       "cloud": _r(coords[::10], 3), "paths": paths})
 
 
+def axobench_private_test() -> None:
+    """Mean F1 per neuron of each model on the AxoBench private test set
+    (axobench-internal/private-test-results/artifacts/results/aggregate.json, "per_cell"; the
+    per-cell Branch-ELM and TCN values are averages over their seeds, and over all 12 models on held-out cells)."""
+    d = json.loads((WS / "axobench-internal/private-test-results/artifacts/results/aggregate.json").read_text())
+    _save("axobench-private-test", {"heldout": ["specimen_354190013", "specimen_480353286", "specimen_488683425"],
+                                    "mean_f1": {group: {cell: round(v[0], 4) for cell, v in cells.items()}
+                                                for group, cells in d["per_cell"].items()}})
+
+
 JOBS = {
+    "axobench-private-test": axobench_private_test,
     "prepretraining-not-ready-yet": prepretraining,
     "irregular-parameter-sharing": irregular_parameter_sharing,
     "axosim-fly-geometry": axosim_fly_geometry,

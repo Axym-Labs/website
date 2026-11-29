@@ -1,0 +1,3698 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="1218.5" viewBox="0 0 394.56 400.64" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.0, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 400.64 
+L 394.56 400.64 
+L 394.56 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="patch_2">
+   <path d="M 7.5456 209.12 
+L 188.2944 209.12 
+Q 192.96 209.12 192.96 204.33344 
+L 192.96 33.90656 
+Q 192.96 29.12 188.2944 29.12 
+L 7.5456 29.12 
+Q 2.88 29.12 2.88 33.90656 
+L 2.88 204.33344 
+Q 2.88 209.12 7.5456 209.12 
+z
+" style="fill: #ffffff; stroke: #e3e3e3; stroke-width: 0.8; stroke-linejoin: miter"/>
+  </g>
+  <g id="patch_3">
+   <path d="M 206.2656 209.12 
+L 387.0144 209.12 
+Q 391.68 209.12 391.68 204.33344 
+L 391.68 33.90656 
+Q 391.68 29.12 387.0144 29.12 
+L 206.2656 29.12 
+Q 201.6 29.12 201.6 33.90656 
+L 201.6 204.33344 
+Q 201.6 209.12 206.2656 209.12 
+z
+" style="fill: #ffffff; stroke: #e3e3e3; stroke-width: 0.8; stroke-linejoin: miter"/>
+  </g>
+  <g id="patch_4">
+   <path d="M 7.5456 397.76 
+L 188.2944 397.76 
+Q 192.96 397.76 192.96 392.97344 
+L 192.96 222.54656 
+Q 192.96 217.76 188.2944 217.76 
+L 7.5456 217.76 
+Q 2.88 217.76 2.88 222.54656 
+L 2.88 392.97344 
+Q 2.88 397.76 7.5456 397.76 
+z
+" style="fill: #ffffff; stroke: #e3e3e3; stroke-width: 0.8; stroke-linejoin: miter"/>
+  </g>
+  <g id="patch_5">
+   <path d="M 206.2656 397.76 
+L 387.0144 397.76 
+Q 391.68 397.76 391.68 392.97344 
+L 391.68 222.54656 
+Q 391.68 217.76 387.0144 217.76 
+L 206.2656 217.76 
+Q 201.6 217.76 201.6 222.54656 
+L 201.6 392.97344 
+Q 201.6 397.76 206.2656 397.76 
+z
+" style="fill: #ffffff; stroke: #e3e3e3; stroke-width: 0.8; stroke-linejoin: miter"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_6">
+    <path d="M 33.12 173.12 
+L 184.32 173.12 
+L 184.32 63.68 
+L 33.12 63.68 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 111.155236 123.598806 
+L 184.32 123.598806 
+L 184.32 63.68 
+L 111.155236 63.68 
+z
+" clip-path="url(#pdabed5fc70)" style="fill: #ecebf5"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 47.154861 173.12 
+L 47.154861 63.68 
+" clip-path="url(#pdabed5fc70)" style="fill: none; stroke: #ededed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_2"/>
+     <g id="text_1">
+      <!-- $\mathdefault{10^{5}}$ -->
+      <g style="fill: #1a1a1a" transform="translate(41.379861 183.945) scale(0.075 -0.075)">
+       <defs>
+        <path id="NimbusSans-Regular-12" d="M 1658 3296 
+L 1658 0 
+L 2221 0 
+L 2221 4627 
+L 1850 4627 
+C 1651 3917 1523 3821 653 3706 
+L 653 3296 
+L 1658 3296 
+z
+" transform="scale(0.015625)"/>
+        <path id="NimbusSans-Regular-11" d="M 1760 4627 
+C 1338 4627 954 4435 717 4122 
+C 422 3712 275 3098 275 2240 
+C 275 678 787 -147 1760 -147 
+C 2720 -147 3245 678 3245 2202 
+C 3245 3098 3104 3699 2803 4122 
+C 2566 4442 2189 4627 1760 4627 
+z
+M 1760 4128 
+C 2368 4128 2669 3507 2669 2253 
+C 2669 934 2374 320 1747 320 
+C 1152 320 851 960 851 2234 
+C 851 3507 1152 4128 1760 4128 
+z
+" transform="scale(0.015625)"/>
+        <path id="NimbusSans-Regular-16" d="M 3046 4538 
+L 704 4538 
+L 365 2067 
+L 883 2067 
+C 1146 2381 1363 2490 1722 2490 
+C 2330 2490 2707 2074 2707 1402 
+C 2707 749 2330 352 1715 352 
+C 1222 352 922 602 787 1114 
+L 224 1114 
+C 301 742 365 563 499 397 
+C 755 51 1216 -147 1728 -147 
+C 2643 -147 3283 518 3283 1478 
+C 3283 2374 2688 2989 1818 2989 
+C 1498 2989 1242 2906 979 2714 
+L 1158 3981 
+L 3046 3981 
+L 3046 4538 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#NimbusSans-Regular-12" transform="translate(0 0.065625)"/>
+       <use xlink:href="#NimbusSans-Regular-11" transform="translate(55.599945 0.065625)"/>
+       <use xlink:href="#NimbusSans-Regular-16" transform="translate(112.156921 41.365625) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 85.586767 173.12 
+L 85.586767 63.68 
+" clip-path="url(#pdabed5fc70)" style="fill: none; stroke: #ededed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_4"/>
+     <g id="text_2">
+      <!-- $\mathdefault{10^{6}}$ -->
+      <g style="fill: #1a1a1a" transform="translate(79.811767 184.02) scale(0.075 -0.075)">
+       <defs>
+        <path id="NimbusSans-Regular-17" d="M 3187 3424 
+C 3078 4179 2592 4627 1901 4627 
+C 1402 4627 954 4384 685 3968 
+C 397 3514 275 2950 275 2112 
+C 275 1331 384 838 659 429 
+C 902 51 1299 -147 1798 -147 
+C 2662 -147 3283 499 3283 1402 
+C 3283 2253 2707 2854 1894 2854 
+C 1446 2854 1094 2688 851 2349 
+C 858 3494 1216 4128 1862 4128 
+C 2259 4128 2534 3872 2624 3424 
+L 3187 3424 
+z
+M 1824 2355 
+C 2368 2355 2707 1971 2707 1357 
+C 2707 774 2323 352 1805 352 
+C 1280 352 883 794 883 1382 
+C 883 1958 1267 2355 1824 2355 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#NimbusSans-Regular-12" transform="translate(0 0.092188)"/>
+       <use xlink:href="#NimbusSans-Regular-11" transform="translate(55.599945 0.092188)"/>
+       <use xlink:href="#NimbusSans-Regular-17" transform="translate(112.156921 41.392188) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 124.018672 173.12 
+L 124.018672 63.68 
+" clip-path="url(#pdabed5fc70)" style="fill: none; stroke: #ededed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_3">
+      <!-- $\mathdefault{10^{7}}$ -->
+      <g style="fill: #1a1a1a" transform="translate(118.243672 183.945) scale(0.075 -0.075)">
+       <defs>
+        <path id="NimbusSans-Regular-18" d="M 3328 4538 
+L 294 4538 
+L 294 3981 
+L 2746 3981 
+C 1664 2438 1222 1491 883 0 
+L 1485 0 
+C 1734 1453 2304 2701 3328 4064 
+L 3328 4538 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#NimbusSans-Regular-12" transform="translate(0 0.065625)"/>
+       <use xlink:href="#NimbusSans-Regular-11" transform="translate(55.599945 0.065625)"/>
+       <use xlink:href="#NimbusSans-Regular-18" transform="translate(112.156921 41.365625) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 162.450577 173.12 
+L 162.450577 63.68 
+" clip-path="url(#pdabed5fc70)" style="fill: none; stroke: #ededed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_4">
+      <!-- $\mathdefault{10^{8}}$ -->
+      <g style="fill: #1a1a1a" transform="translate(156.675577 184.02) scale(0.075 -0.075)">
+       <defs>
+        <path id="NimbusSans-Regular-19" d="M 2502 2438 
+C 2976 2726 3123 2957 3123 3392 
+C 3123 4122 2566 4627 1760 4627 
+C 960 4627 397 4122 397 3398 
+C 397 2957 544 2733 1011 2438 
+C 493 2176 237 1798 237 1286 
+C 237 442 858 -147 1760 -147 
+C 2656 -147 3283 442 3283 1286 
+C 3283 1798 3027 2176 2502 2438 
+z
+M 1760 4128 
+C 2240 4128 2547 3840 2547 3379 
+C 2547 2944 2234 2656 1760 2656 
+C 1280 2656 973 2944 973 3392 
+C 973 3840 1280 4128 1760 4128 
+z
+M 1760 2182 
+C 2323 2182 2707 1811 2707 1274 
+C 2707 717 2330 352 1747 352 
+C 1197 352 813 730 813 1267 
+C 813 1818 1190 2182 1760 2182 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#NimbusSans-Regular-12" transform="translate(0 0.092188)"/>
+       <use xlink:href="#NimbusSans-Regular-11" transform="translate(55.599945 0.092188)"/>
+       <use xlink:href="#NimbusSans-Regular-19" transform="translate(112.156921 41.392188) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <defs>
+       <path id="m8496295158" d="M 0 0 
+L 0 2 
+" style="stroke: #1a1a1a; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#m8496295158" x="35.585705" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m8496295158" x="38.628791" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#m8496295158" x="41.201684" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m8496295158" x="43.430425" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#m8496295158" x="45.396314" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m8496295158" x="58.724018" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_11">
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#m8496295158" x="65.49154" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_12">
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m8496295158" x="70.293174" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_13">
+     <g id="line2d_17">
+      <g>
+       <use xlink:href="#m8496295158" x="74.01761" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_14">
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#m8496295158" x="77.060696" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_15">
+     <g id="line2d_19">
+      <g>
+       <use xlink:href="#m8496295158" x="79.633589" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_16">
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#m8496295158" x="81.86233" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_17">
+     <g id="line2d_21">
+      <g>
+       <use xlink:href="#m8496295158" x="83.828219" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_18">
+     <g id="line2d_22">
+      <g>
+       <use xlink:href="#m8496295158" x="97.155923" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_19">
+     <g id="line2d_23">
+      <g>
+       <use xlink:href="#m8496295158" x="103.923445" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_20">
+     <g id="line2d_24">
+      <g>
+       <use xlink:href="#m8496295158" x="108.725079" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_21">
+     <g id="line2d_25">
+      <g>
+       <use xlink:href="#m8496295158" x="112.449515" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_22">
+     <g id="line2d_26">
+      <g>
+       <use xlink:href="#m8496295158" x="115.492601" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_23">
+     <g id="line2d_27">
+      <g>
+       <use xlink:href="#m8496295158" x="118.065494" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_24">
+     <g id="line2d_28">
+      <g>
+       <use xlink:href="#m8496295158" x="120.294235" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_25">
+     <g id="line2d_29">
+      <g>
+       <use xlink:href="#m8496295158" x="122.260124" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_26">
+     <g id="line2d_30">
+      <g>
+       <use xlink:href="#m8496295158" x="135.587828" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_27">
+     <g id="line2d_31">
+      <g>
+       <use xlink:href="#m8496295158" x="142.35535" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_28">
+     <g id="line2d_32">
+      <g>
+       <use xlink:href="#m8496295158" x="147.156984" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_29">
+     <g id="line2d_33">
+      <g>
+       <use xlink:href="#m8496295158" x="150.88142" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_30">
+     <g id="line2d_34">
+      <g>
+       <use xlink:href="#m8496295158" x="153.924507" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_31">
+     <g id="line2d_35">
+      <g>
+       <use xlink:href="#m8496295158" x="156.497399" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_32">
+     <g id="line2d_36">
+      <g>
+       <use xlink:href="#m8496295158" x="158.72614" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_33">
+     <g id="line2d_37">
+      <g>
+       <use xlink:href="#m8496295158" x="160.692029" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_34">
+     <g id="line2d_38">
+      <g>
+       <use xlink:href="#m8496295158" x="174.019733" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_35">
+     <g id="line2d_39">
+      <g>
+       <use xlink:href="#m8496295158" x="180.787255" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_5">
+     <!-- Neuron-ms per second -->
+     <g style="fill: #6b6b6b" transform="translate(68.035 195.885) scale(0.08 -0.08)">
+      <defs>
+       <path id="NimbusSans-Regular-2f" d="M 4134 4666 
+L 3571 4666 
+L 3571 851 
+L 1133 4666 
+L 486 4666 
+L 486 0 
+L 1050 0 
+L 1050 3782 
+L 3462 0 
+L 4134 0 
+L 4134 4666 
+z
+" transform="scale(0.015625)"/>
+       <path id="NimbusSans-Regular-46" d="M 3283 1498 
+C 3283 2010 3245 2317 3149 2566 
+C 2931 3117 2419 3450 1792 3450 
+C 858 3450 256 2739 256 1632 
+C 256 525 832 -147 1779 -147 
+C 2547 -147 3078 288 3213 1018 
+L 2675 1018 
+C 2528 576 2227 346 1798 346 
+C 1459 346 1171 499 992 781 
+C 864 973 819 1165 813 1498 
+L 3283 1498 
+z
+M 826 1933 
+C 870 2554 1248 2957 1786 2957 
+C 2330 2957 2707 2534 2707 1933 
+L 826 1933 
+z
+" transform="scale(0.015625)"/>
+       <path id="NimbusSans-Regular-56" d="M 3085 0 
+L 3085 3354 
+L 2554 3354 
+L 2554 1453 
+C 2554 768 2195 320 1638 320 
+C 1216 320 947 576 947 979 
+L 947 3354 
+L 416 3354 
+L 416 768 
+C 416 211 832 -147 1485 -147 
+C 1978 -147 2291 26 2605 467 
+L 2605 0 
+L 3085 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="NimbusSans-Regular-53" d="M 442 3354 
+L 442 0 
+L 979 0 
+L 979 1741 
+C 986 2547 1318 2906 2054 2886 
+L 2054 3430 
+C 1965 3443 1914 3450 1850 3450 
+C 1504 3450 1242 3245 934 2746 
+L 934 3354 
+L 442 3354 
+z
+" transform="scale(0.015625)"/>
+       <path id="NimbusSans-Regular-50" d="M 1741 3450 
+C 794 3450 230 2778 230 1651 
+C 230 518 794 -147 1747 -147 
+C 2694 -147 3264 525 3264 1626 
+C 3264 2790 2714 3450 1741 3450 
+z
+M 1747 2957 
+C 2349 2957 2707 2464 2707 1632 
+C 2707 838 2336 346 1747 346 
+C 1152 346 787 838 787 1651 
+C 787 2464 1152 2957 1747 2957 
+z
+" transform="scale(0.015625)"/>
+       <path id="NimbusSans-Regular-4f" d="M 448 3354 
+L 448 0 
+L 986 0 
+L 986 1850 
+C 986 2534 1344 2982 1894 2982 
+C 2317 2982 2586 2726 2586 2323 
+L 2586 0 
+L 3117 0 
+L 3117 2534 
+C 3117 3091 2701 3450 2054 3450 
+C 1555 3450 1235 3258 941 2790 
+L 941 3354 
+L 448 3354 
+z
+" transform="scale(0.015625)"/>
+       <path id="NimbusSans-Regular-e" d="M 1818 1997 
+L 294 1997 
+L 294 1536 
+L 1818 1536 
+L 1818 1997 
+z
+" transform="scale(0.015625)"/>
+       <path id="NimbusSans-Regular-4e" d="M 448 3354 
+L 448 0 
+L 986 0 
+L 986 2106 
+C 986 2592 1338 2982 1773 2982 
+C 2170 2982 2394 2739 2394 2310 
+L 2394 0 
+L 2931 0 
+L 2931 2106 
+C 2931 2592 3283 2982 3718 2982 
+C 4109 2982 4339 2733 4339 2310 
+L 4339 0 
+L 4877 0 
+L 4877 2515 
+C 4877 3117 4531 3450 3904 3450 
+C 3456 3450 3187 3315 2874 2938 
+C 2675 3296 2406 3450 1971 3450 
+C 1523 3450 1222 3283 941 2880 
+L 941 3354 
+L 448 3354 
+z
+" transform="scale(0.015625)"/>
+       <path id="NimbusSans-Regular-54" d="M 2803 2419 
+C 2797 3078 2362 3450 1587 3450 
+C 806 3450 301 3046 301 2426 
+C 301 1901 570 1651 1363 1459 
+L 1862 1338 
+C 2234 1248 2381 1114 2381 877 
+C 2381 557 2067 346 1600 346 
+C 1312 346 1069 429 934 570 
+C 851 666 813 762 781 998 
+L 218 998 
+C 243 224 678 -147 1555 -147 
+C 2400 -147 2938 269 2938 915 
+C 2938 1414 2656 1690 1990 1850 
+L 1478 1971 
+C 1043 2074 858 2214 858 2451 
+C 858 2765 1133 2957 1568 2957 
+C 1997 2957 2227 2771 2240 2419 
+L 2803 2419 
+z
+" transform="scale(0.015625)"/>
+       <path id="NimbusSans-Regular-1" transform="scale(0.015625)"/>
+       <path id="NimbusSans-Regular-51" d="M 346 -1395 
+L 883 -1395 
+L 883 352 
+C 1165 6 1478 -147 1914 -147 
+C 2784 -147 3347 550 3347 1619 
+C 3347 2746 2797 3450 1907 3450 
+C 1453 3450 1088 3245 838 2848 
+L 838 3354 
+L 346 3354 
+L 346 -1395 
+z
+M 1818 2950 
+C 2406 2950 2790 2432 2790 1632 
+C 2790 870 2400 352 1818 352 
+C 1248 352 883 864 883 1651 
+C 883 2438 1248 2950 1818 2950 
+z
+" transform="scale(0.015625)"/>
+       <path id="NimbusSans-Regular-44" d="M 3014 2227 
+C 2989 2554 2918 2765 2790 2950 
+C 2560 3264 2157 3450 1690 3450 
+C 781 3450 198 2733 198 1619 
+C 198 538 774 -147 1683 -147 
+C 2483 -147 2989 333 3053 1152 
+L 2515 1152 
+C 2426 614 2150 346 1696 346 
+C 1107 346 755 826 755 1619 
+C 755 2458 1101 2957 1683 2957 
+C 2131 2957 2413 2694 2477 2227 
+L 3014 2227 
+z
+" transform="scale(0.015625)"/>
+       <path id="NimbusSans-Regular-45" d="M 3168 4666 
+L 2637 4666 
+L 2637 2931 
+C 2413 3270 2054 3450 1606 3450 
+C 736 3450 166 2752 166 1683 
+C 166 550 717 -147 1626 -147 
+C 2086 -147 2406 26 2694 442 
+L 2694 0 
+L 3168 0 
+L 3168 4666 
+z
+M 1696 2950 
+C 2272 2950 2637 2445 2637 1638 
+C 2637 864 2266 352 1702 352 
+C 1114 352 723 870 723 1651 
+C 723 2432 1114 2950 1696 2950 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#NimbusSans-Regular-2f"/>
+      <use xlink:href="#NimbusSans-Regular-46" transform="translate(72.203125 0)"/>
+      <use xlink:href="#NimbusSans-Regular-56" transform="translate(127.796875 0)"/>
+      <use xlink:href="#NimbusSans-Regular-53" transform="translate(183.390625 0)"/>
+      <use xlink:href="#NimbusSans-Regular-50" transform="translate(216.09375 0)"/>
+      <use xlink:href="#NimbusSans-Regular-4f" transform="translate(271.6875 0)"/>
+      <use xlink:href="#NimbusSans-Regular-e" transform="translate(327.28125 0)"/>
+      <use xlink:href="#NimbusSans-Regular-4e" transform="translate(360.578125 0)"/>
+      <use xlink:href="#NimbusSans-Regular-54" transform="translate(443.875 0)"/>
+      <use xlink:href="#NimbusSans-Regular-1" transform="translate(493.875 0)"/>
+      <use xlink:href="#NimbusSans-Regular-51" transform="translate(521.671875 0)"/>
+      <use xlink:href="#NimbusSans-Regular-46" transform="translate(577.265625 0)"/>
+      <use xlink:href="#NimbusSans-Regular-53" transform="translate(632.859375 0)"/>
+      <use xlink:href="#NimbusSans-Regular-1" transform="translate(666.15625 0)"/>
+      <use xlink:href="#NimbusSans-Regular-54" transform="translate(693.953125 0)"/>
+      <use xlink:href="#NimbusSans-Regular-46" transform="translate(743.953125 0)"/>
+      <use xlink:href="#NimbusSans-Regular-44" transform="translate(799.546875 0)"/>
+      <use xlink:href="#NimbusSans-Regular-50" transform="translate(850.34375 0)"/>
+      <use xlink:href="#NimbusSans-Regular-4f" transform="translate(905.9375 0)"/>
+      <use xlink:href="#NimbusSans-Regular-45" transform="translate(961.53125 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_40">
+      <path d="M 33.12 173.12 
+L 184.32 173.12 
+" clip-path="url(#pdabed5fc70)" style="fill: none; stroke: #ededed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_41"/>
+     <g id="text_6">
+      <!-- 0.0 -->
+      <g style="fill: #6b6b6b" transform="translate(18.696172 175.85375) scale(0.075 -0.075)">
+       <defs>
+        <path id="NimbusSans-Regular-f" d="M 1222 666 
+L 557 666 
+L 557 0 
+L 1222 0 
+L 1222 666 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#NimbusSans-Regular-11"/>
+       <use xlink:href="#NimbusSans-Regular-f" transform="translate(55.59375 0)"/>
+       <use xlink:href="#NimbusSans-Regular-11" transform="translate(83.390625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_42">
+      <path d="M 33.12 157.441316 
+L 184.32 157.441316 
+" clip-path="url(#pdabed5fc70)" style="fill: none; stroke: #ededed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_43"/>
+     <g id="text_7">
+      <!-- 0.1 -->
+      <g style="fill: #6b6b6b" transform="translate(18.696172 160.175066) scale(0.075 -0.075)">
+       <use xlink:href="#NimbusSans-Regular-11"/>
+       <use xlink:href="#NimbusSans-Regular-f" transform="translate(55.59375 0)"/>
+       <use xlink:href="#NimbusSans-Regular-12" transform="translate(83.390625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_44">
+      <path d="M 33.12 141.762632 
+L 184.32 141.762632 
+" clip-path="url(#pdabed5fc70)" style="fill: none; stroke: #ededed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_45"/>
+     <g id="text_8">
+      <!-- 0.2 -->
+      <g style="fill: #6b6b6b" transform="translate(18.696172 144.496382) scale(0.075 -0.075)">
+       <defs>
+        <path id="NimbusSans-Regular-13" d="M 3238 557 
+L 851 557 
+C 909 941 1114 1184 1670 1523 
+L 2310 1882 
+C 2944 2234 3270 2707 3270 3277 
+C 3270 3661 3117 4019 2848 4269 
+C 2579 4512 2246 4627 1818 4627 
+C 1242 4627 813 4422 563 4026 
+C 403 3782 333 3494 320 3027 
+L 883 3027 
+C 902 3341 941 3526 1018 3680 
+C 1165 3962 1459 4134 1798 4134 
+C 2310 4134 2694 3763 2694 3264 
+C 2694 2893 2483 2573 2080 2342 
+L 1491 1997 
+C 544 1453 269 1018 218 6 
+L 3238 6 
+L 3238 557 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#NimbusSans-Regular-11"/>
+       <use xlink:href="#NimbusSans-Regular-f" transform="translate(55.59375 0)"/>
+       <use xlink:href="#NimbusSans-Regular-13" transform="translate(83.390625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_46">
+      <path d="M 33.12 126.083949 
+L 184.32 126.083949 
+" clip-path="url(#pdabed5fc70)" style="fill: none; stroke: #ededed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_47"/>
+     <g id="text_9">
+      <!-- 0.3 -->
+      <g style="fill: #6b6b6b" transform="translate(18.696172 128.817699) scale(0.075 -0.075)">
+       <defs>
+        <path id="NimbusSans-Regular-14" d="M 1414 2131 
+L 1485 2131 
+L 1722 2131 
+C 2336 2131 2662 1843 2662 1286 
+C 2662 704 2310 352 1728 352 
+C 1107 352 806 666 768 1344 
+L 205 1344 
+C 230 973 294 730 403 525 
+C 640 77 1082 -147 1702 -147 
+C 2637 -147 3238 416 3238 1293 
+C 3238 1882 3014 2202 2470 2394 
+C 2893 2566 3104 2886 3104 3354 
+C 3104 4147 2586 4627 1722 4627 
+C 806 4627 320 4115 301 3136 
+L 864 3136 
+C 870 3418 896 3578 966 3718 
+C 1094 3981 1376 4134 1728 4134 
+C 2227 4134 2528 3834 2528 3334 
+C 2528 3008 2413 2810 2163 2701 
+C 2010 2637 1805 2611 1414 2605 
+L 1414 2131 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#NimbusSans-Regular-11"/>
+       <use xlink:href="#NimbusSans-Regular-f" transform="translate(55.59375 0)"/>
+       <use xlink:href="#NimbusSans-Regular-14" transform="translate(83.390625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_48">
+      <path d="M 33.12 110.405265 
+L 184.32 110.405265 
+" clip-path="url(#pdabed5fc70)" style="fill: none; stroke: #ededed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_49"/>
+     <g id="text_10">
+      <!-- 0.4 -->
+      <g style="fill: #6b6b6b" transform="translate(18.696172 113.139015) scale(0.075 -0.075)">
+       <defs>
+        <path id="NimbusSans-Regular-15" d="M 2093 1120 
+L 2093 0 
+L 2656 0 
+L 2656 1120 
+L 3328 1120 
+L 3328 1626 
+L 2656 1626 
+L 2656 4627 
+L 2240 4627 
+L 179 1715 
+L 179 1120 
+L 2093 1120 
+z
+M 2093 1626 
+L 672 1626 
+L 2093 3667 
+L 2093 1626 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#NimbusSans-Regular-11"/>
+       <use xlink:href="#NimbusSans-Regular-f" transform="translate(55.59375 0)"/>
+       <use xlink:href="#NimbusSans-Regular-15" transform="translate(83.390625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_50">
+      <path d="M 33.12 94.726581 
+L 184.32 94.726581 
+" clip-path="url(#pdabed5fc70)" style="fill: none; stroke: #ededed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_51"/>
+     <g id="text_11">
+      <!-- 0.5 -->
+      <g style="fill: #6b6b6b" transform="translate(18.696172 97.460331) scale(0.075 -0.075)">
+       <use xlink:href="#NimbusSans-Regular-11"/>
+       <use xlink:href="#NimbusSans-Regular-f" transform="translate(55.59375 0)"/>
+       <use xlink:href="#NimbusSans-Regular-16" transform="translate(83.390625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_52">
+      <path d="M 33.12 79.047897 
+L 184.32 79.047897 
+" clip-path="url(#pdabed5fc70)" style="fill: none; stroke: #ededed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_53"/>
+     <g id="text_12">
+      <!-- 0.6 -->
+      <g style="fill: #6b6b6b" transform="translate(18.696172 81.781647) scale(0.075 -0.075)">
+       <use xlink:href="#NimbusSans-Regular-11"/>
+       <use xlink:href="#NimbusSans-Regular-f" transform="translate(55.59375 0)"/>
+       <use xlink:href="#NimbusSans-Regular-17" transform="translate(83.390625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_13">
+     <!-- Mean F$_1$, training -->
+     <g style="fill: #6b6b6b" transform="translate(12.528172 149.24) rotate(-90) scale(0.08 -0.08)">
+      <defs>
+       <path id="NimbusSans-Regular-2e" d="M 2995 0 
+L 4307 3910 
+L 4307 0 
+L 4870 0 
+L 4870 4666 
+L 4045 4666 
+L 2688 602 
+L 1306 4666 
+L 480 4666 
+L 480 0 
+L 1043 0 
+L 1043 3910 
+L 2368 0 
+L 2995 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="NimbusSans-Regular-42" d="M 3424 314 
+C 3366 301 3341 301 3309 301 
+C 3123 301 3021 397 3021 563 
+L 3021 2534 
+C 3021 3130 2586 3450 1760 3450 
+C 1267 3450 877 3309 646 3059 
+C 493 2886 429 2694 416 2362 
+L 954 2362 
+C 998 2771 1242 2957 1741 2957 
+C 2227 2957 2490 2778 2490 2458 
+L 2490 2317 
+C 2483 2086 2368 2003 1933 1946 
+C 1178 1850 1062 1824 858 1741 
+C 467 1574 269 1280 269 845 
+C 269 237 691 -147 1370 -147 
+C 1792 -147 2131 0 2509 346 
+C 2547 0 2714 -147 3059 -147 
+C 3174 -147 3245 -134 3424 -90 
+L 3424 314 
+z
+M 2490 1056 
+C 2490 877 2438 768 2278 621 
+C 2061 422 1798 320 1485 320 
+C 1069 320 826 518 826 858 
+C 826 1210 1056 1389 1632 1472 
+C 2202 1549 2310 1574 2490 1658 
+L 2490 1056 
+z
+" transform="scale(0.015625)"/>
+       <path id="NimbusSans-Regular-27" d="M 1171 2125 
+L 3398 2125 
+L 3398 2650 
+L 1171 2650 
+L 1171 4141 
+L 3706 4141 
+L 3706 4666 
+L 576 4666 
+L 576 0 
+L 1171 0 
+L 1171 2125 
+z
+" transform="scale(0.015625)"/>
+       <path id="DejaVuSans-14" d="M 794 531 
+L 1825 531 
+L 1825 4091 
+L 703 3866 
+L 703 4441 
+L 1819 4666 
+L 2450 4666 
+L 2450 531 
+L 3481 531 
+L 3481 0 
+L 794 0 
+L 794 531 
+z
+" transform="scale(0.015625)"/>
+       <path id="NimbusSans-Regular-d" d="M 557 666 
+L 557 0 
+L 941 0 
+L 941 -115 
+C 941 -557 858 -685 557 -698 
+L 557 -941 
+C 979 -954 1229 -646 1229 -102 
+L 1229 666 
+L 557 666 
+z
+" transform="scale(0.015625)"/>
+       <path id="NimbusSans-Regular-55" d="M 1626 3354 
+L 1075 3354 
+L 1075 4275 
+L 544 4275 
+L 544 3354 
+L 90 3354 
+L 90 2918 
+L 544 2918 
+L 544 384 
+C 544 38 774 -147 1190 -147 
+C 1331 -147 1446 -134 1626 -102 
+L 1626 346 
+C 1549 326 1478 320 1370 320 
+C 1139 320 1075 384 1075 621 
+L 1075 2918 
+L 1626 2918 
+L 1626 3354 
+z
+" transform="scale(0.015625)"/>
+       <path id="NimbusSans-Regular-4a" d="M 960 3354 
+L 429 3354 
+L 429 0 
+L 960 0 
+L 960 3354 
+z
+M 960 4666 
+L 422 4666 
+L 422 3994 
+L 960 3994 
+L 960 4666 
+z
+" transform="scale(0.015625)"/>
+       <path id="NimbusSans-Regular-48" d="M 2586 3354 
+L 2586 2867 
+C 2317 3270 2022 3450 1600 3450 
+C 787 3450 224 2694 224 1619 
+C 224 1056 358 646 646 307 
+C 896 13 1216 -147 1562 -147 
+C 1965 -147 2253 32 2534 454 
+L 2534 282 
+C 2534 -614 2285 -947 1619 -947 
+C 1165 -947 928 -768 877 -384 
+L 333 -384 
+C 384 -1005 877 -1395 1606 -1395 
+C 2099 -1395 2509 -1235 2726 -966 
+C 2982 -653 3078 -237 3078 550 
+L 3078 3354 
+L 2586 3354 
+z
+M 1651 2957 
+C 2214 2957 2534 2483 2534 1632 
+C 2534 819 2208 346 1651 346 
+C 1101 346 781 826 781 1651 
+C 781 2470 1101 2957 1651 2957 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#NimbusSans-Regular-2e" transform="translate(0 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-46" transform="translate(83.299927 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-42" transform="translate(138.899872 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-4f" transform="translate(194.499817 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-1" transform="translate(250.099762 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-27" transform="translate(277.899734 0.09375)"/>
+      <use xlink:href="#DejaVuSans-14" transform="translate(339.956711 -14.906201) scale(0.7)"/>
+      <use xlink:href="#NimbusSans-Regular-d" transform="translate(387.227219 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-1" transform="translate(415.027191 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-55" transform="translate(442.827164 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-53" transform="translate(470.627136 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-42" transform="translate(503.927109 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-4a" transform="translate(559.527054 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-4f" transform="translate(581.727036 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-4a" transform="translate(637.326981 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-4f" transform="translate(659.526962 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-48" transform="translate(715.126907 0.09375)"/>
+     </g>
+    </g>
+   </g>
+   <g id="patch_8">
+    <path d="M 33.12 173.12 
+L 33.12 63.68 
+" style="fill: none; stroke: #bdbdbd; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 33.12 173.12 
+L 184.32 173.12 
+" style="fill: none; stroke: #bdbdbd; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="LineCollection_1">
+    <path d="M 86.956632 142.109687 
+L 86.956632 140.059477 
+" clip-path="url(#pdabed5fc70)" style="fill: none; stroke: #5a5a5a; stroke-width: 0.6"/>
+   </g>
+   <g id="LineCollection_2">
+    <path d="M 111.155236 124.529937 
+L 111.155236 122.774664 
+" clip-path="url(#pdabed5fc70)" style="fill: none; stroke: #5a5a5a; stroke-width: 0.6"/>
+   </g>
+   <g id="LineCollection_3">
+    <path d="M 51.456679 125.251559 
+L 51.456679 123.408791 
+" clip-path="url(#pdabed5fc70)" style="fill: none; stroke: #5a5a5a; stroke-width: 0.6"/>
+   </g>
+   <g id="LineCollection_4">
+    <path d="M 165.983321 99.873434 
+L 165.983321 97.242911 
+" clip-path="url(#pdabed5fc70)" style="fill: none; stroke: #5a5a5a; stroke-width: 0.6"/>
+   </g>
+   <g id="LineCollection_5">
+    <path d="M 141.633164 81.703465 
+L 141.633164 79.153728 
+" clip-path="url(#pdabed5fc70)" style="fill: none; stroke: #5a5a5a; stroke-width: 0.6"/>
+   </g>
+   <g id="line2d_54">
+    <defs>
+     <path id="m1148f6f08b" d="M -0 3.25 
+L 3.25 -3.25 
+L -3.25 -3.25 
+z
+" style="stroke: #8a8a8a; stroke-width: 0.6; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#pdabed5fc70)">
+     <use xlink:href="#m1148f6f08b" x="86.956632" y="140.963736" style="fill: #d9d9d9; stroke: #8a8a8a; stroke-width: 0.6; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_55">
+    <defs>
+     <path id="mfa3cc053cf" d="M -3.25 3.25 
+L 3.25 3.25 
+L 3.25 -3.25 
+L -3.25 -3.25 
+z
+" style="stroke: #b0b0b0; stroke-width: 0.6; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#pdabed5fc70)">
+     <use xlink:href="#mfa3cc053cf" x="111.155236" y="123.598806" style="fill: #b0b0b0; stroke: #b0b0b0; stroke-width: 0.6; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_56">
+    <defs>
+     <path id="m69ae1157a7" d="M -0 4.596194 
+L 4.596194 0 
+L 0 -4.596194 
+L -4.596194 -0 
+z
+" style="stroke: #7a7a7a; stroke-width: 0.6; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#pdabed5fc70)">
+     <use xlink:href="#m69ae1157a7" x="51.456679" y="124.24492" style="fill: #7a7a7a; stroke: #7a7a7a; stroke-width: 0.6; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_57">
+    <defs>
+     <path id="m539a6609b1" d="M 0 3.25 
+C 0.86191 3.25 1.688635 2.907559 2.298097 2.298097 
+C 2.907559 1.688635 3.25 0.86191 3.25 0 
+C 3.25 -0.86191 2.907559 -1.688635 2.298097 -2.298097 
+C 1.688635 -2.907559 0.86191 -3.25 0 -3.25 
+C -0.86191 -3.25 -1.688635 -2.907559 -2.298097 -2.298097 
+C -2.907559 -1.688635 -3.25 -0.86191 -3.25 0 
+C -3.25 0.86191 -2.907559 1.688635 -2.298097 2.298097 
+C -1.688635 2.907559 -0.86191 3.25 0 3.25 
+z
+" style="stroke: #9e9ac8; stroke-width: 0.6"/>
+    </defs>
+    <g clip-path="url(#pdabed5fc70)">
+     <use xlink:href="#m539a6609b1" x="165.983321" y="98.484313" style="fill: #9e9ac8; stroke: #9e9ac8; stroke-width: 0.6"/>
+    </g>
+   </g>
+   <g id="line2d_58">
+    <defs>
+     <path id="m2a172ab642" d="M 0 3.25 
+C 0.86191 3.25 1.688635 2.907559 2.298097 2.298097 
+C 2.907559 1.688635 3.25 0.86191 3.25 0 
+C 3.25 -0.86191 2.907559 -1.688635 2.298097 -2.298097 
+C 1.688635 -2.907559 0.86191 -3.25 0 -3.25 
+C -0.86191 -3.25 -1.688635 -2.907559 -2.298097 -2.298097 
+C -2.907559 -1.688635 -3.25 -0.86191 -3.25 0 
+C -3.25 0.86191 -2.907559 1.688635 -2.298097 2.298097 
+C -1.688635 2.907559 -0.86191 3.25 0 3.25 
+z
+" style="stroke: #6950a3; stroke-width: 0.6"/>
+    </defs>
+    <g clip-path="url(#pdabed5fc70)">
+     <use xlink:href="#m2a172ab642" x="141.633164" y="80.374237" style="fill: #6950a3; stroke: #6950a3; stroke-width: 0.6"/>
+    </g>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_10">
+    <path d="M 231.84 173.12 
+L 383.04 173.12 
+L 383.04 63.68 
+L 231.84 63.68 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 231.84 123.598806 
+L 328.345673 123.598806 
+L 328.345673 63.68 
+L 231.84 63.68 
+z
+" clip-path="url(#p0953d04849)" style="fill: #ecebf5"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_36">
+     <g id="line2d_59">
+      <path d="M 269.908314 173.12 
+L 269.908314 63.68 
+" clip-path="url(#p0953d04849)" style="fill: none; stroke: #ededed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_60"/>
+     <g id="text_14">
+      <!-- $\mathdefault{10^{1}}$ -->
+      <g style="fill: #1a1a1a" transform="translate(264.133314 184.02) scale(0.075 -0.075)">
+       <use xlink:href="#NimbusSans-Regular-12" transform="translate(0 0.092188)"/>
+       <use xlink:href="#NimbusSans-Regular-11" transform="translate(55.599945 0.092188)"/>
+       <use xlink:href="#NimbusSans-Regular-12" transform="translate(112.156921 41.392188) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_37">
+     <g id="line2d_61">
+      <path d="M 331.101409 173.12 
+L 331.101409 63.68 
+" clip-path="url(#p0953d04849)" style="fill: none; stroke: #ededed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_62"/>
+     <g id="text_15">
+      <!-- $\mathdefault{10^{2}}$ -->
+      <g style="fill: #1a1a1a" transform="translate(325.326409 184.02) scale(0.075 -0.075)">
+       <use xlink:href="#NimbusSans-Regular-12" transform="translate(0 0.092188)"/>
+       <use xlink:href="#NimbusSans-Regular-11" transform="translate(55.599945 0.092188)"/>
+       <use xlink:href="#NimbusSans-Regular-13" transform="translate(112.156921 41.392188) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_38">
+     <g id="line2d_63">
+      <g>
+       <use xlink:href="#m8496295158" x="237.911746" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_39">
+     <g id="line2d_64">
+      <g>
+       <use xlink:href="#m8496295158" x="245.557134" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_40">
+     <g id="line2d_65">
+      <g>
+       <use xlink:href="#m8496295158" x="251.487357" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_41">
+     <g id="line2d_66">
+      <g>
+       <use xlink:href="#m8496295158" x="256.332703" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_42">
+     <g id="line2d_67">
+      <g>
+       <use xlink:href="#m8496295158" x="260.429384" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_43">
+     <g id="line2d_68">
+      <g>
+       <use xlink:href="#m8496295158" x="263.978091" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_44">
+     <g id="line2d_69">
+      <g>
+       <use xlink:href="#m8496295158" x="267.108272" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_45">
+     <g id="line2d_70">
+      <g>
+       <use xlink:href="#m8496295158" x="288.329271" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_46">
+     <g id="line2d_71">
+      <g>
+       <use xlink:href="#m8496295158" x="299.104841" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_47">
+     <g id="line2d_72">
+      <g>
+       <use xlink:href="#m8496295158" x="306.750229" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_48">
+     <g id="line2d_73">
+      <g>
+       <use xlink:href="#m8496295158" x="312.680452" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_49">
+     <g id="line2d_74">
+      <g>
+       <use xlink:href="#m8496295158" x="317.525798" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_50">
+     <g id="line2d_75">
+      <g>
+       <use xlink:href="#m8496295158" x="321.622479" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_51">
+     <g id="line2d_76">
+      <g>
+       <use xlink:href="#m8496295158" x="325.171186" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_52">
+     <g id="line2d_77">
+      <g>
+       <use xlink:href="#m8496295158" x="328.301367" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_53">
+     <g id="line2d_78">
+      <g>
+       <use xlink:href="#m8496295158" x="349.522366" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_54">
+     <g id="line2d_79">
+      <g>
+       <use xlink:href="#m8496295158" x="360.297935" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_55">
+     <g id="line2d_80">
+      <g>
+       <use xlink:href="#m8496295158" x="367.943323" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_56">
+     <g id="line2d_81">
+      <g>
+       <use xlink:href="#m8496295158" x="373.873547" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_57">
+     <g id="line2d_82">
+      <g>
+       <use xlink:href="#m8496295158" x="378.718893" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_58">
+     <g id="line2d_83">
+      <g>
+       <use xlink:href="#m8496295158" x="382.815574" y="173.12" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_16">
+     <!-- MiB per neuron -->
+     <g style="fill: #6b6b6b" transform="translate(280.121875 195.885) scale(0.08 -0.08)">
+      <defs>
+       <path id="NimbusSans-Regular-23" d="M 506 0 
+L 2611 0 
+C 3053 0 3379 122 3629 390 
+C 3859 634 3987 966 3987 1331 
+C 3987 1894 3731 2234 3136 2464 
+C 3565 2662 3782 3002 3782 3482 
+C 3782 3827 3654 4122 3411 4339 
+C 3162 4563 2848 4666 2400 4666 
+L 506 4666 
+L 506 0 
+z
+M 1101 2656 
+L 1101 4141 
+L 2253 4141 
+C 2586 4141 2771 4096 2931 3974 
+C 3098 3846 3187 3654 3187 3398 
+C 3187 3142 3098 2950 2931 2822 
+C 2771 2701 2586 2656 2253 2656 
+L 1101 2656 
+z
+M 1101 525 
+L 1101 2131 
+L 2554 2131 
+C 3078 2131 3392 1830 3392 1325 
+C 3392 826 3078 525 2554 525 
+L 1101 525 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#NimbusSans-Regular-2e"/>
+      <use xlink:href="#NimbusSans-Regular-4a" transform="translate(83.296875 0)"/>
+      <use xlink:href="#NimbusSans-Regular-23" transform="translate(105.5 0)"/>
+      <use xlink:href="#NimbusSans-Regular-1" transform="translate(172.203125 0)"/>
+      <use xlink:href="#NimbusSans-Regular-51" transform="translate(200 0)"/>
+      <use xlink:href="#NimbusSans-Regular-46" transform="translate(255.59375 0)"/>
+      <use xlink:href="#NimbusSans-Regular-53" transform="translate(311.1875 0)"/>
+      <use xlink:href="#NimbusSans-Regular-1" transform="translate(344.484375 0)"/>
+      <use xlink:href="#NimbusSans-Regular-4f" transform="translate(372.28125 0)"/>
+      <use xlink:href="#NimbusSans-Regular-46" transform="translate(427.875 0)"/>
+      <use xlink:href="#NimbusSans-Regular-56" transform="translate(483.46875 0)"/>
+      <use xlink:href="#NimbusSans-Regular-53" transform="translate(539.0625 0)"/>
+      <use xlink:href="#NimbusSans-Regular-50" transform="translate(571.765625 0)"/>
+      <use xlink:href="#NimbusSans-Regular-4f" transform="translate(627.359375 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_8">
+     <g id="line2d_84">
+      <path d="M 231.84 173.12 
+L 383.04 173.12 
+" clip-path="url(#p0953d04849)" style="fill: none; stroke: #ededed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_85"/>
+     <g id="text_17">
+      <!-- 0.0 -->
+      <g style="fill: #6b6b6b" transform="translate(217.416172 175.85375) scale(0.075 -0.075)">
+       <use xlink:href="#NimbusSans-Regular-11"/>
+       <use xlink:href="#NimbusSans-Regular-f" transform="translate(55.59375 0)"/>
+       <use xlink:href="#NimbusSans-Regular-11" transform="translate(83.390625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_86">
+      <path d="M 231.84 157.441316 
+L 383.04 157.441316 
+" clip-path="url(#p0953d04849)" style="fill: none; stroke: #ededed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_87"/>
+     <g id="text_18">
+      <!-- 0.1 -->
+      <g style="fill: #6b6b6b" transform="translate(217.416172 160.175066) scale(0.075 -0.075)">
+       <use xlink:href="#NimbusSans-Regular-11"/>
+       <use xlink:href="#NimbusSans-Regular-f" transform="translate(55.59375 0)"/>
+       <use xlink:href="#NimbusSans-Regular-12" transform="translate(83.390625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_88">
+      <path d="M 231.84 141.762632 
+L 383.04 141.762632 
+" clip-path="url(#p0953d04849)" style="fill: none; stroke: #ededed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_89"/>
+     <g id="text_19">
+      <!-- 0.2 -->
+      <g style="fill: #6b6b6b" transform="translate(217.416172 144.496382) scale(0.075 -0.075)">
+       <use xlink:href="#NimbusSans-Regular-11"/>
+       <use xlink:href="#NimbusSans-Regular-f" transform="translate(55.59375 0)"/>
+       <use xlink:href="#NimbusSans-Regular-13" transform="translate(83.390625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_90">
+      <path d="M 231.84 126.083949 
+L 383.04 126.083949 
+" clip-path="url(#p0953d04849)" style="fill: none; stroke: #ededed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_91"/>
+     <g id="text_20">
+      <!-- 0.3 -->
+      <g style="fill: #6b6b6b" transform="translate(217.416172 128.817699) scale(0.075 -0.075)">
+       <use xlink:href="#NimbusSans-Regular-11"/>
+       <use xlink:href="#NimbusSans-Regular-f" transform="translate(55.59375 0)"/>
+       <use xlink:href="#NimbusSans-Regular-14" transform="translate(83.390625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_12">
+     <g id="line2d_92">
+      <path d="M 231.84 110.405265 
+L 383.04 110.405265 
+" clip-path="url(#p0953d04849)" style="fill: none; stroke: #ededed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_93"/>
+     <g id="text_21">
+      <!-- 0.4 -->
+      <g style="fill: #6b6b6b" transform="translate(217.416172 113.139015) scale(0.075 -0.075)">
+       <use xlink:href="#NimbusSans-Regular-11"/>
+       <use xlink:href="#NimbusSans-Regular-f" transform="translate(55.59375 0)"/>
+       <use xlink:href="#NimbusSans-Regular-15" transform="translate(83.390625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_13">
+     <g id="line2d_94">
+      <path d="M 231.84 94.726581 
+L 383.04 94.726581 
+" clip-path="url(#p0953d04849)" style="fill: none; stroke: #ededed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_95"/>
+     <g id="text_22">
+      <!-- 0.5 -->
+      <g style="fill: #6b6b6b" transform="translate(217.416172 97.460331) scale(0.075 -0.075)">
+       <use xlink:href="#NimbusSans-Regular-11"/>
+       <use xlink:href="#NimbusSans-Regular-f" transform="translate(55.59375 0)"/>
+       <use xlink:href="#NimbusSans-Regular-16" transform="translate(83.390625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_14">
+     <g id="line2d_96">
+      <path d="M 231.84 79.047897 
+L 383.04 79.047897 
+" clip-path="url(#p0953d04849)" style="fill: none; stroke: #ededed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_97"/>
+     <g id="text_23">
+      <!-- 0.6 -->
+      <g style="fill: #6b6b6b" transform="translate(217.416172 81.781647) scale(0.075 -0.075)">
+       <use xlink:href="#NimbusSans-Regular-11"/>
+       <use xlink:href="#NimbusSans-Regular-f" transform="translate(55.59375 0)"/>
+       <use xlink:href="#NimbusSans-Regular-17" transform="translate(83.390625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_24">
+     <!-- Mean F$_1$, training -->
+     <g style="fill: #6b6b6b" transform="translate(211.248172 149.24) rotate(-90) scale(0.08 -0.08)">
+      <use xlink:href="#NimbusSans-Regular-2e" transform="translate(0 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-46" transform="translate(83.299927 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-42" transform="translate(138.899872 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-4f" transform="translate(194.499817 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-1" transform="translate(250.099762 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-27" transform="translate(277.899734 0.09375)"/>
+      <use xlink:href="#DejaVuSans-14" transform="translate(339.956711 -14.906201) scale(0.7)"/>
+      <use xlink:href="#NimbusSans-Regular-d" transform="translate(387.227219 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-1" transform="translate(415.027191 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-55" transform="translate(442.827164 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-53" transform="translate(470.627136 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-42" transform="translate(503.927109 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-4a" transform="translate(559.527054 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-4f" transform="translate(581.727036 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-4a" transform="translate(637.326981 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-4f" transform="translate(659.526962 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-48" transform="translate(715.126907 0.09375)"/>
+     </g>
+    </g>
+   </g>
+   <g id="patch_12">
+    <path d="M 231.84 173.12 
+L 231.84 63.68 
+" style="fill: none; stroke: #bdbdbd; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 231.84 173.12 
+L 383.04 173.12 
+" style="fill: none; stroke: #bdbdbd; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="LineCollection_6">
+    <path d="M 328.345673 142.109687 
+L 328.345673 140.059477 
+" clip-path="url(#p0953d04849)" style="fill: none; stroke: #5a5a5a; stroke-width: 0.6"/>
+   </g>
+   <g id="LineCollection_7">
+    <path d="M 337.007401 124.529937 
+L 337.007401 122.774664 
+" clip-path="url(#p0953d04849)" style="fill: none; stroke: #5a5a5a; stroke-width: 0.6"/>
+   </g>
+   <g id="LineCollection_8">
+    <path d="M 353.843474 125.251559 
+L 353.843474 123.408791 
+" clip-path="url(#p0953d04849)" style="fill: none; stroke: #5a5a5a; stroke-width: 0.6"/>
+   </g>
+   <g id="LineCollection_9">
+    <path d="M 261.036526 99.873434 
+L 261.036526 97.242911 
+" clip-path="url(#p0953d04849)" style="fill: none; stroke: #5a5a5a; stroke-width: 0.6"/>
+   </g>
+   <g id="LineCollection_10">
+    <path d="M 301.210469 81.703465 
+L 301.210469 79.153728 
+" clip-path="url(#p0953d04849)" style="fill: none; stroke: #5a5a5a; stroke-width: 0.6"/>
+   </g>
+   <g id="line2d_98">
+    <g clip-path="url(#p0953d04849)">
+     <use xlink:href="#m1148f6f08b" x="328.345673" y="140.963736" style="fill: #d9d9d9; stroke: #8a8a8a; stroke-width: 0.6; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_99">
+    <g clip-path="url(#p0953d04849)">
+     <use xlink:href="#mfa3cc053cf" x="337.007401" y="123.598806" style="fill: #b0b0b0; stroke: #b0b0b0; stroke-width: 0.6; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_100">
+    <g clip-path="url(#p0953d04849)">
+     <use xlink:href="#m69ae1157a7" x="353.843474" y="124.24492" style="fill: #7a7a7a; stroke: #7a7a7a; stroke-width: 0.6; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_101">
+    <g clip-path="url(#p0953d04849)">
+     <use xlink:href="#m539a6609b1" x="261.036526" y="98.484313" style="fill: #9e9ac8; stroke: #9e9ac8; stroke-width: 0.6"/>
+    </g>
+   </g>
+   <g id="line2d_102">
+    <g clip-path="url(#p0953d04849)">
+     <use xlink:href="#m2a172ab642" x="301.210469" y="80.374237" style="fill: #6950a3; stroke: #6950a3; stroke-width: 0.6"/>
+    </g>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="patch_14">
+    <path d="M 33.12 361.76 
+L 184.32 361.76 
+L 184.32 252.32 
+L 33.12 252.32 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 33.12 312.238806 
+L 99.949332 312.238806 
+L 99.949332 252.32 
+L 33.12 252.32 
+z
+" clip-path="url(#p8c69bf8a12)" style="fill: #ecebf5"/>
+   </g>
+   <g id="matplotlib.axis_5">
+    <g id="xtick_59">
+     <g id="line2d_103">
+      <path d="M 51.351849 361.76 
+L 51.351849 252.32 
+" clip-path="url(#p8c69bf8a12)" style="fill: none; stroke: #ededed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_104"/>
+     <g id="text_25">
+      <!-- $\mathdefault{10^{4}}$ -->
+      <g style="fill: #1a1a1a" transform="translate(45.576849 372.66) scale(0.075 -0.075)">
+       <use xlink:href="#NimbusSans-Regular-12" transform="translate(0 0.092188)"/>
+       <use xlink:href="#NimbusSans-Regular-11" transform="translate(55.599945 0.092188)"/>
+       <use xlink:href="#NimbusSans-Regular-15" transform="translate(112.156921 41.392188) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_60">
+     <g id="line2d_105">
+      <path d="M 89.955404 361.76 
+L 89.955404 252.32 
+" clip-path="url(#p8c69bf8a12)" style="fill: none; stroke: #ededed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_106"/>
+     <g id="text_26">
+      <!-- $\mathdefault{10^{5}}$ -->
+      <g style="fill: #1a1a1a" transform="translate(84.180404 372.585) scale(0.075 -0.075)">
+       <use xlink:href="#NimbusSans-Regular-12" transform="translate(0 0.065625)"/>
+       <use xlink:href="#NimbusSans-Regular-11" transform="translate(55.599945 0.065625)"/>
+       <use xlink:href="#NimbusSans-Regular-16" transform="translate(112.156921 41.365625) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_61">
+     <g id="line2d_107">
+      <path d="M 128.558959 361.76 
+L 128.558959 252.32 
+" clip-path="url(#p8c69bf8a12)" style="fill: none; stroke: #ededed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_108"/>
+     <g id="text_27">
+      <!-- $\mathdefault{10^{6}}$ -->
+      <g style="fill: #1a1a1a" transform="translate(122.783959 372.66) scale(0.075 -0.075)">
+       <use xlink:href="#NimbusSans-Regular-12" transform="translate(0 0.092188)"/>
+       <use xlink:href="#NimbusSans-Regular-11" transform="translate(55.599945 0.092188)"/>
+       <use xlink:href="#NimbusSans-Regular-17" transform="translate(112.156921 41.392188) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_62">
+     <g id="line2d_109">
+      <path d="M 167.162514 361.76 
+L 167.162514 252.32 
+" clip-path="url(#p8c69bf8a12)" style="fill: none; stroke: #ededed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_110"/>
+     <g id="text_28">
+      <!-- $\mathdefault{10^{7}}$ -->
+      <g style="fill: #1a1a1a" transform="translate(161.387514 372.585) scale(0.075 -0.075)">
+       <use xlink:href="#NimbusSans-Regular-12" transform="translate(0 0.065625)"/>
+       <use xlink:href="#NimbusSans-Regular-11" transform="translate(55.599945 0.065625)"/>
+       <use xlink:href="#NimbusSans-Regular-18" transform="translate(112.156921 41.365625) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_63">
+     <g id="line2d_111">
+      <g>
+       <use xlink:href="#m8496295158" x="35.98995" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_64">
+     <g id="line2d_112">
+      <g>
+       <use xlink:href="#m8496295158" x="39.731021" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_65">
+     <g id="line2d_113">
+      <g>
+       <use xlink:href="#m8496295158" x="42.787698" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_66">
+     <g id="line2d_114">
+      <g>
+       <use xlink:href="#m8496295158" x="45.372083" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_67">
+     <g id="line2d_115">
+      <g>
+       <use xlink:href="#m8496295158" x="47.610778" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_68">
+     <g id="line2d_116">
+      <g>
+       <use xlink:href="#m8496295158" x="49.585447" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_69">
+     <g id="line2d_117">
+      <g>
+       <use xlink:href="#m8496295158" x="62.972677" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_70">
+     <g id="line2d_118">
+      <g>
+       <use xlink:href="#m8496295158" x="69.770425" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_71">
+     <g id="line2d_119">
+      <g>
+       <use xlink:href="#m8496295158" x="74.593505" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_72">
+     <g id="line2d_120">
+      <g>
+       <use xlink:href="#m8496295158" x="78.334576" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_73">
+     <g id="line2d_121">
+      <g>
+       <use xlink:href="#m8496295158" x="81.391253" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_74">
+     <g id="line2d_122">
+      <g>
+       <use xlink:href="#m8496295158" x="83.975638" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_75">
+     <g id="line2d_123">
+      <g>
+       <use xlink:href="#m8496295158" x="86.214333" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_76">
+     <g id="line2d_124">
+      <g>
+       <use xlink:href="#m8496295158" x="88.189002" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_77">
+     <g id="line2d_125">
+      <g>
+       <use xlink:href="#m8496295158" x="101.576232" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_78">
+     <g id="line2d_126">
+      <g>
+       <use xlink:href="#m8496295158" x="108.37398" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_79">
+     <g id="line2d_127">
+      <g>
+       <use xlink:href="#m8496295158" x="113.19706" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_80">
+     <g id="line2d_128">
+      <g>
+       <use xlink:href="#m8496295158" x="116.938131" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_81">
+     <g id="line2d_129">
+      <g>
+       <use xlink:href="#m8496295158" x="119.994808" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_82">
+     <g id="line2d_130">
+      <g>
+       <use xlink:href="#m8496295158" x="122.579192" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_83">
+     <g id="line2d_131">
+      <g>
+       <use xlink:href="#m8496295158" x="124.817888" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_84">
+     <g id="line2d_132">
+      <g>
+       <use xlink:href="#m8496295158" x="126.792557" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_85">
+     <g id="line2d_133">
+      <g>
+       <use xlink:href="#m8496295158" x="140.179787" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_86">
+     <g id="line2d_134">
+      <g>
+       <use xlink:href="#m8496295158" x="146.977535" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_87">
+     <g id="line2d_135">
+      <g>
+       <use xlink:href="#m8496295158" x="151.800615" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_88">
+     <g id="line2d_136">
+      <g>
+       <use xlink:href="#m8496295158" x="155.541686" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_89">
+     <g id="line2d_137">
+      <g>
+       <use xlink:href="#m8496295158" x="158.598363" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_90">
+     <g id="line2d_138">
+      <g>
+       <use xlink:href="#m8496295158" x="161.182747" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_91">
+     <g id="line2d_139">
+      <g>
+       <use xlink:href="#m8496295158" x="163.421443" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_92">
+     <g id="line2d_140">
+      <g>
+       <use xlink:href="#m8496295158" x="165.396112" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_93">
+     <g id="line2d_141">
+      <g>
+       <use xlink:href="#m8496295158" x="178.783342" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_29">
+     <!-- Multiply-adds per ms -->
+     <g style="fill: #6b6b6b" transform="translate(72.001875 384.525) scale(0.08 -0.08)">
+      <defs>
+       <path id="NimbusSans-Regular-4d" d="M 973 4666 
+L 435 4666 
+L 435 0 
+L 973 0 
+L 973 4666 
+z
+" transform="scale(0.015625)"/>
+       <path id="NimbusSans-Regular-5a" d="M 2483 3354 
+L 1555 742 
+L 698 3354 
+L 128 3354 
+L 1261 -13 
+L 1056 -544 
+C 966 -781 851 -870 627 -870 
+C 538 -870 461 -858 346 -832 
+L 346 -1312 
+C 454 -1370 563 -1395 704 -1395 
+C 877 -1395 1062 -1338 1203 -1235 
+C 1370 -1114 1466 -973 1568 -704 
+L 3059 3354 
+L 2483 3354 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#NimbusSans-Regular-2e"/>
+      <use xlink:href="#NimbusSans-Regular-56" transform="translate(83.296875 0)"/>
+      <use xlink:href="#NimbusSans-Regular-4d" transform="translate(138.890625 0)"/>
+      <use xlink:href="#NimbusSans-Regular-55" transform="translate(161.09375 0)"/>
+      <use xlink:href="#NimbusSans-Regular-4a" transform="translate(188.390625 0)"/>
+      <use xlink:href="#NimbusSans-Regular-51" transform="translate(210.59375 0)"/>
+      <use xlink:href="#NimbusSans-Regular-4d" transform="translate(266.1875 0)"/>
+      <use xlink:href="#NimbusSans-Regular-5a" transform="translate(287.890625 0)"/>
+      <use xlink:href="#NimbusSans-Regular-e" transform="translate(336.09375 0)"/>
+      <use xlink:href="#NimbusSans-Regular-42" transform="translate(367.796875 0)"/>
+      <use xlink:href="#NimbusSans-Regular-45" transform="translate(423.390625 0)"/>
+      <use xlink:href="#NimbusSans-Regular-45" transform="translate(478.984375 0)"/>
+      <use xlink:href="#NimbusSans-Regular-54" transform="translate(534.578125 0)"/>
+      <use xlink:href="#NimbusSans-Regular-1" transform="translate(584.578125 0)"/>
+      <use xlink:href="#NimbusSans-Regular-51" transform="translate(612.375 0)"/>
+      <use xlink:href="#NimbusSans-Regular-46" transform="translate(667.96875 0)"/>
+      <use xlink:href="#NimbusSans-Regular-53" transform="translate(723.5625 0)"/>
+      <use xlink:href="#NimbusSans-Regular-1" transform="translate(756.859375 0)"/>
+      <use xlink:href="#NimbusSans-Regular-4e" transform="translate(784.65625 0)"/>
+      <use xlink:href="#NimbusSans-Regular-54" transform="translate(867.953125 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_6">
+    <g id="ytick_15">
+     <g id="line2d_142">
+      <path d="M 33.12 361.76 
+L 184.32 361.76 
+" clip-path="url(#p8c69bf8a12)" style="fill: none; stroke: #ededed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_143"/>
+     <g id="text_30">
+      <!-- 0.0 -->
+      <g style="fill: #6b6b6b" transform="translate(18.696172 364.49375) scale(0.075 -0.075)">
+       <use xlink:href="#NimbusSans-Regular-11"/>
+       <use xlink:href="#NimbusSans-Regular-f" transform="translate(55.59375 0)"/>
+       <use xlink:href="#NimbusSans-Regular-11" transform="translate(83.390625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_16">
+     <g id="line2d_144">
+      <path d="M 33.12 346.081316 
+L 184.32 346.081316 
+" clip-path="url(#p8c69bf8a12)" style="fill: none; stroke: #ededed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_145"/>
+     <g id="text_31">
+      <!-- 0.1 -->
+      <g style="fill: #6b6b6b" transform="translate(18.696172 348.815066) scale(0.075 -0.075)">
+       <use xlink:href="#NimbusSans-Regular-11"/>
+       <use xlink:href="#NimbusSans-Regular-f" transform="translate(55.59375 0)"/>
+       <use xlink:href="#NimbusSans-Regular-12" transform="translate(83.390625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_17">
+     <g id="line2d_146">
+      <path d="M 33.12 330.402632 
+L 184.32 330.402632 
+" clip-path="url(#p8c69bf8a12)" style="fill: none; stroke: #ededed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_147"/>
+     <g id="text_32">
+      <!-- 0.2 -->
+      <g style="fill: #6b6b6b" transform="translate(18.696172 333.136382) scale(0.075 -0.075)">
+       <use xlink:href="#NimbusSans-Regular-11"/>
+       <use xlink:href="#NimbusSans-Regular-f" transform="translate(55.59375 0)"/>
+       <use xlink:href="#NimbusSans-Regular-13" transform="translate(83.390625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_18">
+     <g id="line2d_148">
+      <path d="M 33.12 314.723949 
+L 184.32 314.723949 
+" clip-path="url(#p8c69bf8a12)" style="fill: none; stroke: #ededed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_149"/>
+     <g id="text_33">
+      <!-- 0.3 -->
+      <g style="fill: #6b6b6b" transform="translate(18.696172 317.457699) scale(0.075 -0.075)">
+       <use xlink:href="#NimbusSans-Regular-11"/>
+       <use xlink:href="#NimbusSans-Regular-f" transform="translate(55.59375 0)"/>
+       <use xlink:href="#NimbusSans-Regular-14" transform="translate(83.390625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_19">
+     <g id="line2d_150">
+      <path d="M 33.12 299.045265 
+L 184.32 299.045265 
+" clip-path="url(#p8c69bf8a12)" style="fill: none; stroke: #ededed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_151"/>
+     <g id="text_34">
+      <!-- 0.4 -->
+      <g style="fill: #6b6b6b" transform="translate(18.696172 301.779015) scale(0.075 -0.075)">
+       <use xlink:href="#NimbusSans-Regular-11"/>
+       <use xlink:href="#NimbusSans-Regular-f" transform="translate(55.59375 0)"/>
+       <use xlink:href="#NimbusSans-Regular-15" transform="translate(83.390625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_20">
+     <g id="line2d_152">
+      <path d="M 33.12 283.366581 
+L 184.32 283.366581 
+" clip-path="url(#p8c69bf8a12)" style="fill: none; stroke: #ededed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_153"/>
+     <g id="text_35">
+      <!-- 0.5 -->
+      <g style="fill: #6b6b6b" transform="translate(18.696172 286.100331) scale(0.075 -0.075)">
+       <use xlink:href="#NimbusSans-Regular-11"/>
+       <use xlink:href="#NimbusSans-Regular-f" transform="translate(55.59375 0)"/>
+       <use xlink:href="#NimbusSans-Regular-16" transform="translate(83.390625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_21">
+     <g id="line2d_154">
+      <path d="M 33.12 267.687897 
+L 184.32 267.687897 
+" clip-path="url(#p8c69bf8a12)" style="fill: none; stroke: #ededed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_155"/>
+     <g id="text_36">
+      <!-- 0.6 -->
+      <g style="fill: #6b6b6b" transform="translate(18.696172 270.421647) scale(0.075 -0.075)">
+       <use xlink:href="#NimbusSans-Regular-11"/>
+       <use xlink:href="#NimbusSans-Regular-f" transform="translate(55.59375 0)"/>
+       <use xlink:href="#NimbusSans-Regular-17" transform="translate(83.390625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_37">
+     <!-- Mean F$_1$, training -->
+     <g style="fill: #6b6b6b" transform="translate(12.528172 337.88) rotate(-90) scale(0.08 -0.08)">
+      <use xlink:href="#NimbusSans-Regular-2e" transform="translate(0 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-46" transform="translate(83.299927 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-42" transform="translate(138.899872 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-4f" transform="translate(194.499817 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-1" transform="translate(250.099762 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-27" transform="translate(277.899734 0.09375)"/>
+      <use xlink:href="#DejaVuSans-14" transform="translate(339.956711 -14.906201) scale(0.7)"/>
+      <use xlink:href="#NimbusSans-Regular-d" transform="translate(387.227219 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-1" transform="translate(415.027191 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-55" transform="translate(442.827164 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-53" transform="translate(470.627136 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-42" transform="translate(503.927109 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-4a" transform="translate(559.527054 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-4f" transform="translate(581.727036 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-4a" transform="translate(637.326981 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-4f" transform="translate(659.526962 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-48" transform="translate(715.126907 0.09375)"/>
+     </g>
+    </g>
+   </g>
+   <g id="patch_16">
+    <path d="M 33.12 361.76 
+L 33.12 252.32 
+" style="fill: none; stroke: #bdbdbd; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 33.12 361.76 
+L 184.32 361.76 
+" style="fill: none; stroke: #bdbdbd; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="LineCollection_11">
+    <path d="M 141.349221 330.749687 
+L 141.349221 328.699477 
+" clip-path="url(#p8c69bf8a12)" style="fill: none; stroke: #5a5a5a; stroke-width: 0.6"/>
+   </g>
+   <g id="LineCollection_12">
+    <path d="M 165.901423 313.169937 
+L 165.901423 311.414664 
+" clip-path="url(#p8c69bf8a12)" style="fill: none; stroke: #5a5a5a; stroke-width: 0.6"/>
+   </g>
+   <g id="LineCollection_13">
+    <path d="M 58.612574 313.891559 
+L 58.612574 312.048791 
+" clip-path="url(#p8c69bf8a12)" style="fill: none; stroke: #5a5a5a; stroke-width: 0.6"/>
+   </g>
+   <g id="LineCollection_14">
+    <path d="M 51.538577 288.513434 
+L 51.538577 285.882911 
+" clip-path="url(#p8c69bf8a12)" style="fill: none; stroke: #5a5a5a; stroke-width: 0.6"/>
+   </g>
+   <g id="LineCollection_15">
+    <path d="M 99.949332 270.343465 
+L 99.949332 267.793728 
+" clip-path="url(#p8c69bf8a12)" style="fill: none; stroke: #5a5a5a; stroke-width: 0.6"/>
+   </g>
+   <g id="line2d_156">
+    <g clip-path="url(#p8c69bf8a12)">
+     <use xlink:href="#m1148f6f08b" x="141.349221" y="329.603736" style="fill: #d9d9d9; stroke: #8a8a8a; stroke-width: 0.6; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_157">
+    <g clip-path="url(#p8c69bf8a12)">
+     <use xlink:href="#mfa3cc053cf" x="165.901423" y="312.238806" style="fill: #b0b0b0; stroke: #b0b0b0; stroke-width: 0.6; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_158">
+    <g clip-path="url(#p8c69bf8a12)">
+     <use xlink:href="#m69ae1157a7" x="58.612574" y="312.88492" style="fill: #7a7a7a; stroke: #7a7a7a; stroke-width: 0.6; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_159">
+    <g clip-path="url(#p8c69bf8a12)">
+     <use xlink:href="#m539a6609b1" x="51.538577" y="287.124313" style="fill: #9e9ac8; stroke: #9e9ac8; stroke-width: 0.6"/>
+    </g>
+   </g>
+   <g id="line2d_160">
+    <g clip-path="url(#p8c69bf8a12)">
+     <use xlink:href="#m2a172ab642" x="99.949332" y="269.014237" style="fill: #6950a3; stroke: #6950a3; stroke-width: 0.6"/>
+    </g>
+   </g>
+  </g>
+  <g id="axes_4">
+   <g id="patch_18">
+    <path d="M 231.84 361.76 
+L 383.04 361.76 
+L 383.04 252.32 
+L 231.84 252.32 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 231.84 312.238806 
+L 315.882716 312.238806 
+L 315.882716 252.32 
+L 231.84 252.32 
+z
+" clip-path="url(#pf1a510b85c)" style="fill: #ecebf5"/>
+   </g>
+   <g id="matplotlib.axis_7">
+    <g id="xtick_94">
+     <g id="line2d_161">
+      <path d="M 248.884597 361.76 
+L 248.884597 252.32 
+" clip-path="url(#pf1a510b85c)" style="fill: none; stroke: #ededed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_162"/>
+     <g id="text_38">
+      <!-- $\mathdefault{10^{4}}$ -->
+      <g style="fill: #1a1a1a" transform="translate(243.109597 372.66) scale(0.075 -0.075)">
+       <use xlink:href="#NimbusSans-Regular-12" transform="translate(0 0.092188)"/>
+       <use xlink:href="#NimbusSans-Regular-11" transform="translate(55.599945 0.092188)"/>
+       <use xlink:href="#NimbusSans-Regular-15" transform="translate(112.156921 41.392188) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_95">
+     <g id="line2d_163">
+      <path d="M 287.832298 361.76 
+L 287.832298 252.32 
+" clip-path="url(#pf1a510b85c)" style="fill: none; stroke: #ededed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_164"/>
+     <g id="text_39">
+      <!-- $\mathdefault{10^{5}}$ -->
+      <g style="fill: #1a1a1a" transform="translate(282.057298 372.585) scale(0.075 -0.075)">
+       <use xlink:href="#NimbusSans-Regular-12" transform="translate(0 0.065625)"/>
+       <use xlink:href="#NimbusSans-Regular-11" transform="translate(55.599945 0.065625)"/>
+       <use xlink:href="#NimbusSans-Regular-16" transform="translate(112.156921 41.365625) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_96">
+     <g id="line2d_165">
+      <path d="M 326.78 361.76 
+L 326.78 252.32 
+" clip-path="url(#pf1a510b85c)" style="fill: none; stroke: #ededed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_166"/>
+     <g id="text_40">
+      <!-- $\mathdefault{10^{6}}$ -->
+      <g style="fill: #1a1a1a" transform="translate(321.005 372.66) scale(0.075 -0.075)">
+       <use xlink:href="#NimbusSans-Regular-12" transform="translate(0 0.092188)"/>
+       <use xlink:href="#NimbusSans-Regular-11" transform="translate(55.599945 0.092188)"/>
+       <use xlink:href="#NimbusSans-Regular-17" transform="translate(112.156921 41.392188) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_97">
+     <g id="line2d_167">
+      <path d="M 365.727701 361.76 
+L 365.727701 252.32 
+" clip-path="url(#pf1a510b85c)" style="fill: none; stroke: #ededed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_168"/>
+     <g id="text_41">
+      <!-- $\mathdefault{10^{7}}$ -->
+      <g style="fill: #1a1a1a" transform="translate(359.952701 372.585) scale(0.075 -0.075)">
+       <use xlink:href="#NimbusSans-Regular-12" transform="translate(0 0.065625)"/>
+       <use xlink:href="#NimbusSans-Regular-11" transform="translate(55.599945 0.065625)"/>
+       <use xlink:href="#NimbusSans-Regular-18" transform="translate(112.156921 41.365625) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_98">
+     <g id="line2d_169">
+      <g>
+       <use xlink:href="#m8496295158" x="233.385749" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_99">
+     <g id="line2d_170">
+      <g>
+       <use xlink:href="#m8496295158" x="237.160171" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_100">
+     <g id="line2d_171">
+      <g>
+       <use xlink:href="#m8496295158" x="240.244099" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_101">
+     <g id="line2d_172">
+      <g>
+       <use xlink:href="#m8496295158" x="242.851522" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_102">
+     <g id="line2d_173">
+      <g>
+       <use xlink:href="#m8496295158" x="245.110175" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_103">
+     <g id="line2d_174">
+      <g>
+       <use xlink:href="#m8496295158" x="247.102448" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_104">
+     <g id="line2d_175">
+      <g>
+       <use xlink:href="#m8496295158" x="260.609024" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_105">
+     <g id="line2d_176">
+      <g>
+       <use xlink:href="#m8496295158" x="267.467373" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_106">
+     <g id="line2d_177">
+      <g>
+       <use xlink:href="#m8496295158" x="272.33345" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_107">
+     <g id="line2d_178">
+      <g>
+       <use xlink:href="#m8496295158" x="276.107872" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_108">
+     <g id="line2d_179">
+      <g>
+       <use xlink:href="#m8496295158" x="279.1918" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_109">
+     <g id="line2d_180">
+      <g>
+       <use xlink:href="#m8496295158" x="281.799223" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_110">
+     <g id="line2d_181">
+      <g>
+       <use xlink:href="#m8496295158" x="284.057876" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_111">
+     <g id="line2d_182">
+      <g>
+       <use xlink:href="#m8496295158" x="286.050149" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_112">
+     <g id="line2d_183">
+      <g>
+       <use xlink:href="#m8496295158" x="299.556725" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_113">
+     <g id="line2d_184">
+      <g>
+       <use xlink:href="#m8496295158" x="306.415074" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_114">
+     <g id="line2d_185">
+      <g>
+       <use xlink:href="#m8496295158" x="311.281151" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_115">
+     <g id="line2d_186">
+      <g>
+       <use xlink:href="#m8496295158" x="315.055573" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_116">
+     <g id="line2d_187">
+      <g>
+       <use xlink:href="#m8496295158" x="318.139501" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_117">
+     <g id="line2d_188">
+      <g>
+       <use xlink:href="#m8496295158" x="320.746924" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_118">
+     <g id="line2d_189">
+      <g>
+       <use xlink:href="#m8496295158" x="323.005577" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_119">
+     <g id="line2d_190">
+      <g>
+       <use xlink:href="#m8496295158" x="324.99785" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_120">
+     <g id="line2d_191">
+      <g>
+       <use xlink:href="#m8496295158" x="338.504426" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_121">
+     <g id="line2d_192">
+      <g>
+       <use xlink:href="#m8496295158" x="345.362776" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_122">
+     <g id="line2d_193">
+      <g>
+       <use xlink:href="#m8496295158" x="350.228852" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_123">
+     <g id="line2d_194">
+      <g>
+       <use xlink:href="#m8496295158" x="354.003274" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_124">
+     <g id="line2d_195">
+      <g>
+       <use xlink:href="#m8496295158" x="357.087202" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_125">
+     <g id="line2d_196">
+      <g>
+       <use xlink:href="#m8496295158" x="359.694625" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_126">
+     <g id="line2d_197">
+      <g>
+       <use xlink:href="#m8496295158" x="361.953278" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_127">
+     <g id="line2d_198">
+      <g>
+       <use xlink:href="#m8496295158" x="363.945551" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_128">
+     <g id="line2d_199">
+      <g>
+       <use xlink:href="#m8496295158" x="377.452127" y="361.76" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_42">
+     <!-- Parameters -->
+     <g style="fill: #6b6b6b" transform="translate(286.96625 384.525) scale(0.08 -0.08)">
+      <defs>
+       <path id="NimbusSans-Regular-31" d="M 1178 1978 
+L 2643 1978 
+C 3008 1978 3296 2086 3546 2310 
+C 3827 2566 3949 2867 3949 3296 
+C 3949 4173 3430 4666 2509 4666 
+L 582 4666 
+L 582 0 
+L 1178 0 
+L 1178 1978 
+z
+M 1178 2502 
+L 1178 4141 
+L 2419 4141 
+C 2989 4141 3328 3834 3328 3322 
+C 3328 2810 2989 2502 2419 2502 
+L 1178 2502 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#NimbusSans-Regular-31"/>
+      <use xlink:href="#NimbusSans-Regular-42" transform="translate(64 0)"/>
+      <use xlink:href="#NimbusSans-Regular-53" transform="translate(119.59375 0)"/>
+      <use xlink:href="#NimbusSans-Regular-42" transform="translate(152.484375 0)"/>
+      <use xlink:href="#NimbusSans-Regular-4e" transform="translate(208.078125 0)"/>
+      <use xlink:href="#NimbusSans-Regular-46" transform="translate(291.375 0)"/>
+      <use xlink:href="#NimbusSans-Regular-55" transform="translate(346.0625 0)"/>
+      <use xlink:href="#NimbusSans-Regular-46" transform="translate(372.453125 0)"/>
+      <use xlink:href="#NimbusSans-Regular-53" transform="translate(428.046875 0)"/>
+      <use xlink:href="#NimbusSans-Regular-54" transform="translate(461.84375 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_8">
+    <g id="ytick_22">
+     <g id="line2d_200">
+      <path d="M 231.84 361.76 
+L 383.04 361.76 
+" clip-path="url(#pf1a510b85c)" style="fill: none; stroke: #ededed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_201"/>
+     <g id="text_43">
+      <!-- 0.0 -->
+      <g style="fill: #6b6b6b" transform="translate(217.416172 364.49375) scale(0.075 -0.075)">
+       <use xlink:href="#NimbusSans-Regular-11"/>
+       <use xlink:href="#NimbusSans-Regular-f" transform="translate(55.59375 0)"/>
+       <use xlink:href="#NimbusSans-Regular-11" transform="translate(83.390625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_23">
+     <g id="line2d_202">
+      <path d="M 231.84 346.081316 
+L 383.04 346.081316 
+" clip-path="url(#pf1a510b85c)" style="fill: none; stroke: #ededed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_203"/>
+     <g id="text_44">
+      <!-- 0.1 -->
+      <g style="fill: #6b6b6b" transform="translate(217.416172 348.815066) scale(0.075 -0.075)">
+       <use xlink:href="#NimbusSans-Regular-11"/>
+       <use xlink:href="#NimbusSans-Regular-f" transform="translate(55.59375 0)"/>
+       <use xlink:href="#NimbusSans-Regular-12" transform="translate(83.390625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_24">
+     <g id="line2d_204">
+      <path d="M 231.84 330.402632 
+L 383.04 330.402632 
+" clip-path="url(#pf1a510b85c)" style="fill: none; stroke: #ededed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_205"/>
+     <g id="text_45">
+      <!-- 0.2 -->
+      <g style="fill: #6b6b6b" transform="translate(217.416172 333.136382) scale(0.075 -0.075)">
+       <use xlink:href="#NimbusSans-Regular-11"/>
+       <use xlink:href="#NimbusSans-Regular-f" transform="translate(55.59375 0)"/>
+       <use xlink:href="#NimbusSans-Regular-13" transform="translate(83.390625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_25">
+     <g id="line2d_206">
+      <path d="M 231.84 314.723949 
+L 383.04 314.723949 
+" clip-path="url(#pf1a510b85c)" style="fill: none; stroke: #ededed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_207"/>
+     <g id="text_46">
+      <!-- 0.3 -->
+      <g style="fill: #6b6b6b" transform="translate(217.416172 317.457699) scale(0.075 -0.075)">
+       <use xlink:href="#NimbusSans-Regular-11"/>
+       <use xlink:href="#NimbusSans-Regular-f" transform="translate(55.59375 0)"/>
+       <use xlink:href="#NimbusSans-Regular-14" transform="translate(83.390625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_26">
+     <g id="line2d_208">
+      <path d="M 231.84 299.045265 
+L 383.04 299.045265 
+" clip-path="url(#pf1a510b85c)" style="fill: none; stroke: #ededed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_209"/>
+     <g id="text_47">
+      <!-- 0.4 -->
+      <g style="fill: #6b6b6b" transform="translate(217.416172 301.779015) scale(0.075 -0.075)">
+       <use xlink:href="#NimbusSans-Regular-11"/>
+       <use xlink:href="#NimbusSans-Regular-f" transform="translate(55.59375 0)"/>
+       <use xlink:href="#NimbusSans-Regular-15" transform="translate(83.390625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_27">
+     <g id="line2d_210">
+      <path d="M 231.84 283.366581 
+L 383.04 283.366581 
+" clip-path="url(#pf1a510b85c)" style="fill: none; stroke: #ededed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_211"/>
+     <g id="text_48">
+      <!-- 0.5 -->
+      <g style="fill: #6b6b6b" transform="translate(217.416172 286.100331) scale(0.075 -0.075)">
+       <use xlink:href="#NimbusSans-Regular-11"/>
+       <use xlink:href="#NimbusSans-Regular-f" transform="translate(55.59375 0)"/>
+       <use xlink:href="#NimbusSans-Regular-16" transform="translate(83.390625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_28">
+     <g id="line2d_212">
+      <path d="M 231.84 267.687897 
+L 383.04 267.687897 
+" clip-path="url(#pf1a510b85c)" style="fill: none; stroke: #ededed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_213"/>
+     <g id="text_49">
+      <!-- 0.6 -->
+      <g style="fill: #6b6b6b" transform="translate(217.416172 270.421647) scale(0.075 -0.075)">
+       <use xlink:href="#NimbusSans-Regular-11"/>
+       <use xlink:href="#NimbusSans-Regular-f" transform="translate(55.59375 0)"/>
+       <use xlink:href="#NimbusSans-Regular-17" transform="translate(83.390625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_50">
+     <!-- Mean F$_1$, training -->
+     <g style="fill: #6b6b6b" transform="translate(211.248172 337.88) rotate(-90) scale(0.08 -0.08)">
+      <use xlink:href="#NimbusSans-Regular-2e" transform="translate(0 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-46" transform="translate(83.299927 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-42" transform="translate(138.899872 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-4f" transform="translate(194.499817 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-1" transform="translate(250.099762 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-27" transform="translate(277.899734 0.09375)"/>
+      <use xlink:href="#DejaVuSans-14" transform="translate(339.956711 -14.906201) scale(0.7)"/>
+      <use xlink:href="#NimbusSans-Regular-d" transform="translate(387.227219 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-1" transform="translate(415.027191 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-55" transform="translate(442.827164 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-53" transform="translate(470.627136 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-42" transform="translate(503.927109 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-4a" transform="translate(559.527054 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-4f" transform="translate(581.727036 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-4a" transform="translate(637.326981 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-4f" transform="translate(659.526962 0.09375)"/>
+      <use xlink:href="#NimbusSans-Regular-48" transform="translate(715.126907 0.09375)"/>
+     </g>
+    </g>
+   </g>
+   <g id="patch_20">
+    <path d="M 231.84 361.76 
+L 231.84 252.32 
+" style="fill: none; stroke: #bdbdbd; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 231.84 361.76 
+L 383.04 361.76 
+" style="fill: none; stroke: #bdbdbd; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="LineCollection_16">
+    <path d="M 335.117964 330.749687 
+L 335.117964 328.699477 
+" clip-path="url(#pf1a510b85c)" style="fill: none; stroke: #5a5a5a; stroke-width: 0.6"/>
+   </g>
+   <g id="LineCollection_17">
+    <path d="M 364.457224 313.169937 
+L 364.457224 311.414664 
+" clip-path="url(#pf1a510b85c)" style="fill: none; stroke: #5a5a5a; stroke-width: 0.6"/>
+   </g>
+   <g id="LineCollection_18">
+    <path d="M 250.422776 313.891559 
+L 250.422776 312.048791 
+" clip-path="url(#pf1a510b85c)" style="fill: none; stroke: #5a5a5a; stroke-width: 0.6"/>
+   </g>
+   <g id="LineCollection_19">
+    <path d="M 269.814737 288.513434 
+L 269.814737 285.882911 
+" clip-path="url(#pf1a510b85c)" style="fill: none; stroke: #5a5a5a; stroke-width: 0.6"/>
+   </g>
+   <g id="LineCollection_20">
+    <path d="M 315.882716 270.343465 
+L 315.882716 267.793728 
+" clip-path="url(#pf1a510b85c)" style="fill: none; stroke: #5a5a5a; stroke-width: 0.6"/>
+   </g>
+   <g id="line2d_214">
+    <g clip-path="url(#pf1a510b85c)">
+     <use xlink:href="#m1148f6f08b" x="335.117964" y="329.603736" style="fill: #d9d9d9; stroke: #8a8a8a; stroke-width: 0.6; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_215">
+    <g clip-path="url(#pf1a510b85c)">
+     <use xlink:href="#mfa3cc053cf" x="364.457224" y="312.238806" style="fill: #b0b0b0; stroke: #b0b0b0; stroke-width: 0.6; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_216">
+    <g clip-path="url(#pf1a510b85c)">
+     <use xlink:href="#m69ae1157a7" x="250.422776" y="312.88492" style="fill: #7a7a7a; stroke: #7a7a7a; stroke-width: 0.6; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_217">
+    <g clip-path="url(#pf1a510b85c)">
+     <use xlink:href="#m539a6609b1" x="269.814737" y="287.124313" style="fill: #9e9ac8; stroke: #9e9ac8; stroke-width: 0.6"/>
+    </g>
+   </g>
+   <g id="line2d_218">
+    <g clip-path="url(#pf1a510b85c)">
+     <use xlink:href="#m2a172ab642" x="315.882716" y="269.014237" style="fill: #6950a3; stroke: #6950a3; stroke-width: 0.6"/>
+    </g>
+   </g>
+  </g>
+  <g id="text_51">
+   <!-- Mean F$_1$ against speed -->
+   <g style="fill: #1a1a1a" transform="translate(10.08 43.255) scale(0.095 -0.095)">
+    <defs>
+     <path id="NimbusSans-Bold-2e" d="M 1382 3635 
+L 2221 0 
+L 3181 0 
+L 4006 3635 
+L 4006 0 
+L 4966 0 
+L 4966 4666 
+L 3520 4666 
+L 2701 954 
+L 1856 4666 
+L 422 4666 
+L 422 0 
+L 1382 0 
+L 1382 3635 
+z
+" transform="scale(0.015625)"/>
+     <path id="NimbusSans-Bold-46" d="M 3354 1446 
+C 3360 1523 3360 1555 3360 1600 
+C 3360 1946 3309 2266 3226 2509 
+C 2995 3136 2438 3514 1741 3514 
+C 749 3514 141 2797 141 1638 
+C 141 531 742 -147 1722 -147 
+C 2496 -147 3123 288 3322 973 
+L 2438 973 
+C 2330 698 2080 538 1754 538 
+C 1498 538 1293 646 1165 838 
+C 1082 966 1050 1120 1037 1446 
+L 3354 1446 
+z
+M 1050 2042 
+C 1107 2573 1331 2829 1728 2829 
+C 2138 2829 2381 2554 2426 2042 
+L 1050 2042 
+z
+" transform="scale(0.015625)"/>
+     <path id="NimbusSans-Bold-42" d="M 3354 109 
+C 3200 256 3149 358 3149 531 
+L 3149 2451 
+C 3149 3155 2669 3514 1734 3514 
+C 800 3514 314 3117 256 2317 
+L 1120 2317 
+C 1165 2675 1312 2790 1754 2790 
+C 2099 2790 2272 2675 2272 2445 
+C 2272 2330 2214 2234 2118 2176 
+C 1997 2112 1997 2112 1555 2042 
+L 1197 1978 
+C 512 1862 179 1510 179 890 
+C 179 269 595 -147 1229 -147 
+C 1613 -147 1958 13 2278 346 
+C 2278 166 2298 102 2381 0 
+L 3354 0 
+L 3354 109 
+z
+M 2272 1389 
+C 2272 870 2016 576 1562 576 
+C 1261 576 1075 736 1075 992 
+C 1075 1261 1216 1389 1587 1466 
+L 1894 1523 
+C 2131 1568 2170 1581 2272 1632 
+L 2272 1389 
+z
+" transform="scale(0.015625)"/>
+     <path id="NimbusSans-Bold-4f" d="M 403 3456 
+L 403 0 
+L 1299 0 
+L 1299 2074 
+C 1299 2483 1581 2752 2022 2752 
+C 2406 2752 2598 2541 2598 2131 
+L 2598 0 
+L 3494 0 
+L 3494 2317 
+C 3494 3085 3078 3514 2336 3514 
+C 1869 3514 1555 3347 1299 2957 
+L 1299 3456 
+L 403 3456 
+z
+" transform="scale(0.015625)"/>
+     <path id="NimbusSans-Bold-1" transform="scale(0.015625)"/>
+     <path id="NimbusSans-Bold-27" d="M 1434 2010 
+L 3475 2010 
+L 3475 2810 
+L 1434 2810 
+L 1434 3866 
+L 3750 3866 
+L 3750 4666 
+L 474 4666 
+L 474 0 
+L 1434 0 
+L 1434 2010 
+z
+" transform="scale(0.015625)"/>
+     <path id="NimbusSans-Bold-48" d="M 2560 3456 
+L 2560 2925 
+C 2310 3328 2035 3514 1670 3514 
+C 1363 3514 1024 3360 787 3110 
+C 442 2752 262 2253 262 1645 
+C 262 582 826 -147 1651 -147 
+C 2022 -147 2246 -26 2560 352 
+L 2560 -115 
+C 2560 -531 2266 -819 1843 -819 
+C 1523 -819 1325 -678 1254 -416 
+L 333 -416 
+C 339 -685 435 -870 672 -1062 
+C 947 -1286 1325 -1395 1811 -1395 
+C 2810 -1395 3411 -915 3411 -115 
+L 3411 3456 
+L 2560 3456 
+z
+M 1837 2765 
+C 2259 2765 2573 2298 2573 1658 
+C 2573 1030 2272 602 1824 602 
+C 1434 602 1158 1030 1158 1658 
+C 1158 2310 1434 2765 1837 2765 
+z
+" transform="scale(0.015625)"/>
+     <path id="NimbusSans-Bold-4a" d="M 1325 3456 
+L 429 3456 
+L 429 0 
+L 1325 0 
+L 1325 3456 
+z
+M 1325 4666 
+L 429 4666 
+L 429 3866 
+L 1325 3866 
+L 1325 4666 
+z
+" transform="scale(0.015625)"/>
+     <path id="NimbusSans-Bold-54" d="M 3232 2342 
+C 3219 3072 2656 3514 1728 3514 
+C 851 3514 307 3072 307 2362 
+C 307 2131 378 1933 499 1798 
+C 621 1677 730 1619 1062 1510 
+L 2131 1178 
+C 2355 1107 2432 1037 2432 896 
+C 2432 685 2182 557 1766 557 
+C 1530 557 1350 595 1235 678 
+C 1139 749 1101 819 1062 1005 
+L 186 1005 
+C 211 243 768 -147 1818 -147 
+C 2298 -147 2662 -45 2918 160 
+C 3174 365 3328 685 3328 1024 
+C 3328 1472 3104 1760 2650 1894 
+L 1517 2221 
+C 1267 2298 1203 2349 1203 2490 
+C 1203 2682 1408 2810 1722 2810 
+C 2150 2810 2362 2656 2368 2342 
+L 3232 2342 
+z
+" transform="scale(0.015625)"/>
+     <path id="NimbusSans-Bold-55" d="M 1926 3386 
+L 1427 3386 
+L 1427 4314 
+L 531 4314 
+L 531 3386 
+L 90 3386 
+L 90 2790 
+L 531 2790 
+L 531 666 
+C 531 122 819 -147 1408 -147 
+C 1613 -147 1760 -128 1926 -77 
+L 1926 550 
+C 1837 538 1792 531 1722 531 
+C 1485 531 1427 602 1427 909 
+L 1427 2790 
+L 1926 2790 
+L 1926 3386 
+z
+" transform="scale(0.015625)"/>
+     <path id="NimbusSans-Bold-51" d="M 1267 3456 
+L 371 3456 
+L 371 -1395 
+L 1267 -1395 
+L 1267 410 
+C 1485 26 1792 -154 2227 -154 
+C 3059 -154 3674 627 3674 1677 
+C 3674 2163 3533 2650 3302 2970 
+C 3072 3296 2643 3514 2227 3514 
+C 1792 3514 1485 3328 1267 2944 
+L 1267 3456 
+z
+M 2022 2765 
+C 2477 2765 2778 2330 2778 1664 
+C 2778 1030 2470 595 2022 595 
+C 1568 595 1267 1030 1267 1677 
+C 1267 2330 1568 2765 2022 2765 
+z
+" transform="scale(0.015625)"/>
+     <path id="NimbusSans-Bold-45" d="M 2592 0 
+L 3488 0 
+L 3488 4666 
+L 2592 4666 
+L 2592 3008 
+C 2368 3354 2074 3514 1638 3514 
+C 813 3514 186 2720 186 1677 
+C 186 1210 326 736 557 403 
+C 794 64 1216 -147 1638 -147 
+C 2074 -147 2368 6 2592 352 
+L 2592 0 
+z
+M 1837 2765 
+C 2291 2765 2592 2330 2592 1664 
+C 2592 1037 2285 602 1837 602 
+C 1389 602 1082 1043 1082 1677 
+C 1082 2323 1389 2765 1837 2765 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#NimbusSans-Bold-2e" transform="translate(0 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-46" transform="translate(83.299927 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-42" transform="translate(138.899872 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-4f" transform="translate(194.499817 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-1" transform="translate(255.599762 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-27" transform="translate(283.399734 0.09375)"/>
+    <use xlink:href="#DejaVuSans-14" transform="translate(345.456711 -14.906201) scale(0.7)"/>
+    <use xlink:href="#NimbusSans-Bold-1" transform="translate(392.727219 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-42" transform="translate(420.527191 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-48" transform="translate(476.127136 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-42" transform="translate(537.227081 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-4a" transform="translate(592.827026 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-4f" transform="translate(620.626999 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-54" transform="translate(681.726944 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-55" transform="translate(737.326889 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-1" transform="translate(770.626862 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-54" transform="translate(798.426834 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-51" transform="translate(854.026779 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-46" transform="translate(915.126724 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-46" transform="translate(970.726669 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-45" transform="translate(1026.326614 0.09375)"/>
+   </g>
+  </g>
+  <g id="text_52">
+   <!-- Batched prediction on an RTX 5090 -->
+   <g style="fill: #6b6b6b" transform="translate(10.08 55.467969) scale(0.075 -0.075)">
+    <defs>
+     <path id="NimbusSans-Regular-49" d="M 448 4666 
+L 448 0 
+L 979 0 
+L 979 1850 
+C 979 2534 1338 2982 1888 2982 
+C 2067 2982 2234 2931 2362 2835 
+C 2515 2720 2579 2560 2579 2323 
+L 2579 0 
+L 3110 0 
+L 3110 2534 
+C 3110 3098 2707 3450 2054 3450 
+C 1581 3450 1293 3302 979 2893 
+L 979 4666 
+L 448 4666 
+z
+" transform="scale(0.015625)"/>
+     <path id="NimbusSans-Regular-33" d="M 1190 2010 
+L 2726 2010 
+C 3258 2010 3494 1754 3494 1178 
+L 3488 762 
+C 3488 474 3539 192 3622 0 
+L 4346 0 
+L 4346 147 
+C 4122 301 4077 467 4064 1088 
+C 4058 1856 3936 2086 3430 2304 
+C 3955 2566 4166 2880 4166 3418 
+C 4166 4224 3667 4666 2746 4666 
+L 595 4666 
+L 595 0 
+L 1190 0 
+L 1190 2010 
+z
+M 1190 2534 
+L 1190 4141 
+L 2630 4141 
+C 2963 4141 3155 4090 3302 3962 
+C 3462 3827 3546 3616 3546 3341 
+C 3546 2784 3264 2534 2630 2534 
+L 1190 2534 
+z
+" transform="scale(0.015625)"/>
+     <path id="NimbusSans-Regular-35" d="M 2266 4141 
+L 3795 4141 
+L 3795 4666 
+L 134 4666 
+L 134 4141 
+L 1670 4141 
+L 1670 0 
+L 2266 0 
+L 2266 4141 
+z
+" transform="scale(0.015625)"/>
+     <path id="NimbusSans-Regular-39" d="M 2502 2394 
+L 4077 4666 
+L 3366 4666 
+L 2163 2835 
+L 966 4666 
+L 243 4666 
+L 1792 2394 
+L 141 0 
+L 864 0 
+L 2144 1946 
+L 3418 0 
+L 4154 0 
+L 2502 2394 
+z
+" transform="scale(0.015625)"/>
+     <path id="NimbusSans-Regular-1a" d="M 339 1056 
+C 448 301 934 -147 1626 -147 
+C 2131 -147 2579 96 2848 512 
+C 3130 966 3258 1530 3258 2368 
+C 3258 3149 3142 3642 2874 4051 
+C 2624 4429 2227 4627 1728 4627 
+C 864 4627 243 3981 243 3085 
+C 243 2234 819 1632 1638 1632 
+C 2067 1632 2387 1786 2675 2138 
+C 2669 986 2310 352 1664 352 
+C 1267 352 992 608 902 1056 
+L 339 1056 
+z
+M 1722 4134 
+C 2246 4134 2643 3693 2643 3098 
+C 2643 2528 2259 2131 1702 2131 
+C 1158 2131 819 2515 819 3130 
+C 819 3712 1197 4134 1722 4134 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#NimbusSans-Regular-23"/>
+    <use xlink:href="#NimbusSans-Regular-42" transform="translate(66.703125 0)"/>
+    <use xlink:href="#NimbusSans-Regular-55" transform="translate(121.203125 0)"/>
+    <use xlink:href="#NimbusSans-Regular-44" transform="translate(148 0)"/>
+    <use xlink:href="#NimbusSans-Regular-49" transform="translate(198 0)"/>
+    <use xlink:href="#NimbusSans-Regular-46" transform="translate(253.59375 0)"/>
+    <use xlink:href="#NimbusSans-Regular-45" transform="translate(309.1875 0)"/>
+    <use xlink:href="#NimbusSans-Regular-1" transform="translate(364.78125 0)"/>
+    <use xlink:href="#NimbusSans-Regular-51" transform="translate(392.578125 0)"/>
+    <use xlink:href="#NimbusSans-Regular-53" transform="translate(448.171875 0)"/>
+    <use xlink:href="#NimbusSans-Regular-46" transform="translate(480.46875 0)"/>
+    <use xlink:href="#NimbusSans-Regular-45" transform="translate(536.0625 0)"/>
+    <use xlink:href="#NimbusSans-Regular-4a" transform="translate(591.65625 0)"/>
+    <use xlink:href="#NimbusSans-Regular-44" transform="translate(613.859375 0)"/>
+    <use xlink:href="#NimbusSans-Regular-55" transform="translate(664.65625 0)"/>
+    <use xlink:href="#NimbusSans-Regular-4a" transform="translate(691.953125 0)"/>
+    <use xlink:href="#NimbusSans-Regular-50" transform="translate(714.15625 0)"/>
+    <use xlink:href="#NimbusSans-Regular-4f" transform="translate(769.75 0)"/>
+    <use xlink:href="#NimbusSans-Regular-1" transform="translate(825.34375 0)"/>
+    <use xlink:href="#NimbusSans-Regular-50" transform="translate(853.140625 0)"/>
+    <use xlink:href="#NimbusSans-Regular-4f" transform="translate(908.734375 0)"/>
+    <use xlink:href="#NimbusSans-Regular-1" transform="translate(964.328125 0)"/>
+    <use xlink:href="#NimbusSans-Regular-42" transform="translate(992.125 0)"/>
+    <use xlink:href="#NimbusSans-Regular-4f" transform="translate(1047.71875 0)"/>
+    <use xlink:href="#NimbusSans-Regular-1" transform="translate(1103.3125 0)"/>
+    <use xlink:href="#NimbusSans-Regular-33" transform="translate(1131.109375 0)"/>
+    <use xlink:href="#NimbusSans-Regular-35" transform="translate(1201.015625 0)"/>
+    <use xlink:href="#NimbusSans-Regular-39" transform="translate(1262.8125 0)"/>
+    <use xlink:href="#NimbusSans-Regular-1" transform="translate(1329.515625 0)"/>
+    <use xlink:href="#NimbusSans-Regular-16" transform="translate(1357.3125 0)"/>
+    <use xlink:href="#NimbusSans-Regular-11" transform="translate(1412.90625 0)"/>
+    <use xlink:href="#NimbusSans-Regular-1a" transform="translate(1468.5 0)"/>
+    <use xlink:href="#NimbusSans-Regular-11" transform="translate(1524.09375 0)"/>
+   </g>
+  </g>
+  <g id="text_53">
+   <!-- Mean F$_1$ against memory -->
+   <g style="fill: #1a1a1a" transform="translate(208.8 43.255) scale(0.095 -0.095)">
+    <defs>
+     <path id="NimbusSans-Bold-4e" d="M 384 3456 
+L 384 0 
+L 1280 0 
+L 1280 2074 
+C 1280 2502 1510 2752 1894 2752 
+C 2195 2752 2381 2579 2381 2304 
+L 2381 0 
+L 3277 0 
+L 3277 2074 
+C 3277 2496 3507 2752 3891 2752 
+C 4192 2752 4378 2579 4378 2304 
+L 4378 0 
+L 5274 0 
+L 5274 2445 
+C 5274 3117 4864 3514 4173 3514 
+C 3731 3514 3430 3360 3162 3002 
+C 2995 3328 2650 3514 2221 3514 
+C 1824 3514 1568 3386 1274 3027 
+L 1274 3456 
+L 384 3456 
+z
+" transform="scale(0.015625)"/>
+     <path id="NimbusSans-Bold-50" d="M 1926 3514 
+C 870 3514 224 2816 224 1683 
+C 224 544 870 -147 1933 -147 
+C 2989 -147 3642 544 3642 1658 
+C 3642 2829 3008 3514 1926 3514 
+z
+M 1933 2790 
+C 2426 2790 2746 2349 2746 1670 
+C 2746 1024 2413 576 1933 576 
+C 1446 576 1120 1018 1120 1683 
+C 1120 2349 1446 2790 1933 2790 
+z
+" transform="scale(0.015625)"/>
+     <path id="NimbusSans-Bold-53" d="M 403 3456 
+L 403 0 
+L 1299 0 
+L 1299 1837 
+C 1299 2362 1562 2624 2086 2624 
+C 2182 2624 2246 2618 2368 2598 
+L 2368 3507 
+C 2317 3514 2298 3514 2259 3514 
+C 1850 3514 1498 3245 1299 2778 
+L 1299 3456 
+L 403 3456 
+z
+" transform="scale(0.015625)"/>
+     <path id="NimbusSans-Bold-5a" d="M 2522 3456 
+L 1805 941 
+L 1043 3456 
+L 58 3456 
+L 1344 -141 
+C 1344 -499 1120 -742 787 -742 
+C 717 -742 659 -730 550 -704 
+L 550 -1376 
+C 685 -1395 762 -1402 870 -1402 
+C 1101 -1402 1357 -1357 1517 -1293 
+C 1766 -1190 1875 -1050 2022 -634 
+L 3443 3456 
+L 2522 3456 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#NimbusSans-Bold-2e" transform="translate(0 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-46" transform="translate(83.299927 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-42" transform="translate(138.899872 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-4f" transform="translate(194.499817 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-1" transform="translate(255.599762 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-27" transform="translate(283.399734 0.09375)"/>
+    <use xlink:href="#DejaVuSans-14" transform="translate(345.456711 -14.906201) scale(0.7)"/>
+    <use xlink:href="#NimbusSans-Bold-1" transform="translate(392.727219 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-42" transform="translate(420.527191 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-48" transform="translate(476.127136 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-42" transform="translate(537.227081 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-4a" transform="translate(592.827026 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-4f" transform="translate(620.626999 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-54" transform="translate(681.726944 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-55" transform="translate(737.326889 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-1" transform="translate(770.626862 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-4e" transform="translate(798.426834 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-46" transform="translate(887.326752 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-4e" transform="translate(942.926697 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-50" transform="translate(1031.826614 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-53" transform="translate(1092.926559 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-5a" transform="translate(1131.826523 0.09375)"/>
+   </g>
+  </g>
+  <g id="text_54">
+   <!-- Peak GPU memory of that prediction -->
+   <g style="fill: #6b6b6b" transform="translate(208.8 55.557031) scale(0.075 -0.075)">
+    <defs>
+     <path id="NimbusSans-Regular-4c" d="M 902 4666 
+L 371 4666 
+L 371 0 
+L 902 0 
+L 902 1306 
+L 1421 1818 
+L 2554 0 
+L 3213 0 
+L 1843 2195 
+L 3008 3354 
+L 2323 3354 
+L 902 1933 
+L 902 4666 
+z
+" transform="scale(0.015625)"/>
+     <path id="NimbusSans-Regular-28" d="M 4538 2464 
+L 2592 2464 
+L 2592 1939 
+L 4013 1939 
+L 4013 1811 
+C 4013 979 3398 378 2547 378 
+C 2074 378 1645 550 1370 851 
+C 1062 1184 877 1741 877 2317 
+C 877 3462 1530 4218 2515 4218 
+C 3226 4218 3738 3853 3866 3251 
+L 4474 3251 
+C 4307 4198 3590 4742 2522 4742 
+C 1952 4742 1491 4595 1126 4294 
+C 582 3846 282 3123 282 2285 
+C 282 851 1158 -147 2419 -147 
+C 3053 -147 3552 90 4013 595 
+L 4160 -26 
+L 4538 -26 
+L 4538 2464 
+z
+" transform="scale(0.015625)"/>
+     <path id="NimbusSans-Regular-36" d="M 3533 4666 
+L 3533 1389 
+C 3533 762 3078 378 2330 378 
+C 1984 378 1702 461 1478 621 
+C 1248 800 1139 1037 1139 1389 
+L 1139 4666 
+L 544 4666 
+L 544 1389 
+C 544 442 1222 -147 2330 -147 
+C 3424 -147 4128 454 4128 1389 
+L 4128 4666 
+L 3533 4666 
+z
+" transform="scale(0.015625)"/>
+     <path id="NimbusSans-Regular-47" d="M 1651 3354 
+L 1094 3354 
+L 1094 3878 
+C 1094 4102 1216 4218 1466 4218 
+C 1510 4218 1530 4218 1651 4211 
+L 1651 4653 
+C 1530 4678 1459 4685 1350 4685 
+C 858 4685 563 4403 563 3923 
+L 563 3354 
+L 115 3354 
+L 115 2918 
+L 563 2918 
+L 563 0 
+L 1094 0 
+L 1094 2918 
+L 1651 2918 
+L 1651 3354 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#NimbusSans-Regular-31"/>
+    <use xlink:href="#NimbusSans-Regular-46" transform="translate(63.703125 0)"/>
+    <use xlink:href="#NimbusSans-Regular-42" transform="translate(118.59375 0)"/>
+    <use xlink:href="#NimbusSans-Regular-4c" transform="translate(174.1875 0)"/>
+    <use xlink:href="#NimbusSans-Regular-1" transform="translate(224.1875 0)"/>
+    <use xlink:href="#NimbusSans-Regular-28" transform="translate(251.984375 0)"/>
+    <use xlink:href="#NimbusSans-Regular-31" transform="translate(329.78125 0)"/>
+    <use xlink:href="#NimbusSans-Regular-36" transform="translate(393.390625 0)"/>
+    <use xlink:href="#NimbusSans-Regular-1" transform="translate(465.59375 0)"/>
+    <use xlink:href="#NimbusSans-Regular-4e" transform="translate(493.390625 0)"/>
+    <use xlink:href="#NimbusSans-Regular-46" transform="translate(576.6875 0)"/>
+    <use xlink:href="#NimbusSans-Regular-4e" transform="translate(632.28125 0)"/>
+    <use xlink:href="#NimbusSans-Regular-50" transform="translate(715.578125 0)"/>
+    <use xlink:href="#NimbusSans-Regular-53" transform="translate(771.171875 0)"/>
+    <use xlink:href="#NimbusSans-Regular-5a" transform="translate(806.765625 0)"/>
+    <use xlink:href="#NimbusSans-Regular-1" transform="translate(856.765625 0)"/>
+    <use xlink:href="#NimbusSans-Regular-50" transform="translate(884.5625 0)"/>
+    <use xlink:href="#NimbusSans-Regular-47" transform="translate(940.15625 0)"/>
+    <use xlink:href="#NimbusSans-Regular-1" transform="translate(967.953125 0)"/>
+    <use xlink:href="#NimbusSans-Regular-55" transform="translate(995.75 0)"/>
+    <use xlink:href="#NimbusSans-Regular-49" transform="translate(1022.953125 0)"/>
+    <use xlink:href="#NimbusSans-Regular-42" transform="translate(1078.546875 0)"/>
+    <use xlink:href="#NimbusSans-Regular-55" transform="translate(1133.046875 0)"/>
+    <use xlink:href="#NimbusSans-Regular-1" transform="translate(1160.84375 0)"/>
+    <use xlink:href="#NimbusSans-Regular-51" transform="translate(1188.640625 0)"/>
+    <use xlink:href="#NimbusSans-Regular-53" transform="translate(1244.234375 0)"/>
+    <use xlink:href="#NimbusSans-Regular-46" transform="translate(1276.53125 0)"/>
+    <use xlink:href="#NimbusSans-Regular-45" transform="translate(1332.125 0)"/>
+    <use xlink:href="#NimbusSans-Regular-4a" transform="translate(1387.71875 0)"/>
+    <use xlink:href="#NimbusSans-Regular-44" transform="translate(1409.921875 0)"/>
+    <use xlink:href="#NimbusSans-Regular-55" transform="translate(1460.71875 0)"/>
+    <use xlink:href="#NimbusSans-Regular-4a" transform="translate(1488.015625 0)"/>
+    <use xlink:href="#NimbusSans-Regular-50" transform="translate(1510.21875 0)"/>
+    <use xlink:href="#NimbusSans-Regular-4f" transform="translate(1565.8125 0)"/>
+   </g>
+  </g>
+  <g id="text_55">
+   <!-- Mean F$_1$ against compute -->
+   <g style="fill: #1a1a1a" transform="translate(10.08 231.895) scale(0.095 -0.095)">
+    <defs>
+     <path id="NimbusSans-Bold-44" d="M 3341 2163 
+C 3277 3008 2720 3514 1850 3514 
+C 813 3514 218 2835 218 1658 
+C 218 518 813 -147 1837 -147 
+C 2675 -147 3258 371 3341 1197 
+L 2483 1197 
+C 2374 749 2195 576 1837 576 
+C 1382 576 1114 979 1114 1658 
+C 1114 1990 1178 2291 1286 2496 
+C 1389 2688 1587 2790 1843 2790 
+C 2208 2790 2381 2618 2483 2163 
+L 3341 2163 
+z
+" transform="scale(0.015625)"/>
+     <path id="NimbusSans-Bold-56" d="M 3462 0 
+L 3462 3456 
+L 2566 3456 
+L 2566 1293 
+C 2566 883 2285 614 1843 614 
+C 1459 614 1267 819 1267 1235 
+L 1267 3456 
+L 371 3456 
+L 371 1050 
+C 371 282 787 -147 1530 -147 
+C 1997 -147 2310 19 2566 410 
+L 2566 0 
+L 3462 0 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#NimbusSans-Bold-2e" transform="translate(0 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-46" transform="translate(83.299927 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-42" transform="translate(138.899872 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-4f" transform="translate(194.499817 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-1" transform="translate(255.599762 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-27" transform="translate(283.399734 0.09375)"/>
+    <use xlink:href="#DejaVuSans-14" transform="translate(345.456711 -14.906201) scale(0.7)"/>
+    <use xlink:href="#NimbusSans-Bold-1" transform="translate(392.727219 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-42" transform="translate(420.527191 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-48" transform="translate(476.127136 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-42" transform="translate(537.227081 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-4a" transform="translate(592.827026 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-4f" transform="translate(620.626999 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-54" transform="translate(681.726944 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-55" transform="translate(737.326889 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-1" transform="translate(770.626862 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-44" transform="translate(798.426834 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-50" transform="translate(854.026779 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-4e" transform="translate(915.126724 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-51" transform="translate(1004.026642 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-56" transform="translate(1065.126587 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-55" transform="translate(1126.226532 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-46" transform="translate(1159.526505 0.09375)"/>
+   </g>
+  </g>
+  <g id="text_56">
+   <!-- Arithmetic per simulated millisecond -->
+   <g style="fill: #6b6b6b" transform="translate(10.08 244.107969) scale(0.075 -0.075)">
+    <defs>
+     <path id="NimbusSans-Regular-22" d="M 3034 1402 
+L 3514 0 
+L 4179 0 
+L 2541 4666 
+L 1773 4666 
+L 109 0 
+L 742 0 
+L 1235 1402 
+L 3034 1402 
+z
+M 2867 1901 
+L 1382 1901 
+L 2150 4026 
+L 2867 1901 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#NimbusSans-Regular-22"/>
+    <use xlink:href="#NimbusSans-Regular-53" transform="translate(66.703125 0)"/>
+    <use xlink:href="#NimbusSans-Regular-4a" transform="translate(100.09375 0)"/>
+    <use xlink:href="#NimbusSans-Regular-55" transform="translate(122.296875 0)"/>
+    <use xlink:href="#NimbusSans-Regular-49" transform="translate(149.5 0)"/>
+    <use xlink:href="#NimbusSans-Regular-4e" transform="translate(205.09375 0)"/>
+    <use xlink:href="#NimbusSans-Regular-46" transform="translate(288.390625 0)"/>
+    <use xlink:href="#NimbusSans-Regular-55" transform="translate(343.078125 0)"/>
+    <use xlink:href="#NimbusSans-Regular-4a" transform="translate(370.375 0)"/>
+    <use xlink:href="#NimbusSans-Regular-44" transform="translate(392.578125 0)"/>
+    <use xlink:href="#NimbusSans-Regular-1" transform="translate(442.578125 0)"/>
+    <use xlink:href="#NimbusSans-Regular-51" transform="translate(470.375 0)"/>
+    <use xlink:href="#NimbusSans-Regular-46" transform="translate(525.96875 0)"/>
+    <use xlink:href="#NimbusSans-Regular-53" transform="translate(581.5625 0)"/>
+    <use xlink:href="#NimbusSans-Regular-1" transform="translate(614.859375 0)"/>
+    <use xlink:href="#NimbusSans-Regular-54" transform="translate(642.65625 0)"/>
+    <use xlink:href="#NimbusSans-Regular-4a" transform="translate(692.65625 0)"/>
+    <use xlink:href="#NimbusSans-Regular-4e" transform="translate(714.859375 0)"/>
+    <use xlink:href="#NimbusSans-Regular-56" transform="translate(798.15625 0)"/>
+    <use xlink:href="#NimbusSans-Regular-4d" transform="translate(853.75 0)"/>
+    <use xlink:href="#NimbusSans-Regular-42" transform="translate(875.953125 0)"/>
+    <use xlink:href="#NimbusSans-Regular-55" transform="translate(930.453125 0)"/>
+    <use xlink:href="#NimbusSans-Regular-46" transform="translate(956.84375 0)"/>
+    <use xlink:href="#NimbusSans-Regular-45" transform="translate(1012.4375 0)"/>
+    <use xlink:href="#NimbusSans-Regular-1" transform="translate(1068.03125 0)"/>
+    <use xlink:href="#NimbusSans-Regular-4e" transform="translate(1095.828125 0)"/>
+    <use xlink:href="#NimbusSans-Regular-4a" transform="translate(1179.125 0)"/>
+    <use xlink:href="#NimbusSans-Regular-4d" transform="translate(1201.328125 0)"/>
+    <use xlink:href="#NimbusSans-Regular-4d" transform="translate(1223.53125 0)"/>
+    <use xlink:href="#NimbusSans-Regular-4a" transform="translate(1245.734375 0)"/>
+    <use xlink:href="#NimbusSans-Regular-54" transform="translate(1267.9375 0)"/>
+    <use xlink:href="#NimbusSans-Regular-46" transform="translate(1317.9375 0)"/>
+    <use xlink:href="#NimbusSans-Regular-44" transform="translate(1373.53125 0)"/>
+    <use xlink:href="#NimbusSans-Regular-50" transform="translate(1424.328125 0)"/>
+    <use xlink:href="#NimbusSans-Regular-4f" transform="translate(1479.921875 0)"/>
+    <use xlink:href="#NimbusSans-Regular-45" transform="translate(1535.515625 0)"/>
+   </g>
+  </g>
+  <g id="text_57">
+   <!-- Mean F$_1$ against size -->
+   <g style="fill: #1a1a1a" transform="translate(208.8 231.895) scale(0.095 -0.095)">
+    <defs>
+     <path id="NimbusSans-Bold-5b" d="M 2938 3456 
+L 250 3456 
+L 250 2733 
+L 1843 2733 
+L 134 723 
+L 134 0 
+L 2995 0 
+L 2995 723 
+L 1242 723 
+L 2938 2733 
+L 2938 3456 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#NimbusSans-Bold-2e" transform="translate(0 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-46" transform="translate(83.299927 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-42" transform="translate(138.899872 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-4f" transform="translate(194.499817 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-1" transform="translate(255.599762 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-27" transform="translate(283.399734 0.09375)"/>
+    <use xlink:href="#DejaVuSans-14" transform="translate(345.456711 -14.906201) scale(0.7)"/>
+    <use xlink:href="#NimbusSans-Bold-1" transform="translate(392.727219 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-42" transform="translate(420.527191 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-48" transform="translate(476.127136 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-42" transform="translate(537.227081 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-4a" transform="translate(592.827026 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-4f" transform="translate(620.626999 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-54" transform="translate(681.726944 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-55" transform="translate(737.326889 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-1" transform="translate(770.626862 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-54" transform="translate(798.426834 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-4a" transform="translate(854.026779 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-5b" transform="translate(881.826752 0.09375)"/>
+    <use xlink:href="#NimbusSans-Bold-46" transform="translate(931.826706 0.09375)"/>
+   </g>
+  </g>
+  <g id="text_58">
+   <!-- Trained parameters -->
+   <g style="fill: #6b6b6b" transform="translate(208.8 244.107969) scale(0.075 -0.075)">
+    <use xlink:href="#NimbusSans-Regular-35"/>
+    <use xlink:href="#NimbusSans-Regular-53" transform="translate(51.890625 0)"/>
+    <use xlink:href="#NimbusSans-Regular-42" transform="translate(84.78125 0)"/>
+    <use xlink:href="#NimbusSans-Regular-4a" transform="translate(140.375 0)"/>
+    <use xlink:href="#NimbusSans-Regular-4f" transform="translate(162.578125 0)"/>
+    <use xlink:href="#NimbusSans-Regular-46" transform="translate(218.171875 0)"/>
+    <use xlink:href="#NimbusSans-Regular-45" transform="translate(273.765625 0)"/>
+    <use xlink:href="#NimbusSans-Regular-1" transform="translate(329.359375 0)"/>
+    <use xlink:href="#NimbusSans-Regular-51" transform="translate(357.15625 0)"/>
+    <use xlink:href="#NimbusSans-Regular-42" transform="translate(412.75 0)"/>
+    <use xlink:href="#NimbusSans-Regular-53" transform="translate(468.34375 0)"/>
+    <use xlink:href="#NimbusSans-Regular-42" transform="translate(501.234375 0)"/>
+    <use xlink:href="#NimbusSans-Regular-4e" transform="translate(556.828125 0)"/>
+    <use xlink:href="#NimbusSans-Regular-46" transform="translate(640.125 0)"/>
+    <use xlink:href="#NimbusSans-Regular-55" transform="translate(694.8125 0)"/>
+    <use xlink:href="#NimbusSans-Regular-46" transform="translate(721.203125 0)"/>
+    <use xlink:href="#NimbusSans-Regular-53" transform="translate(776.796875 0)"/>
+    <use xlink:href="#NimbusSans-Regular-54" transform="translate(810.59375 0)"/>
+   </g>
+  </g>
+  <g id="legend_1">
+   <g id="line2d_219">
+    <defs>
+     <path id="m54de7805d1" d="M -0 3 
+L 3 -3 
+L -3 -3 
+z
+" style="stroke: #8a8a8a; stroke-linejoin: miter"/>
+    </defs>
+    <g>
+     <use xlink:href="#m54de7805d1" x="102.0325" y="9.2075" style="fill: #d9d9d9; stroke: #8a8a8a; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="text_59">
+    <!-- DBNN -->
+    <g style="fill: #1f1f1f" transform="translate(112.4325 12.0075) scale(0.08 -0.08)">
+     <defs>
+      <path id="NimbusSans-Regular-25" d="M 570 0 
+L 2368 0 
+C 3546 0 4269 883 4269 2336 
+C 4269 3782 3552 4666 2368 4666 
+L 570 4666 
+L 570 0 
+z
+M 1165 525 
+L 1165 4141 
+L 2266 4141 
+C 3187 4141 3674 3520 3674 2330 
+C 3674 1146 3187 525 2266 525 
+L 1165 525 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#NimbusSans-Regular-25"/>
+     <use xlink:href="#NimbusSans-Regular-23" transform="translate(72.203125 0)"/>
+     <use xlink:href="#NimbusSans-Regular-2f" transform="translate(138.90625 0)"/>
+     <use xlink:href="#NimbusSans-Regular-2f" transform="translate(211.109375 0)"/>
+    </g>
+   </g>
+   <g id="line2d_220">
+    <defs>
+     <path id="m01397783c7" d="M -3 3 
+L 3 3 
+L 3 -3 
+L -3 -3 
+z
+" style="stroke: #b0b0b0; stroke-linejoin: miter"/>
+    </defs>
+    <g>
+     <use xlink:href="#m01397783c7" x="102.0325" y="21.303" style="fill: #b0b0b0; stroke: #b0b0b0; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="text_60">
+    <!-- TCN -->
+    <g style="fill: #1f1f1f" transform="translate(112.4325 24.103) scale(0.08 -0.08)">
+     <defs>
+      <path id="NimbusSans-Regular-24" d="M 4237 3219 
+C 4051 4243 3462 4742 2438 4742 
+C 1811 4742 1306 4544 960 4160 
+C 538 3699 307 3034 307 2278 
+C 307 1510 544 851 979 397 
+C 1344 26 1805 -147 2413 -147 
+C 3552 -147 4192 467 4333 1702 
+L 3718 1702 
+C 3667 1382 3603 1165 3507 979 
+C 3315 595 2918 378 2419 378 
+C 1491 378 902 1120 902 2285 
+C 902 3482 1459 4218 2368 4218 
+C 2746 4218 3098 4109 3290 3923 
+C 3462 3763 3558 3571 3629 3219 
+L 4237 3219 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#NimbusSans-Regular-35"/>
+     <use xlink:href="#NimbusSans-Regular-24" transform="translate(56.59375 0)"/>
+     <use xlink:href="#NimbusSans-Regular-2f" transform="translate(128.796875 0)"/>
+    </g>
+   </g>
+   <g id="line2d_221">
+    <defs>
+     <path id="m0d7952413c" d="M -0 4.242641 
+L 4.242641 0 
+L 0 -4.242641 
+L -4.242641 -0 
+z
+" style="stroke: #7a7a7a; stroke-linejoin: miter"/>
+    </defs>
+    <g>
+     <use xlink:href="#m0d7952413c" x="154.2975" y="9.2075" style="fill: #7a7a7a; stroke: #7a7a7a; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="text_61">
+    <!-- Branch-ELM -->
+    <g style="fill: #1f1f1f" transform="translate(164.6975 12.0075) scale(0.08 -0.08)">
+     <defs>
+      <path id="NimbusSans-Regular-26" d="M 1171 2125 
+L 3712 2125 
+L 3712 2650 
+L 1171 2650 
+L 1171 4141 
+L 3808 4141 
+L 3808 4666 
+L 576 4666 
+L 576 0 
+L 3923 0 
+L 3923 525 
+L 1171 525 
+L 1171 2125 
+z
+" transform="scale(0.015625)"/>
+      <path id="NimbusSans-Regular-2d" d="M 1107 4666 
+L 512 4666 
+L 512 0 
+L 3411 0 
+L 3411 525 
+L 1107 525 
+L 1107 4666 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#NimbusSans-Regular-23"/>
+     <use xlink:href="#NimbusSans-Regular-53" transform="translate(66.703125 0)"/>
+     <use xlink:href="#NimbusSans-Regular-42" transform="translate(99.59375 0)"/>
+     <use xlink:href="#NimbusSans-Regular-4f" transform="translate(155.1875 0)"/>
+     <use xlink:href="#NimbusSans-Regular-44" transform="translate(210.78125 0)"/>
+     <use xlink:href="#NimbusSans-Regular-49" transform="translate(260.78125 0)"/>
+     <use xlink:href="#NimbusSans-Regular-e" transform="translate(316.375 0)"/>
+     <use xlink:href="#NimbusSans-Regular-26" transform="translate(349.671875 0)"/>
+     <use xlink:href="#NimbusSans-Regular-2d" transform="translate(416.375 0)"/>
+     <use xlink:href="#NimbusSans-Regular-2e" transform="translate(470.765625 0)"/>
+    </g>
+   </g>
+   <g id="line2d_222">
+    <defs>
+     <path id="mf119f6f28b" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #9e9ac8"/>
+    </defs>
+    <g>
+     <use xlink:href="#mf119f6f28b" x="154.2975" y="21.303" style="fill: #9e9ac8; stroke: #9e9ac8"/>
+    </g>
+   </g>
+   <g id="text_62">
+    <!-- AxoSim small -->
+    <g style="fill: #1f1f1f" transform="translate(164.6975 24.103) scale(0.08 -0.08)">
+     <defs>
+      <path id="NimbusSans-Regular-59" d="M 1869 1734 
+L 2995 3354 
+L 2394 3354 
+L 1587 2138 
+L 781 3354 
+L 173 3354 
+L 1293 1709 
+L 109 0 
+L 717 0 
+L 1568 1286 
+L 2406 0 
+L 3027 0 
+L 1869 1734 
+z
+" transform="scale(0.015625)"/>
+      <path id="NimbusSans-Regular-34" d="M 3814 3296 
+C 3814 3616 3795 3706 3693 3923 
+C 3437 4461 2893 4742 2106 4742 
+C 1082 4742 448 4218 448 3373 
+C 448 2803 749 2445 1363 2285 
+L 2522 1978 
+C 3117 1824 3379 1587 3379 1222 
+C 3379 973 3245 717 3046 576 
+C 2861 442 2566 378 2189 378 
+C 1677 378 1338 499 1114 768 
+C 941 973 864 1197 870 1485 
+L 307 1485 
+C 314 1056 397 774 582 518 
+C 902 77 1440 -147 2150 -147 
+C 2707 -147 3162 -19 3462 211 
+C 3776 461 3974 877 3974 1280 
+C 3974 1856 3616 2278 2982 2451 
+L 1811 2765 
+C 1248 2918 1043 3098 1043 3456 
+C 1043 3930 1459 4243 2086 4243 
+C 2829 4243 3245 3910 3251 3296 
+L 3814 3296 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#NimbusSans-Regular-22"/>
+     <use xlink:href="#NimbusSans-Regular-59" transform="translate(66.703125 0)"/>
+     <use xlink:href="#NimbusSans-Regular-50" transform="translate(114.203125 0)"/>
+     <use xlink:href="#NimbusSans-Regular-34" transform="translate(169.796875 0)"/>
+     <use xlink:href="#NimbusSans-Regular-4a" transform="translate(236.203125 0)"/>
+     <use xlink:href="#NimbusSans-Regular-4e" transform="translate(258.40625 0)"/>
+     <use xlink:href="#NimbusSans-Regular-1" transform="translate(341.703125 0)"/>
+     <use xlink:href="#NimbusSans-Regular-54" transform="translate(369.5 0)"/>
+     <use xlink:href="#NimbusSans-Regular-4e" transform="translate(419.5 0)"/>
+     <use xlink:href="#NimbusSans-Regular-42" transform="translate(502.796875 0)"/>
+     <use xlink:href="#NimbusSans-Regular-4d" transform="translate(558.390625 0)"/>
+     <use xlink:href="#NimbusSans-Regular-4d" transform="translate(580.59375 0)"/>
+    </g>
+   </g>
+   <g id="line2d_223">
+    <defs>
+     <path id="mbf3da33318" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #6950a3"/>
+    </defs>
+    <g>
+     <use xlink:href="#mbf3da33318" x="232.12125" y="9.2075" style="fill: #6950a3; stroke: #6950a3"/>
+    </g>
+   </g>
+   <g id="text_63">
+    <!-- AxoSim medium -->
+    <g style="fill: #1f1f1f" transform="translate(242.52125 12.0075) scale(0.08 -0.08)">
+     <use xlink:href="#NimbusSans-Regular-22"/>
+     <use xlink:href="#NimbusSans-Regular-59" transform="translate(66.703125 0)"/>
+     <use xlink:href="#NimbusSans-Regular-50" transform="translate(114.203125 0)"/>
+     <use xlink:href="#NimbusSans-Regular-34" transform="translate(169.796875 0)"/>
+     <use xlink:href="#NimbusSans-Regular-4a" transform="translate(236.203125 0)"/>
+     <use xlink:href="#NimbusSans-Regular-4e" transform="translate(258.40625 0)"/>
+     <use xlink:href="#NimbusSans-Regular-1" transform="translate(341.703125 0)"/>
+     <use xlink:href="#NimbusSans-Regular-4e" transform="translate(369.5 0)"/>
+     <use xlink:href="#NimbusSans-Regular-46" transform="translate(452.796875 0)"/>
+     <use xlink:href="#NimbusSans-Regular-45" transform="translate(508.390625 0)"/>
+     <use xlink:href="#NimbusSans-Regular-4a" transform="translate(563.984375 0)"/>
+     <use xlink:href="#NimbusSans-Regular-56" transform="translate(586.1875 0)"/>
+     <use xlink:href="#NimbusSans-Regular-4e" transform="translate(641.78125 0)"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pdabed5fc70">
+   <rect x="33.12" y="63.68" width="151.2" height="109.44"/>
+  </clipPath>
+  <clipPath id="p0953d04849">
+   <rect x="231.84" y="63.68" width="151.2" height="109.44"/>
+  </clipPath>
+  <clipPath id="p8c69bf8a12">
+   <rect x="33.12" y="252.32" width="151.2" height="109.44"/>
+  </clipPath>
+  <clipPath id="pf1a510b85c">
+   <rect x="231.84" y="252.32" width="151.2" height="109.44"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -47,6 +47,7 @@ COVERS = {
     "prepretraining-not-ready-yet": dict(layout="card", figure=F.prepretraining_card),
     "irregular-parameter-sharing": dict(layout="card", figure=F.irregular_parameter_sharing_card),
     "axosim-connectome-demo": dict(layout="card", figure=F.axosim_connectome_demo_card),
+    "axobench-private-test": dict(layout="card", figure=F.axobench_private_test_card),
 }
 
 

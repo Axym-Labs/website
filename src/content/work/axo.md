@@ -17,6 +17,9 @@ links:
   - kind: home
     label: AxoBench
     url: /work/axobench/
+  - kind: home
+    label: AxoBench private test
+    url: /work/axobench-private-test/
   - kind: docs
     label: Documentation
     url: https://axo.axym.org

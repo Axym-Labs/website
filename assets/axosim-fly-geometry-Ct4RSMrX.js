@@ -254,16 +254,16 @@ image-specific structure.
 </p>
    <figure class='publication-figure'><img alt='A two-dimensional UMAP of the learned motion subspace colored by direction.' decoding='async' loading='lazy' src='/work/axosim/subspace-umap.png' /><figcaption><span class='pplb7t-x-x-109'>Figure 7. </span>Motion-subspace UMAP by direction.</figcaption></figure>
 <p><a id='x1-6003r8'></a>
-   </p><figure class='publication-figure'><video aria-label='Two three-dimensional UMAP point clouds of the 720 trials from the 60 analyzed photographs rotating side by side: the learned motion subspace forms a ring coloured by motion direction, with ovals marking four direction sectors; the raw T4/T5 voltage places the twelve directions of each photograph on nearly one point, coloured by image source, with ovals marking individual photographs.' autoplay='' class='publication-video publication-loop' loop='' muted='' playsinline='' poster='/work/axosim/umap-rotation-poster.png' preload='auto'><source src='/work/axosim/umap-rotation.mp4' type='video/mp4'></source><source src='/work/axosim/umap-rotation.webm' type='video/webm'></source></video><figcaption><span class='pplb7t-x-x-109'>Figure 8. </span>Three-dimensional UMAPs of the motion subspace and raw
-voltage.</figcaption></figure>
-<!-- l. 179 --><p class='indent'>   The subspace and the classifier are fitted on 48 of the 60 photographs, and the
+   </p><figure class='publication-figure'><img alt='A three-dimensional UMAP of the learned motion subspace colored by direction, with ovals marking four direction sectors.' decoding='async' loading='lazy' src='/work/axosim/learned-subspace-3d.png' /><figcaption><span class='pplb7t-x-x-109'>Figure 8. </span>Three-dimensional UMAP of the motion subspace with four
+direction sectors.</figcaption></figure>
+<!-- l. 171 --><p class='indent'>   The subspace and the classifier are fitted on 48 of the 60 photographs, and the
 correlation and accuracy above are measured on the other twelve.
    
 </p>
    <h3 class='subsectionHead' id='images-as-visual-styles'>  <a id='x1-7000'></a>Images as visual “styles”</h3>
-<!-- l. 183 --><p class='noindent'>We have examined the direction structure, but what signals produce the
+<!-- l. 175 --><p class='noindent'>We have examined the direction structure, but what signals produce the
 remaining curvature?
-</p><!-- l. 185 --><p class='indent'>   The voltage vectors can carry at least two types of information:
+</p><!-- l. 177 --><p class='indent'>   The voltage vectors can carry at least two types of information:
 </p>
      <ul class='itemize1'>
      <li class='itemize'>The  general  visual  “style”  of  an  image,  including  contrast,  edge
@@ -273,12 +273,12 @@ remaining curvature?
      <li class='itemize'>Specific  local  motifs  that  identify  a  photograph,  such  as  a  branch,
      horizon,  façade,  or  high-contrast  boundary  at  a  particular  retinal
      position.</li></ul>
-<!-- l. 193 --><p class='indent'>   Natural images contain many low-level statistics that can organize a
+<!-- l. 185 --><p class='indent'>   Natural images contain many low-level statistics that can organize a
 representation meaningfully without proper object recognition, which most
 likely is a problem too hard for the fly circuit. Mean luminance, RMS contrast,
 and edge energy are especially relevant because the visual graph receives
 luminance sampled at fixed retinotopic coordinates.
-</p><!-- l. 195 --><p class='indent'>   We find preliminary evidence for this account. Photograph identity
+</p><!-- l. 187 --><p class='indent'>   We find preliminary evidence for this account. Photograph identity
 dominates raw-state neighborhoods, while the largest residual component
 and low-level image statistics align with visible directions through the
 untransformed geometry. Removing the angle-averaged image response and
@@ -291,14 +291,14 @@ pooling within named cell classes exposes direction more clearly.
 <p><a id='x1-7003r11'></a>
    </p><figure class='publication-figure'><img alt='Natural images, measured retinotopic voltage fields, and the shared motion geometry.' decoding='async' loading='lazy' src='/work/axosim/retinotopic-vision-manifold.png' /><figcaption><span class='pplb7t-x-x-109'>Figure 11. </span>Natural images, retinal voltage responses, and motion
 geometry.</figcaption></figure>
-<!-- l. 212 --><p class='indent'>   Taken together, these figures separate two scales of the response. Retinotopic
+<!-- l. 204 --><p class='indent'>   Taken together, these figures separate two scales of the response. Retinotopic
 voltage preserves the spatial detail that distinguishes individual images, while
 pooling within T4/T5 classes exposes the lower-dimensional motion signal
 shared across them.
    
 </p>
    <h2 class='sectionHead' id='testing-the-oscillatory-attractor'>  <a id='x1-8000'></a>Testing the oscillatory attractor</h2>
-<!-- l. 216 --><p class='noindent'>The film at the top provides a temporal view of the same idea. It shows a slowly
+<!-- l. 208 --><p class='noindent'>The film at the top provides a temporal view of the same idea. It shows a slowly
 rotating three-dimensional embedding of the film’s own population states: each
 pale point is one complete 2,884-neuron state, and the film’s states, one every
 16 ms, are placed among their nearest neighbours. The line and its glowing red
@@ -323,7 +323,7 @@ recurrent neural population dynamics, such as those reviewed by Miller,
 alongside stimulus-linked 20–30 Hz central-brain oscillations and coherent
 oscillations of membrane potential recorded across neuron pairs in <span class='pplri7t-x-x-109'>Drosophila
 </span><span class='cite'>[<a href='#Xmiller2016'>11</a>, <a href='#Xgrabowska2020'>12</a>, <a href='#Xfranco2025'>13</a>]</span>.
-</p><!-- l. 218 --><p class='indent'>   Holding each of the 60 analyzed photographs still shows where the
+</p><!-- l. 210 --><p class='indent'>   Holding each of the 60 analyzed photographs still shows where the
 oscillation lives in the full motion pathway. The mean voltage of T4a, Tm3 and
 T4c oscillates with a standard deviation of 1.2 to 1.4 mV, near 28 Hz in T4a and
 T4c and near 20 Hz in Tm3, T4b and T4d, while lamina cells and the
@@ -333,7 +333,14 @@ circuit.
 <a id='x1-8001r12'></a>
 </p>
    <figure class='publication-figure'><img alt='Oscillation of each cell type&#39;s mean voltage under 60 held photographs, colored by its dominant frequency.' decoding='async' loading='lazy' src='/work/axosim/held-oscillation-by-type.png' /><figcaption><span class='pplb7t-x-x-109'>Figure 12. </span>Oscillation by cell type under held photographs.</figcaption></figure>
-<!-- l. 225 --><p class='indent'>   To test whether this phenomenon is replicated precisely rather than just
+<!-- l. 217 --><p class='indent'>   In the space of the mean voltages of T4a, T4c and Tm3, the held oscillation
+traces a ring in the T4a–T4c plane at about 28 Hz, which the 20 Hz rhythm of
+Tm3 spreads into a band.
+<a id='x1-8002r13'></a>
+</p>
+   <figure class='publication-figure'><video aria-label='Three panels rotating in sync, one per held photograph (an eastern gray squirrel, a suit and a common green darner), each showing the mean voltage of T4a, T4c and Tm3 from 0.42 to 1.42 seconds after the photograph appears as a three-dimensional trajectory with a moving head. Seen from above, each trajectory circles a ring in the T4a-T4c plane; seen from the side, the ring spreads into a band along Tm3.' autoplay='' class='publication-video publication-loop' loop='' muted='' playsinline='' poster='/work/axosim/held-orbit-rotation-poster.png' preload='auto'><source src='/work/axosim/held-orbit-rotation.mp4' type='video/mp4'></source><source src='/work/axosim/held-orbit-rotation.webm' type='video/webm'></source></video><figcaption><span class='pplb7t-x-x-109'>Figure 13. </span>Held-photograph oscillation in the mean voltage of T4a, T4c and
+Tm3 for three of the 60 photographs.</figcaption></figure>
+<!-- l. 232 --><p class='indent'>   To test whether this phenomenon is replicated precisely rather than just
 conceptually, we hold six images constant for four seconds and then displace
 every free recurrent-state variable with Gaussian noise scaled to either <span class='mathjax-inline'>\\(0.10\\)</span> or <span class='mathjax-inline'>\\(0.25\\)</span>
 times its state component’s standard deviation around the orbit. The
@@ -342,34 +349,34 @@ propagated activity value for each of 39,901 recurrent cells. We exclude the
 5,768 retinal-input cells because their propagated activity is externally
 clamped before every graph update, so their hidden states cannot affect the
 recurrent dynamics. At 20-millisecond intervals, we measure the minimum
-standardized RMS distance from the perturbed state to any phase of the
-pre-perturbation orbit and subtract the distance of a matched unperturbed
-continuation.
-</p><!-- l. 227 --><p class='indent'>   The perturbed state returns to the orbit at both amplitudes. At <span class='mathjax-inline'>\\(0.10\\sigma \\)</span>, the median
-late excess reaches the matched-control floor, with a 95% scene-cluster bootstrap
-upper bound of 0.0310, and all 30 trials return for at least 500 milliseconds by 2.5
-seconds. At <span class='mathjax-inline'>\\(0.25\\sigma \\)</span>, the median also reaches the matched-control floor, the bootstrap
                                                                      
 
                                                                      
+standardized RMS distance from the perturbed state to any phase of the
+pre-perturbation orbit and subtract the distance of a matched unperturbed
+continuation.
+</p><!-- l. 234 --><p class='indent'>   The perturbed state returns to the orbit at both amplitudes. At <span class='mathjax-inline'>\\(0.10\\sigma \\)</span>, the median
+late excess reaches the matched-control floor, with a 95% scene-cluster bootstrap
+upper bound of 0.0310, and all 30 trials return for at least 500 milliseconds by 2.5
+seconds. At <span class='mathjax-inline'>\\(0.25\\sigma \\)</span>, the median also reaches the matched-control floor, the bootstrap
 upper bound is 0.0160, and again all 30 trials return.
-<a id='x1-8002r13'></a>
+<a id='x1-8003r14'></a>
 </p>
-   <figure class='publication-figure'><img alt='Full-state distance to the unperturbed orbit after two perturbation amplitudes, with late return ratios for six constant images.' decoding='async' loading='lazy' src='/work/axosim/limit-cycle-return.png' /><figcaption><span class='pplb7t-x-x-109'>Figure 13. </span>Full-state perturbations return toward the unperturbed
+   <figure class='publication-figure'><img alt='Full-state distance to the unperturbed orbit after two perturbation amplitudes, with late return ratios for six constant images.' decoding='async' loading='lazy' src='/work/axosim/limit-cycle-return.png' /><figcaption><span class='pplb7t-x-x-109'>Figure 14. </span>Full-state perturbations return toward the unperturbed
 orbit.</figcaption></figure>
-<!-- l. 234 --><p class='indent'>   Because the distance is measured to any phase of the orbit in the full
+<!-- l. 241 --><p class='indent'>   Because the distance is measured to any phase of the orbit in the full
 3,870,397-dimensional free recurrent state, the return at both amplitudes
 establishes evidence for input-dependent limit cycles across the six tested
 images.
    
 </p>
    <h2 class='sectionHead' id='discussion'>  <a id='x1-9000'></a>Discussion</h2>
-<!-- l. 238 --><p class='noindent'>In this research update, we use controlled motion as an external ruler for a fly
+<!-- l. 245 --><p class='noindent'>In this research update, we use controlled motion as an external ruler for a fly
 visual circuit. The experiment separates a texture-dominated raw manifold from
 a learned ten-dimensional direction representation, and the film shows how the
 same AxoSim population moves through activation space under moving clips
 and held image stimuli.
-</p><!-- l. 240 --><p class='indent'>   The results add evidence to three useful observations about neural
+</p><!-- l. 247 --><p class='indent'>   The results add evidence to three useful observations about neural
 population geometry:
 </p>
      <ul class='itemize1'>
@@ -384,12 +391,9 @@ population geometry:
      </li>
      <li class='itemize'>Full-state    perturbation-and-return    tests    establish    evidence    for
      input-dependent limit cycles across six images, replicating observed
-                                                                     
-
-                                                                     
      stable oscillatory population dynamics with AxoSim models trained
      on mammalian layer-5 pyramidal neurons.</li></ul>
-<!-- l. 249 --><p class='indent'>   Population manifolds appear useful, but methods that treat neural features
+<!-- l. 256 --><p class='indent'>   Population manifolds appear useful, but methods that treat neural features
 as isolated directions do not capture their geometry well <span class='cite'>[<a href='#Xmodell2025'>8</a>, <a href='#Xgoodfire'>3</a>]</span>. Here we use a
 supervised distance objective to expose the motion subspace, alongside
 unsupervised displays of the raw voltage. Developing methods that recover
@@ -399,7 +403,7 @@ inferred from a clean visualization alone; here, a label-preserving permutation
 test supports the motion claim, and the full-state perturbation test establishes
 evidence for attraction to input-dependent oscillatory orbits in the recurrent
 state.
-</p><!-- l. 251 --><p class='indent'>   These results suggest a practical path for interpreting scientific neural
+</p><!-- l. 258 --><p class='indent'>   These results suggest a practical path for interpreting scientific neural
 models: choose a variable with an external metric, isolate it from obvious input
 confounds, test generalization across the confounding unit, and only then
 inspect the remaining geometry. Better population-level understanding is a
@@ -409,21 +413,21 @@ pathway without inserting an engineered controller.
    
 </p>
    <h2 class='likesectionHead' id='references'>  <a id='x1-10000'></a>References</h2>
-<!-- l. 253 --><p class='noindent'>
+<!-- l. 260 --><p class='noindent'>
      </p><section class='thebibliography' role='doc-bibliography'><dl><dt>
   [1]</dt><dd><a id='Xaxosim'></a>D.   Wiest   and   J.   Schäfer.   <a href='https://axym.org/work/axosim/'>AxoSim:   Learned   Neuron   Models   for
      Population Simulation at Scale</a>. Axym Labs technical report, 2026.
      </dd><dt>
   [2]</dt><dd><a id='Xflyvis'></a>J. Lappalainen et al. <a href='https://doi.org/10.1038/s41586-024-07939-3'>Connectome-constrained networks predict neural
      activity across the fly visual system</a>. <span class='pplri7t-x-x-109'>Nature</span>, 2024.
+                                                                     
+
+                                                                     
      </dd><dt>
   [3]</dt><dd><a id='Xgoodfire'></a>M. Pearce et al. <a href='https://www.goodfire.com/research/phylogeny-manifold'>Finding the Tree of Life in Evo 2</a>. Goodfire, 2025.
      </dd><dt>
   [4]</dt><dd><a id='Xflybraindemo'></a>J. Paquette. <a href='https://github.com/jppaquet/flybrain'>flybrain: Simulate the Complete Connectome of the Male
      Fruit Fly</a>. GitHub repository, 2026.
-                                                                     
-
-                                                                     
      </dd><dt>
   [5]</dt><dd><a id='Ximagenet'></a>J. Deng, W. Dong, R. Socher, L.-J. Li, K. Li, and L. Fei-Fei. <a href='https://doi.org/10.1109/CVPR.2009.5206848'>ImageNet: A
      Large-Scale Hierarchical Image Database</a>. <span class='pplri7t-x-x-109'>CVPR</span>, 2009.

@@ -20,11 +20,11 @@ const { test_set: SET, models: MODELS, trivial: TRIVIAL, ceiling: CEILING } = le
 const PROSE = "text-[1.0625rem] leading-[1.66] text-foreground";
 
 const SPLITS: { value: Split; label: string }[] = [
-  { value: "training", label: `Seen (${SET.seen_cells})` },
-  { value: "heldout", label: `Held out (${SET.heldout_cells})` },
+  { value: "training", label: "Training-Set Cells" },
+  { value: "heldout", label: "Held-Out Cells" },
 ];
 const SPLIT_LINE: Record<Split, string> = {
-  training: "Seen cells have public training data, and every model was trained on them.",
+  training: "",
   heldout: "No model was trained on the held-out cells. The TCN learns one embedding per training cell and cannot run on them.",
 };
 const SCALES: { value: Scale; label: string }[] = [
@@ -95,8 +95,7 @@ const AxobenchLeaderboard = () => {
   const population = MODELS.find((m) => m.id === leaderboard.population_runtime.model);
   const facts: [string, string][] = [
     ["Traces", SET.traces.toLocaleString("en-US")],
-    ["Cells", `${SET.cells}`],
-    ["Seen / held out", `${SET.seen_cells} / ${SET.heldout_cells}`],
+    ["Training-set / held-out cells", `${SET.seen_cells} / ${SET.heldout_cells}`],
     ["Trace", `${SET.trace_ms / 1000} s at 1 ms`],
     ["Updated", formatDate(leaderboard.updated)],
   ];
@@ -115,9 +114,9 @@ const AxobenchLeaderboard = () => {
             </p>
             <h1 className="mt-2 font-serif text-[2rem] leading-[1.1] text-foreground sm:text-[2.6rem]">{TITLE}</h1>
             <p className={`mt-4 ${PROSE}`}>
-              Learned models of single neurons, scored on test traces that were never released. Each model predicts the spikes and somatic voltage of a
-              detailed simulation from six seconds of synaptic input. Skills run from 0, a constant prediction, to 100, the simulator re-run at half its
-              time step.
+              Learned models of biological neurons, trained on AxoBench and evaluated on our private test set. Each model processes synaptic inputs and
+              predicts the spikes and somatic voltage at millisecond resolution. The ground truth is a detailed simulator of a cortical neuron. Skills run
+              from 0, a constant prediction, to 100, the simulator re-run at half its time step.
             </p>
             <p className={`mt-3 ${PROSE}`}>
               {facts.map(([key, value], i) => (
@@ -135,7 +134,7 @@ const AxobenchLeaderboard = () => {
             <Toggle<Split> label="Cells" options={SPLITS} value={split} onChange={setSplit} />
             <Toggle<Scale> label="Scale" options={SCALES} value={scale} onChange={setScale} />
           </div>
-          <p className={`mt-3 ${PROSE} text-muted-foreground`}>{SPLIT_LINE[split]}</p>
+          {SPLIT_LINE[split] ? <p className={`mt-3 ${PROSE} text-muted-foreground`}>{SPLIT_LINE[split]}</p> : null}
 
           <Section title="Fidelity">
             <div className="mx-auto w-full lg:w-3/4">{card("mean_f1")}</div>

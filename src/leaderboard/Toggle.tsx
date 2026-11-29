@@ -25,7 +25,6 @@ export default function Toggle<T extends string>({ label, options, value, onChan
   };
   return (
     <div className="flex items-center gap-2">
-      <span className="text-[0.75rem] font-medium uppercase tracking-[0.08em] text-muted-foreground">{label}</span>
       <div role="radiogroup" aria-label={label} onKeyDown={onKeyDown} className="inline-flex rounded-full border border-border bg-white p-0.5">
         {options.map((o, i) => {
           const checked = i === active;

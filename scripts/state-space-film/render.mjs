@@ -2,6 +2,7 @@
 //
 //   PLAYWRIGHT=/path/to/node_modules/playwright [CHROMIUM_ARGS=...] node scripts/state-space-film/render.mjs \
 //     --path <dir with path.json + path.bin> --out <frames dir> [--frames 4050 --fps 30 --size 720 --distance 3.55]
+//     [--cloud <dir with state-cloud.json + state-cloud.bin>]
 //
 // path.json/path.bin come from `python -m axosim_demo.natural_manifold place` (Axym-Labs/axosim-demo);
 // the reference cloud is the demo's public/demo/connectome/state-cloud. Frames are PNGs holding the raw
@@ -24,6 +25,7 @@ const { values } = parseArgs({
     fps: { type: "string", default: "30" },
     size: { type: "string", default: "720" },
     distance: { type: "string", default: "3.55" },
+    cloud: { type: "string" },
   },
 });
 if (!values.path || !values.out) throw new Error("--path and --out are required");
@@ -77,7 +79,8 @@ const files = {
   "/main.js": [bundle.outputFiles[0].contents, "text/javascript"],
   "/": ['<!doctype html><meta charset="utf-8"><body style="margin:0"><script type="module" src="/main.js"></script>', "text/html"],
 };
-const cloudDir = join(root, "public/demo/connectome");
+// --cloud: a directory with state-cloud.{json,bin}, e.g. a film-only state space; default: the demo's.
+const cloudDir = values.cloud ? resolve(values.cloud) : join(root, "public/demo/connectome");
 await page.route("http://film.local/**", (route) => {
   const url = new URL(route.request().url());
   if (files[url.pathname]) return route.fulfill({ body: Buffer.from(files[url.pathname][0]), contentType: files[url.pathname][1] });

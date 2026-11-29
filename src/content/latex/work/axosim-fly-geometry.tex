@@ -150,7 +150,7 @@ z = W(x-b), \qquad
 \widehat d_{12}=\beta\,\arccos\!\left(\frac{z_1^\top z_2}{\lVert z_1\rVert\lVert z_2\rVert}\right).
 \]
 
-The reconstruction term makes the variance retained by the subspace measurable and prevents the distance objective from collapsing onto an arbitrary low-rank solution. A development-only comparison chose the readout before the final photographs were scored.
+The reconstruction term makes the variance retained by the subspace measurable and prevents the distance objective from collapsing onto an arbitrary low-rank solution. The readout was chosen on the development photographs alone.
 
 Cross-validation holds out complete photographs. Six grouped folds on the 48 development photographs compare readouts that differ in which cells are read (T4/T5 alone, together with their columnar inputs, or with wide-field and lamina cells), what is read (soma voltage, the model's hidden state or its spike probability), the time window after motion onset, temporal summaries such as response latency and oscillation phase, and a per-cell normalization. The winning readout scales every cell's voltage by its spread over the twelve directions of its photograph and takes the mean and standard deviation within each T4/T5 and input type in six 40-millisecond bins, and is then frozen.
 

@@ -3,7 +3,7 @@
 % title: Finding Visual Dynamics in a Simulated Fly Brain
 % category: update
 % eyebrow: NEURAL SIMULATION
-% summary: We run a pretrained AxoSim neuron model on a 45,669-cell fly connectome and find a generalizable motion-direction geometry in its T4/T5 voltage responses, alongside stable oscillatory behavior when exposing image stimuli.
+% summary: We run a pretrained AxoSim neuron model on a 45,669-cell fly connectome and find a weak but generalizable motion-direction signal in its T4/T5 voltage responses, alongside stable oscillatory behavior when exposing image stimuli.
 % author: Davide Wiest
 % draft: false
 % listed: false
@@ -35,7 +35,7 @@
 
 This research update is part of the \href{https://axo.axym.org}{AxoSim line of work} on learned neuron models. You can run the simulated circuit yourself in the \href{https://axym.org/work/axosim-connectome-demo/}{interactive connectome demo}.
 
-In this research update, we examine how a simulated visual circuit of a fly represents natural images and optic flow. Various demonstrations of learning or embodiment of the male fruit fly's brain circulate on the internet, but almost all of them do not use its neural network in a meaningful way, other than for purposes of virality. We instantiate each neuron in the fruit fly's connectome (neural graph) as a pretrained medium AxoSim model, perform dimensionality reduction, record membrane voltage from T4 and T5 cells, and test whether motion direction is encoded geometrically in a low-dimensional space \cite{axosim,flyvis}. On held-out images, a readout of the circuit's voltage response reaches 23.61\% accuracy over twelve directions and a 10.16\% correlation between neural distance and true circular angle distance.
+In this research update, we examine how a simulated visual circuit of a fly represents natural images and optic flow. Various demonstrations of learning or embodiment of the male fruit fly's brain circulate on the internet, but almost all of them do not use its neural network in a meaningful way, other than for purposes of virality. We instantiate each neuron in the fruit fly's connectome (neural graph) as a pretrained small AxoSim model, perform dimensionality reduction, record membrane voltage from T4 and T5 cells, and test whether motion direction is encoded geometrically in a low-dimensional space \cite{axosim,flyvis}. On held-out images, a readout of the circuit's voltage response reaches 20.83\% accuracy over twelve directions, against 8.33\% chance, and a 12.23\% correlation between neural distance and true circular angle distance.
 
 Our results support an emerging picture of neural simulation as a source of inspectable population geometry: We observe that raw states are heavily influenced by image-specific texture, while variables regarding motion can be extracted from a simpler anatomically structured subspace. Under sustained visual stimuli, the fly brain model first descends towards a point in activation space, then oscillates stably around it. Across six constant images, full-state perturbation-and-return tests establish evidence for input-dependent limit cycles, replicating observed stable oscillatory population dynamics with AxoSim models trained on a different cell type. This article follows the structure of Goodfire's \textit{Finding the Tree of Life in Evo 2}, including its choices of visualization \cite{goodfire}. We release the code used for these experiments at \href{https://github.com/Axym-Labs/axosim-demo}{github.com/Axym-Labs/axosim-demo}.
 
@@ -52,7 +52,7 @@ Scientific machine-learning models are becoming useful across molecular biology,
 
 At Axym Labs, we are building neuron models and the tooling needed to test them inside large biological circuits. As part of that work, we study how the resulting population states organize under controlled stimuli---in this case, visual motion across natural images and sustained visual input in a released fly visual-system graph.
 
-The FlyVis connectome contains 45,669 cells and 1,513,231 edges. We instantiate each neuron as one medium AxoSim model, which advances in one-millisecond steps from excitatory and inhibitory synaptic events at 639 dendritic sites, and we convert the graded input of every FlyVis cell into the expected number of such events per millisecond. Every result here comes from its simulated voltage rather than a hand-authored activity trace, gait controller, steering rule, or behavioral replay (as recent viral demonstrations related to fly connectomes do) \cite{flybraindemo}. However, the medium model was trained as a surrogate of mammalian layer-5 pyramidal neurons, which means the following analysis does not capture the effect of different cell types in the population.
+The FlyVis connectome contains 45,669 cells and 1,513,231 edges. We instantiate each neuron as one small AxoSim model, the population model of AxoSim's second generation, which advances in one-millisecond steps from excitatory and inhibitory synaptic events at 639 dendritic sites, and we convert the graded input of every FlyVis cell into the expected number of such events per millisecond. Every result here comes from its simulated voltage rather than a hand-authored activity trace, gait controller, steering rule, or behavioral replay (as recent viral demonstrations related to fly connectomes do) \cite{flybraindemo}. However, the small model was trained as a surrogate of mammalian layer-5 pyramidal neurons, which means the following analysis does not capture the effect of different cell types in the population.
 
 \section{Understanding model ontologies: how does the simulated circuit represent visual motion?}
 
@@ -124,7 +124,7 @@ We follow the same basic analysis pattern used for other feature manifolds:
 \item Evaluate the relationship only on complete-image splits so that repeated texture cannot cross the boundary.
 \end{itemize}
 
-We can't infer from activity directly: Cosine distance and connected-graph geodesic distance are effectively unrelated to motion angle, with correlations of -0.0061 and 0.0058. The natural-image manifold is real, but its dominant geometry does not recover the variable we care about.
+We can't infer from activity directly: Cosine distance and connected-graph geodesic distance are effectively unrelated to motion angle, with correlations of -0.017 and 0.0097. The natural-image manifold is real, but its dominant geometry does not recover the variable we care about.
 
 \publicationfigure[\linewidth]
   {figures/manifold-distance.jpg}{/work/axosim/manifold-distance.jpg}
@@ -152,21 +152,18 @@ z = W(x-b), \qquad
 
 The reconstruction term makes the variance retained by the subspace measurable and prevents the distance objective from collapsing onto an arbitrary low-rank solution. A development-only sweep compared anatomically fixed representations before the final photographs were opened.
 
-% AUTHOR DECISION (AxoSim medium): the development-only CV now prefers per-class quantiles (0.323) over the frozen
-% mean-and-standard-deviation representation (0.215); the frozen representation was kept, as preregistered. The development/final
-% gap (0.243 vs 0.102) is no longer modest, and 0.636 retained variance may not be 'a large part'.
 Cross-validation holds out complete photographs. Six grouped folds select among spatial means and standard deviations, quantiles, moments, class means, and a PCA over all 5,768 retinal positions. The winning representation---mean and standard deviation within each T4/T5 class---is then frozen.
 
-The fitted ten-dimensional space reaches a 0.2432 distance correlation on development-image pairs and 0.1016 on final-image pairs while retaining 0.6356 of the selected representation's variance. A classifier trained on the 48 development photographs predicts one of twelve directions on the twelve final photographs with 0.2361 balanced accuracy, compared with 0.0833 chance.
+The fitted ten-dimensional space reaches a 0.1404 distance correlation on development-image pairs and 0.1223 on final-image pairs while retaining 0.8829 of the selected representation's variance. A classifier trained on the 48 development photographs predicts one of twelve directions on the twelve final photographs with 0.2083 balanced accuracy, compared with 0.0833 chance.
 
 \publicationfigure[\linewidth]
   {figures/subspace-distance.jpg}{/work/axosim/subspace-distance.jpg}
   {Distance correlations in development, held-out, and cross-split image pairs.}
   {Motion-subspace distance correlations across image splits.}
 
-The gap between development and final distance correlation is modest, but the experiment is still small: the final score contains twelve photographs and 144 trials. The image-bootstrap interval for accuracy is 0.1736 to 0.3125.
+The gap between development and final distance correlation is modest, but the experiment is still small: the final score contains twelve photographs and 144 trials. The image-bootstrap interval for accuracy is 0.1181 to 0.3125.
 
-These results support a flat-structure-plus-deviations picture. A compact direction coordinate explains a large part of the anatomically summarized voltage, while the raw retinal state retains additional image-specific curvature.
+These results support a weak flat-structure-plus-deviations picture. A compact subspace retains most of the anatomically summarized voltage and orders direction above chance on new photographs, but its distances track motion angle only weakly, while the raw retinal state retains additional image-specific curvature.
 
 \publicationfigure[0.62\linewidth]
   {figures/subspace-umap.png}{/work/axosim/subspace-umap.png}
@@ -221,27 +218,18 @@ Taken together, these figures separate two scales of the response. Retinotopic v
 
 \section{Testing the oscillatory attractor}
 
-% AUTHOR DECISION (AxoSim medium, 2026-11-29): this paragraph's oscillation claim no longer holds and is left unchanged.
-% Medium film run (natural_film_v4_medium.json): median approach ratio 4.46 (per still 6.03, 4.46, 2.55; v1 2.52);
-% dominant frequencies 0.67/0.67, 0.67/2.00, 0.67/1.33 Hz (v1 3.33, 3.33, 62.67 Hz; the 62.67 Hz and 3.33 Hz modes are gone);
-% frequency drift 0, 1.33, 0.67 Hz (gate <= 0.5 Hz); amplitude ratios 0.241, 0.335, 0.605 (v1 0.984-1.106; gate 0.75-1.35);
-% held-still dynamics gate fails (v1 passed). Temporal-block classification 0.734 (v1 0.702; gate 0.75 fails in both), gray control 0.049.
-% The film video itself has not been re-rendered for the medium model.
-The film at the top provides a temporal view of the same idea. It shows the slowly rotating state space of the interactive demo: each pale point is one complete 2,884-neuron population state from a database image or a preset clip, and the film's own states, one every 16~ms, are placed among their nearest neighbours. The line and its glowing red head follow one continuous AxoSim response across three 40-second clips, showing a first-person drone flight along a forest road, a walk down a graffiti-covered lane and koi turning just beneath the water surface, followed by three public-domain ISS photographs, each held for five seconds \cite{nasaiss}. Across the three transitions into the held photographs, the median distance to the photograph's late recurrent orbit falls by a factor of 2.52. The dominant frequency stays the same between consecutive 1.5-second windows in all three held intervals, at 3.33~Hz for two photographs and 62.67~Hz for the third. Oscillation amplitudes range from $0.984\times$ to $1.106\times$. The population descends towards a point in activation space, then oscillates stably around it at the very end. This connects to observed limit-cycle attractors from work on recurrent neural population dynamics, such as those reviewed by Miller, alongside stimulus-linked 20--30 Hz central-brain oscillations and coherent oscillations of membrane potential recorded across neuron pairs in \textit{Drosophila} \cite{miller2016,grabowska2020,franco2025}.
+The film at the top provides a temporal view of the same idea. It shows the slowly rotating state space of the interactive demo: each pale point is one complete 2,884-neuron population state from a database image or a preset clip, and the film's own states, one every 16~ms, are placed among their nearest neighbours. The line and its glowing red head follow one continuous AxoSim response across three 40-second clips, showing a first-person drone flight along a forest road, a walk down a graffiti-covered lane and koi turning just beneath the water surface, followed by three public-domain ISS photographs, each held for five seconds \cite{nasaiss}. Across the three transitions into the held photographs, the median distance to the photograph's late recurrent orbit falls by a factor of 4.14. The dominant frequency stays the same between consecutive 1.5-second windows in all three held intervals, at 28.00, 29.33 and 27.33~Hz. Oscillation amplitudes range from $0.991\times$ to $1.071\times$. The population descends towards a point in activation space, then oscillates stably around it at the very end. This connects to observed limit-cycle attractors from work on recurrent neural population dynamics, such as those reviewed by Miller, alongside stimulus-linked 20--30 Hz central-brain oscillations and coherent oscillations of membrane potential recorded across neuron pairs in \textit{Drosophila} \cite{miller2016,grabowska2020,franco2025}.
 
-To test whether this phenomenon is replicated precisely rather than just conceptually, we hold six images constant for four seconds and then displace every free recurrent-state variable with Gaussian noise scaled to either $0.10$ or $0.25$ times its state component's standard deviation around the orbit. The state comprises 128 GRU state values, 128 synaptic filter traces and one propagated activity value for each of 39,901 recurrent cells. We exclude the 5,768 retinal-input cells because their propagated activity is externally clamped before every graph update, so their hidden states cannot affect the recurrent dynamics. At 20-millisecond intervals, we measure the minimum standardized RMS distance from the perturbed state to any phase of the pre-perturbation orbit and subtract the distance of a matched unperturbed continuation.
+To test whether this phenomenon is replicated precisely rather than just conceptually, we hold six images constant for four seconds and then displace every free recurrent-state variable with Gaussian noise scaled to either $0.10$ or $0.25$ times its state component's standard deviation around the orbit. The state comprises 32 GRU state values, 64 synaptic filter traces and one propagated activity value for each of 39,901 recurrent cells. We exclude the 5,768 retinal-input cells because their propagated activity is externally clamped before every graph update, so their hidden states cannot affect the recurrent dynamics. At 20-millisecond intervals, we measure the minimum standardized RMS distance from the perturbed state to any phase of the pre-perturbation orbit and subtract the distance of a matched unperturbed continuation.
 
-% AUTHOR DECISION (AxoSim medium): both gates pass, but at 0.25 sigma the median late excess is 0.0238 (interval 0.0079-0.0312),
-% not the matched-control floor, and no trial fails, so the failure sentence below is obsolete. Matched-control distances are
-% 0.14-0.17 (v1 0.03-0.14). With the film's held-still oscillation decaying, attraction is shown but a periodic orbit is not.
-Both preregistered perturbation amplitudes pass the return gate. At $0.10\sigma$, the median late excess reaches the matched-control floor, with a 95\% scene-cluster bootstrap upper bound of 0.0173, and 30 of 30 trials return for at least 500 milliseconds by 2.5 seconds. At $0.25\sigma$, the median also reaches the matched-control floor, the bootstrap upper bound is 0.0312, and 30 of 30 trials meet the same sustained-return criterion. The four failures occur on one city trial at the lower amplitude and on two apple trials as well as one Voyager Earth trial at the higher amplitude.
+Both preregistered perturbation amplitudes pass the return gate. At $0.10\sigma$, the median late excess reaches the matched-control floor, with a 95\% scene-cluster bootstrap upper bound of 0.0310, and all 30 trials return for at least 500 milliseconds by 2.5 seconds. At $0.25\sigma$, the median also reaches the matched-control floor, the bootstrap upper bound is 0.0160, and all 30 trials meet the same sustained-return criterion.
 
 \publicationfigure[\linewidth]
   {figures/limit-cycle-return.png}{/work/axosim/limit-cycle-return.png}
   {Full-state distance to the unperturbed orbit after two perturbation amplitudes, with late return ratios for six constant images.}
   {Full-state perturbations return toward the unperturbed orbit.}
 
-The phase test is measured on the full 10,254,557-dimensional free recurrent state. Together with contraction at both perturbation amplitudes, this establishes evidence for input-dependent limit cycles across the six tested images.
+The phase test is measured on the full 3,870,397-dimensional free recurrent state. Together with contraction at both perturbation amplitudes, this establishes evidence for input-dependent limit cycles across the six tested images.
 
 \section{Discussion}
 
@@ -251,7 +239,7 @@ Although preliminary, the results add evidence to three useful observations abou
 
 \begin{itemize}
 \tightlist
-\item A simple coordinate transformation can expose stimulus distance tracking in the analyzed fly circuit, while retaining the bulk of the variance.
+\item A simple coordinate transformation can expose weak but generalizing stimulus distance tracking in the analyzed fly circuit, while retaining the bulk of the variance.
 \item After motion direction is isolated in this compact subspace, the remaining variation reflects image-specific texture and low-level visual statistics.
 \item Full-state perturbation-and-return tests establish evidence for input-dependent limit cycles across six images, replicating observed stable oscillatory population dynamics with AxoSim models trained on mammalian layer-5 pyramidal neurons.
 \end{itemize}

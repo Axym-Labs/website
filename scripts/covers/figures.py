@@ -435,8 +435,8 @@ FLY_SPACE = "umap2d"
 def axobench_private_test_card(fig):
     """Mean F1 per neuron on the AxoBench private test set: one line per model
     through the twelve training neurons, sorted by AxoSim medium's score, then
-    the three held-out neurons. AxoSim medium (violet) and small (light violet)
-    above the TCN, the per-cell Branch-ELM and the DBNN (greys); the TCN has no
+    the three held-out neurons, in the leaderboard's model colours (AxoSim in
+    the brand purples, the baselines in Okabe-Ito hues); the TCN has no
     held-out values."""
     d = load("axobench-private-test")
     f1 = d["mean_f1"]
@@ -445,8 +445,8 @@ def axobench_private_test_card(fig):
     order = train + d["heldout"]
     x = {c: i + (0.8 if c in d["heldout"] else 0.0) for i, c in enumerate(order)}
     ax = _card_axes(fig)
-    style = {"DBNN": (GREY_LIGHT, 2.2), "TCN, cell identity": (GREY, 2.2), "Branch-ELM, per cell": (_mix(GREY, INK, 0.45), 2.2),
-             "AxoSim small": (BRAND_LIGHT, 3.0), "AxoSim medium": (BRAND, 3.4)}
+    style = {"DBNN": ("#009E73", 2.4), "TCN, cell identity": ("#0072B2", 2.4), "Branch-ELM, per cell": ("#E69F00", 2.4),
+             "AxoSim small": ("#9E9AC8", 3.0), "AxoSim medium": ("#6950A3", 3.2), "AxoSim high-fidelity": (BRAND, 3.4)}
     for group, (col, lw) in style.items():
         values = f1.get(group, {})
         for part in (train, d["heldout"]):

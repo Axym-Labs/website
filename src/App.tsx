@@ -15,6 +15,7 @@ import Legal from "./pages/Legal";
 
 const ConnectomeDemo = lazy(() => import("./pages/ConnectomeDemo"));
 const KpsaDemo = lazy(() => import("./pages/KpsaDemo"));
+const AxobenchLeaderboard = lazy(() => import("./pages/AxobenchLeaderboard"));
 
 const queryClient = new QueryClient();
 
@@ -51,6 +52,14 @@ const App = () => (
             element={
               <Suspense fallback={<div className="min-h-screen bg-canvas" />}>
                 <KpsaDemo />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/work/axobench-private-test/"
+            element={
+              <Suspense fallback={<div className="min-h-screen bg-canvas" />}>
+                <AxobenchLeaderboard />
               </Suspense>
             }
           />

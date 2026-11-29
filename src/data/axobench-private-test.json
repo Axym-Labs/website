@@ -1,0 +1,448 @@
+{
+ "updated": "2026-11-29",
+ "test_set": {
+  "traces": 1875,
+  "cells": 15,
+  "seen_cells": 12,
+  "heldout_cells": 3,
+  "traces_per_cell": 125,
+  "trace_ms": 6000,
+  "channels": 1278
+ },
+ "reference": {
+  "name": "Per-trace mean",
+  "color": "#A3A3A3",
+  "training": {
+   "event_error_mv": 15.8362,
+   "subthreshold_error_mv": 2.0958
+  },
+  "heldout": {
+   "event_error_mv": 15.3423,
+   "subthreshold_error_mv": 1.6755
+  }
+ },
+ "population_runtime": {
+  "model": "axosim-small",
+  "neurons": 1048576,
+  "contacts": 500,
+  "neuron_ms_per_s": 1080000000.0
+ },
+ "models": [
+  {
+   "id": "axosim-medium",
+   "name": "AxoSim medium",
+   "source": "Axym Labs",
+   "url": "https://axym.org/work/axosim/",
+   "color": "#6950A3",
+   "family": "axosim",
+   "data": "AxoBench training traces (8,000 per cell) and 16,000 more simulated traces per Allen cell",
+   "training": {
+    "mean_f1": {
+     "value": 0.5915,
+     "ci": [
+      0.5831,
+      0.5993
+     ]
+    },
+    "event_error_mv": {
+     "value": 10.7262,
+     "ci": [
+      10.5913,
+      10.8513
+     ]
+    },
+    "subthreshold_error_mv": {
+     "value": 0.913,
+     "ci": [
+      0.8965,
+      0.9298
+     ]
+    },
+    "event_skill": {
+     "value": 0.3166,
+     "ci": [
+      0.3111,
+      0.3224
+     ]
+    },
+    "subthreshold_skill": {
+     "value": 0.5676,
+     "ci": [
+      0.5591,
+      0.576
+     ]
+    }
+   },
+   "heldout": {
+    "mean_f1": {
+     "value": 0.2397,
+     "ci": [
+      0.2267,
+      0.2519
+     ]
+    },
+    "event_error_mv": {
+     "value": 14.1459,
+     "ci": [
+      13.9122,
+      14.352
+     ]
+    },
+    "subthreshold_error_mv": {
+     "value": 3.1899,
+     "ci": [
+      3.1497,
+      3.2293
+     ]
+    },
+    "event_skill": {
+     "value": 0.0776,
+     "ci": [
+      0.0721,
+      0.084
+     ]
+    },
+    "subthreshold_skill": {
+     "value": -0.9136,
+     "ci": [
+      -0.9558,
+      -0.8757
+     ]
+    }
+   },
+   "efficiency": {
+    "parameters": 525058,
+    "macs_per_ms": 181504,
+    "memory_mib": 32.5,
+    "throughput": 28730000.0,
+    "batch": 256
+   }
+  },
+  {
+   "id": "axosim-small",
+   "name": "AxoSim small",
+   "source": "Axym Labs",
+   "url": "https://axym.org/work/axosim/",
+   "color": "#9E9AC8",
+   "family": "axosim",
+   "data": "AxoBench training traces (8,000 per cell) and 16,000 more simulated traces per Allen cell",
+   "training": {
+    "mean_f1": {
+     "value": 0.476,
+     "ci": [
+      0.4672,
+      0.484
+     ]
+    },
+    "event_error_mv": {
+     "value": 11.8968,
+     "ci": [
+      11.7719,
+      12.0137
+     ]
+    },
+    "subthreshold_error_mv": {
+     "value": 1.0832,
+     "ci": [
+      1.0678,
+      1.0986
+     ]
+    },
+    "event_skill": {
+     "value": 0.2413,
+     "ci": [
+      0.2375,
+      0.2452
+     ]
+    },
+    "subthreshold_skill": {
+     "value": 0.4852,
+     "ci": [
+      0.479,
+      0.4919
+     ]
+    }
+   },
+   "heldout": {
+    "mean_f1": {
+     "value": 0.2451,
+     "ci": [
+      0.232,
+      0.2568
+     ]
+    },
+    "event_error_mv": {
+     "value": 13.7555,
+     "ci": [
+      13.5302,
+      13.9416
+     ]
+    },
+    "subthreshold_error_mv": {
+     "value": 2.6898,
+     "ci": [
+      2.6576,
+      2.7213
+     ]
+    },
+    "event_skill": {
+     "value": 0.1053,
+     "ci": [
+      0.1008,
+      0.1101
+     ]
+    },
+    "subthreshold_skill": {
+     "value": -0.5815,
+     "ci": [
+      -0.6041,
+      -0.5612
+     ]
+    }
+   },
+   "efficiency": {
+    "parameters": 34466,
+    "macs_per_ms": 10112,
+    "memory_mib": 7.2,
+    "throughput": 123573000.0,
+    "batch": 1024
+   }
+  },
+  {
+   "id": "tcn",
+   "name": "TCN",
+   "source": "Beniaguev et al. 2021",
+   "url": "https://doi.org/10.1016/j.neuron.2021.07.002",
+   "color": "#0072B2",
+   "family": "baseline",
+   "note": "with cell identity; AxoBench paper checkpoints, 3 seeds",
+   "data": "AxoBench training traces, 2,000 per cell",
+   "training": {
+    "mean_f1": {
+     "value": 0.3159,
+     "ci": [
+      0.3099,
+      0.3211
+     ]
+    },
+    "event_error_mv": {
+     "value": 13.264,
+     "ci": [
+      13.1426,
+      13.3775
+     ]
+    },
+    "subthreshold_error_mv": {
+     "value": 1.1942,
+     "ci": [
+      1.1789,
+      1.2095
+     ]
+    },
+    "event_skill": {
+     "value": 0.1557,
+     "ci": [
+      0.1534,
+      0.1582
+     ]
+    },
+    "subthreshold_skill": {
+     "value": 0.4267,
+     "ci": [
+      0.4212,
+      0.4323
+     ]
+    }
+   },
+   "efficiency": {
+    "parameters": 9276410,
+    "macs_per_ms": 9275392,
+    "memory_mib": 124.9,
+    "throughput": 4627000.0,
+    "batch": 64
+   }
+  },
+  {
+   "id": "branch-elm",
+   "name": "Branch-ELM",
+   "source": "Spieler et al. 2024",
+   "url": "https://arxiv.org/abs/2306.16922",
+   "color": "#E69F00",
+   "family": "baseline",
+   "note": "one model per cell; AxoBench paper checkpoints, 3 seeds",
+   "data": "AxoBench training traces, 2,000 per cell",
+   "training": {
+    "mean_f1": {
+     "value": 0.3117,
+     "ci": [
+      0.3053,
+      0.3171
+     ]
+    },
+    "event_error_mv": {
+     "value": 13.3113,
+     "ci": [
+      13.1857,
+      13.4252
+     ]
+    },
+    "subthreshold_error_mv": {
+     "value": 1.1214,
+     "ci": [
+      1.1093,
+      1.1338
+     ]
+    },
+    "event_skill": {
+     "value": 0.1521,
+     "ci": [
+      0.1499,
+      0.1546
+     ]
+    },
+    "subthreshold_skill": {
+     "value": 0.4721,
+     "ci": [
+      0.4683,
+      0.476
+     ]
+    }
+   },
+   "heldout": {
+    "mean_f1": {
+     "value": 0.1781,
+     "ci": [
+      0.1695,
+      0.1852
+     ]
+    },
+    "event_error_mv": {
+     "value": 14.0697,
+     "ci": [
+      13.8431,
+      14.2565
+     ]
+    },
+    "subthreshold_error_mv": {
+     "value": 3.9508,
+     "ci": [
+      3.9162,
+      3.9851
+     ]
+    },
+    "event_skill": {
+     "value": 0.0853,
+     "ci": [
+      0.0808,
+      0.0901
+     ]
+    },
+    "subthreshold_skill": {
+     "value": -1.3669,
+     "ci": [
+      -1.4167,
+      -1.3227
+     ]
+    }
+   },
+   "efficiency": {
+    "parameters": 10952,
+    "macs_per_ms": 15420,
+    "memory_mib": 235.3,
+    "throughput": 129000.0,
+    "batch": 32
+   }
+  },
+  {
+   "id": "dbnn",
+   "name": "DBNN",
+   "source": "Ma et al. 2023",
+   "url": "https://arxiv.org/abs/2305.12471",
+   "color": "#009E73",
+   "family": "baseline",
+   "note": "no cell input",
+   "data": "AxoBench training traces, 8,000 per cell",
+   "training": {
+    "mean_f1": {
+     "value": 0.2051,
+     "ci": [
+      0.1978,
+      0.2109
+     ]
+    },
+    "event_error_mv": {
+     "value": 14.8763,
+     "ci": [
+      14.7427,
+      15.0003
+     ]
+    },
+    "subthreshold_error_mv": {
+     "value": 2.7015,
+     "ci": [
+      2.6875,
+      2.715
+     ]
+    },
+    "event_skill": {
+     "value": 0.0575,
+     "ci": [
+      0.055,
+      0.0602
+     ]
+    },
+    "subthreshold_skill": {
+     "value": -0.4918,
+     "ci": [
+      -0.5119,
+      -0.4721
+     ]
+    }
+   },
+   "heldout": {
+    "mean_f1": {
+     "value": 0.1949,
+     "ci": [
+      0.183,
+      0.2051
+     ]
+    },
+    "event_error_mv": {
+     "value": 13.6696,
+     "ci": [
+      13.4375,
+      13.8569
+     ]
+    },
+    "subthreshold_error_mv": {
+     "value": 3.2659,
+     "ci": [
+      3.2244,
+      3.3072
+     ]
+    },
+    "event_skill": {
+     "value": 0.1126,
+     "ci": [
+      0.1082,
+      0.1176
+     ]
+    },
+    "subthreshold_skill": {
+     "value": -0.9457,
+     "ci": [
+      -0.9871,
+      -0.9073
+     ]
+    }
+   },
+   "efficiency": {
+    "parameters": 1637122,
+    "macs_per_ms": 2144487,
+    "memory_mib": 90.2,
+    "throughput": 1086000.0,
+    "batch": 64
+   }
+  }
+ ]
+}

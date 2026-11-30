@@ -16,7 +16,7 @@ content_format: html
 <div class="latex-publication">
 <header class='publication-head'> <div class='publication-title-block'><h1 class='publication-title'>Finding Visual Dynamics in a Simulated Fly Brain</h1><p class='publication-authors'>Davide Wiest</p><p class='publication-affiliations'>Axym
 Labs</p></div></header>
-   <figure class='publication-figure'><video class='publication-video' controls='' muted='' playsinline='' poster='/work/axosim/axosim-neural-landscape-poster.png?v=small-20261129' preload='metadata'><source src='/work/axosim/axosim-neural-landscape.mp4?v=small-20261129' type='video/mp4'></source>Your browser does not support embedded video.</video><figcaption>Neural-state trajectory under three video clips and three held ISS photographs.</figcaption></figure>
+   <figure class='publication-figure'><video class='publication-video' controls='' muted='' playsinline='' poster='/work/axosim/axosim-neural-landscape-poster.png?v=space-small-20261130' preload='metadata'><source src='/work/axosim/axosim-neural-landscape.mp4?v=space-small-20261130' type='video/mp4'></source>Your browser does not support embedded video.</video><figcaption>Neural-state trajectory under three video clips and three held ISS photographs.</figcaption></figure>
 <!-- l. 36 --><p class='indent'>   This research update is part of the <a href='https://axo.axym.org'>AxoSim line of work</a> on learned neuron
 models. You can run the simulated circuit yourself in the <a href='https://axym.org/work/axosim-connectome-demo/'>interactive connectome
 demo</a>.
@@ -298,18 +298,18 @@ shared across them.
    
 </p>
    <h2 class='sectionHead' id='testing-the-oscillatory-attractor'>  <a id='x1-8000'></a>Testing the oscillatory attractor</h2>
-<!-- l. 208 --><p class='noindent'>The film at the top provides a temporal view of the same idea. It shows a slowly
-rotating three-dimensional embedding of the film’s own population states: each
-pale point is one complete 2,884-neuron state, and the film’s states, one every
-16 ms, are placed among their nearest neighbours. The line and its glowing red
-head follow one continuous AxoSim response across three 40-second clips,
-showing a first-person drone flight along a forest road, a walk down
-a graffiti-covered lane and koi turning just beneath the water surface,
-followed by three public-domain ISS photographs, each held for five
+<!-- l. 208 --><p class='noindent'>The film at the top provides a temporal view of the same idea. It shows the
+slowly rotating state space of the interactive demo: each pale point is one
+complete 2,884-neuron population state from a database image or a preset clip,
+and the film’s own states, one every 16 ms, are placed among their nearest
+neighbours. The line and its glowing red head follow one continuous AxoSim
+response across three 40-second clips, showing a first-person drone flight along a
+forest road, a walk down a graffiti-covered lane and koi turning just beneath the
+water surface, followed by three public-domain ISS photographs, each held for
                                                                      
 
                                                                      
-seconds <span class='cite'>[<a href='#Xnasaiss'>10</a>]</span>. Across the three transitions into the held photographs, the
+five seconds <span class='cite'>[<a href='#Xnasaiss'>10</a>]</span>. Across the three transitions into the held photographs, the
 median distance to the photograph’s late recurrent orbit falls by a factor
 of 4.14. The dominant frequency stays the same between consecutive
 1.5-second windows in all three held intervals, at 28.00, 29.33 and 27.33 Hz.

@@ -26,7 +26,7 @@ COST = RESULTS.parent / "cost-free-gpu"
 MODELS = [
     dict(group="AxoSim Large", id="axosim-large", name="AxoSim Large", cost="axosim_large",
          source="Axym Labs", url="https://axym.org/work/axosim/", color="#3F007D", family="axosim",
-         data="8,000 public training traces per cell, plus 16,000 simulated ones per Allen cell"),
+         data="8,000 public training traces per cell, plus 24,000 to 28,000 simulated ones per cell"),
     dict(group="AxoSim medium", id="axosim-medium", name="AxoSim Medium", cost="axosim_medium",
          source="Axym Labs", url="https://axym.org/work/axosim/", color="#6950A3", family="axosim",
          data="8,000 public training traces per cell, plus 16,000 simulated ones per Allen cell"),

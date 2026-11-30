@@ -41,6 +41,62 @@
  },
  "models": [
   {
+   "id": "axosim-large",
+   "name": "AxoSim Large",
+   "source": "Axym Labs",
+   "url": "https://axym.org/work/axosim/",
+   "color": "#3F007D",
+   "family": "axosim",
+   "data": "8,000 public training traces per cell, plus 24,000 to 28,000 simulated ones per cell",
+   "training": {
+    "absolute": {
+     "mean_f1": 0.6417,
+     "event_error_mv": 10.1683,
+     "subthreshold_error_mv": 0.8381
+    },
+    "skill": {
+     "mean_f1": 81.85,
+     "event_error_mv": 80.9,
+     "subthreshold_error_mv": 96.39
+    },
+    "f1_curve": [
+     0.3173,
+     0.5994,
+     0.6879,
+     0.7307,
+     0.7514,
+     0.7637
+    ]
+   },
+   "heldout": {
+    "absolute": {
+     "mean_f1": 0.2362,
+     "event_error_mv": 14.3268,
+     "subthreshold_error_mv": 2.7772
+    },
+    "skill": {
+     "mean_f1": 30.28,
+     "event_error_mv": 20.62,
+     "subthreshold_error_mv": -123.3
+    },
+    "f1_curve": [
+     0.0523,
+     0.1489,
+     0.2233,
+     0.2815,
+     0.3283,
+     0.3827
+    ]
+   },
+   "efficiency": {
+    "parameters": 1803522,
+    "macs_per_ms": 789504,
+    "memory_mib": 53.9,
+    "throughput": 8383000.0,
+    "batch": 128
+   }
+  },
+  {
    "id": "axosim-medium",
    "name": "AxoSim Medium",
    "source": "Axym Labs",
@@ -92,8 +148,8 @@
     "parameters": 525058,
     "macs_per_ms": 181504,
     "memory_mib": 32.5,
-    "throughput": 28730000.0,
-    "batch": 256
+    "throughput": 27524000.0,
+    "batch": 128
    }
   },
   {

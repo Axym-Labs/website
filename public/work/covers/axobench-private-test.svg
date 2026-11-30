@@ -113,6 +113,27 @@ L 1025.560976 468
 L 1095.804878 412.488 
 " clip-path="url(#axobench-private-test-p46128e199d)" style="fill: none; stroke: #6950a3; stroke-opacity: 0.95; stroke-width: 3.2; stroke-linecap: round"/>
    </g>
+   <g id="axobench-private-test-line2d_10">
+    <path d="M 56.195122 329.256 
+L 126.439024 355.104 
+L 196.682927 209.232 
+L 266.926829 204.336 
+L 337.170732 174.096 
+L 407.414634 189.576 
+L 477.658537 202.68 
+L 547.902439 143.28 
+L 618.146341 137.952 
+L 688.390244 117.576 
+L 758.634146 138.312 
+L 828.878049 30.024 
+" clip-path="url(#axobench-private-test-p46128e199d)" style="fill: none; stroke: #3f007d; stroke-opacity: 0.95; stroke-width: 3.4; stroke-linecap: round"/>
+   </g>
+   <g id="axobench-private-test-line2d_11">
+    <path d="M 955.317073 550.872 
+L 1025.560976 467.28 
+L 1095.804878 415.656 
+" clip-path="url(#axobench-private-test-p46128e199d)" style="fill: none; stroke: #3f007d; stroke-opacity: 0.95; stroke-width: 3.4; stroke-linecap: round"/>
+   </g>
    <g id="axobench-private-test-PathCollection_1">
     <defs>
      <path id="axobench-private-test-m2fba9175f1" d="M 0 2.898275 
@@ -284,6 +305,42 @@ z
      <use xlink:href="#axobench-private-test-ma4fa409dca" x="955.317073" y="545.688" style="fill: #6950a3"/>
      <use xlink:href="#axobench-private-test-ma4fa409dca" x="1025.560976" y="468" style="fill: #6950a3"/>
      <use xlink:href="#axobench-private-test-ma4fa409dca" x="1095.804878" y="412.488" style="fill: #6950a3"/>
+    </g>
+   </g>
+   <g id="axobench-private-test-PathCollection_10">
+    <defs>
+     <path id="axobench-private-test-m885ef1d30c" d="M 0 3.449638 
+C 0.914855 3.449638 1.792362 3.086162 2.439262 2.439262 
+C 3.086162 1.792362 3.449638 0.914855 3.449638 0 
+C 3.449638 -0.914855 3.086162 -1.792362 2.439262 -2.439262 
+C 1.792362 -3.086162 0.914855 -3.449638 0 -3.449638 
+C -0.914855 -3.449638 -1.792362 -3.086162 -2.439262 -2.439262 
+C -3.086162 -1.792362 -3.449638 -0.914855 -3.449638 0 
+C -3.449638 0.914855 -3.086162 1.792362 -2.439262 2.439262 
+C -1.792362 3.086162 -0.914855 3.449638 0 3.449638 
+z
+"/>
+    </defs>
+    <g clip-path="url(#axobench-private-test-p46128e199d)">
+     <use xlink:href="#axobench-private-test-m885ef1d30c" x="56.195122" y="329.256" style="fill: #3f007d"/>
+     <use xlink:href="#axobench-private-test-m885ef1d30c" x="126.439024" y="355.104" style="fill: #3f007d"/>
+     <use xlink:href="#axobench-private-test-m885ef1d30c" x="196.682927" y="209.232" style="fill: #3f007d"/>
+     <use xlink:href="#axobench-private-test-m885ef1d30c" x="266.926829" y="204.336" style="fill: #3f007d"/>
+     <use xlink:href="#axobench-private-test-m885ef1d30c" x="337.170732" y="174.096" style="fill: #3f007d"/>
+     <use xlink:href="#axobench-private-test-m885ef1d30c" x="407.414634" y="189.576" style="fill: #3f007d"/>
+     <use xlink:href="#axobench-private-test-m885ef1d30c" x="477.658537" y="202.68" style="fill: #3f007d"/>
+     <use xlink:href="#axobench-private-test-m885ef1d30c" x="547.902439" y="143.28" style="fill: #3f007d"/>
+     <use xlink:href="#axobench-private-test-m885ef1d30c" x="618.146341" y="137.952" style="fill: #3f007d"/>
+     <use xlink:href="#axobench-private-test-m885ef1d30c" x="688.390244" y="117.576" style="fill: #3f007d"/>
+     <use xlink:href="#axobench-private-test-m885ef1d30c" x="758.634146" y="138.312" style="fill: #3f007d"/>
+     <use xlink:href="#axobench-private-test-m885ef1d30c" x="828.878049" y="30.024" style="fill: #3f007d"/>
+    </g>
+   </g>
+   <g id="axobench-private-test-PathCollection_11">
+    <g clip-path="url(#axobench-private-test-p46128e199d)">
+     <use xlink:href="#axobench-private-test-m885ef1d30c" x="955.317073" y="550.872" style="fill: #3f007d"/>
+     <use xlink:href="#axobench-private-test-m885ef1d30c" x="1025.560976" y="467.28" style="fill: #3f007d"/>
+     <use xlink:href="#axobench-private-test-m885ef1d30c" x="1095.804878" y="415.656" style="fill: #3f007d"/>
     </g>
    </g>
   </g>

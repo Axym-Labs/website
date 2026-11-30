@@ -89,6 +89,23 @@ const latexHtmlFiles = import.meta.glob('../generated/work/*.html', {
  */
 export const workIndex: WorkItem[] = workIndexItems;
 
+const pageCache = new Map<string, WorkItem>();
+
+/** One work item with its page content, loading only that page (its file is named after its slug). Cached, so
+ * a page loaded before the first render (preloadRoute) renders at once. */
+export async function loadWorkItem(slug: string): Promise<WorkItem | undefined> {
+  const cached = pageCache.get(slug);
+  if (cached) return cached;
+  const entry = Object.entries({ ...markdownFiles, ...latexHtmlFiles })
+    .find(([file]) => file.endsWith(`/${slug}.md`) || file.endsWith(`/${slug}.html`));
+  const parsed = entry ? parseWorkItem((await entry[1]()) as string) : undefined;
+  const item = parsed?.slug === slug ? parsed : (await getWorkItems()).find((work) => work.slug === slug);
+  if (item) pageCache.set(slug, item);
+  return item;
+}
+
+export const cachedWorkItem = (slug: string | undefined) => (slug ? pageCache.get(slug) : undefined);
+
 export async function getWorkItems(): Promise<WorkItem[]> {
   const entries = Object.entries({ ...markdownFiles, ...latexHtmlFiles });
 

@@ -43,13 +43,19 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Verify canonical indexing routes
-        run: node tests/indexing-routes.mjs
-
       - name: Copy index to 404 for SPA routing
-        # ensures client-side routing works on GitHub Pages
+        # ensures client-side routing works on GitHub Pages; stays an empty shell (copied before prerendering)
         run: |
           cp dist/index.html dist/404.html
+
+      - name: Prerender pages
+        # every sitemap route's HTML carries its rendered text, for agents, crawlers and readers without JavaScript
+        run: |
+          npx playwright install --with-deps chromium
+          npm run prerender
+
+      - name: Verify canonical indexing routes
+        run: node tests/indexing-routes.mjs
 
       - name: Deploy to gh-pages
         uses: peaceiris/actions-gh-pages@v4

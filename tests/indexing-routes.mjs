@@ -68,6 +68,18 @@ for (const [from, to] of Object.entries(redirects)) {
   assert.ok(!sitemapUrls.includes(`${origin}${from}`), `${from} must not be in the sitemap`);
 }
 
+// Prerendered pages (scripts/prerender.mjs) carry their text in the HTML: in #root, or for interactive demos in a
+// <noscript> block, while 404.html stays an empty shell.
+for (const route of routes) {
+  const html = fs.readFileSync(route === "/" ? path.join(dist, "index.html") : path.join(dist, route.slice(1), "index.html"), "utf8");
+  const text = (html.match(/<div id="root">([\s\S]*?)<\/div>\s*<\/body>/)?.[1] ?? "") + (html.match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1] ?? "");
+  const words = text.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+  assert.ok(words > 50, `${route} must be prerendered (found ${words} words in its HTML)`);
+}
+if (fs.existsSync(path.join(dist, "404.html"))) {
+  assert.match(fs.readFileSync(path.join(dist, "404.html"), "utf8"), /<div id="root"><\/div>/, "404.html must stay an empty shell");
+}
+
 const workApi = JSON.parse(fs.readFileSync(path.join(dist, "api", "work.json"), "utf8"));
 assert.ok(workApi.items.length > 0, "api/work.json must list the work items");
 for (const item of workApi.items) {

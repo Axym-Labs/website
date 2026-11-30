@@ -1,6 +1,6 @@
 import { Link, Navigate, useParams } from "react-router-dom";
 import { useEffect, useMemo, useState } from "react";
-import { formatDate, getWorkItems, isUpdate } from "@/data/work-items";
+import { cachedWorkItem, formatDate, isUpdate, loadWorkItem } from "@/data/work-items";
 import type { WorkItem } from "@/data/work-items";
 import CitationBlock from "@/components/CitationBlock";
 import Footer from "@/components/Footer";
@@ -77,17 +77,23 @@ const UpdateLayout = ({ item }: { item: WorkItem }) => {
 
 const WorkDetail = () => {
   const { slug } = useParams();
-  const [workItems, setWorkItems] = useState<WorkItem[]>([]);
-  const [loaded, setLoaded] = useState(false);
+  // The page of this slug, at once if it was loaded before the first render (preloadRoute).
+  const [page, setPage] = useState(() => ({ slug, item: cachedWorkItem(slug), loaded: cachedWorkItem(slug) !== undefined }));
 
   useEffect(() => {
-    getWorkItems().then((items) => {
-      setWorkItems(items);
-      setLoaded(true);
+    if (page.slug === slug && page.loaded) return;
+    let live = true;
+    loadWorkItem(slug ?? "").then((found) => {
+      if (live) setPage({ slug, item: found, loaded: true });
     });
-  }, []);
+    return () => {
+      live = false;
+    };
+  }, [slug, page.slug, page.loaded]);
 
-  const item = workItems.find((work) => work.slug === slug);
+  const current = page.slug === slug;
+  const item = current ? page.item : cachedWorkItem(slug);
+  const loaded = current ? page.loaded : item !== undefined;
 
   useEffect(() => {
     if (!item) return;

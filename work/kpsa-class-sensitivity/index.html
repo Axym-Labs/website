@@ -20,12 +20,226 @@
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"Organization","name":"Axym Labs","url":"https://axym.org/","email":"contact@axym.org","sameAs":["https://github.com/Axym-Labs"]}
     </script>
-    <script type="module" crossorigin src="/assets/index-BuUyknUO.js"></script>
+    <script type="module" crossorigin src="/assets/index-BVY2a-Gd.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-Czg6Uzpu.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","name":"Exploring How ImageNet Classes Relate to Vision Model Features","headline":"Exploring How ImageNet Classes Relate to Vision Model Features","description":"We measure which MLP parameter groups the training loss of a supervised and a self-supervised ViT-B/16 is sensitive to on 50,000 ImageNet images. Sensitivity becomes class-specific in the second half of both networks, it is carried increasingly by WordNet supergroups with depth, and its class geometry follows the WordNet hierarchy most closely in the middle blocks.","url":"https://axym.org/work/kpsa-class-sensitivity/","author":[{"@type":"Person","name":"Davide Wiest"}],"publisher":{"@type":"Organization","name":"Axym Labs","url":"https://axym.org"},"datePublished":"2026-11-17T00:00:00.000Z"}</script>
   </head>
 
   <body>
-    <div id="root"></div>
+    <div id="root"><div role="region" aria-label="Notifications (F8)" tabindex="-1" style="pointer-events: none;"><ol tabindex="-1" class="fixed top-0 z-[100] flex max-h-screen w-full flex-col-reverse p-4 sm:bottom-0 sm:right-0 sm:top-auto sm:flex-col md:max-w-[420px]"></ol></div><section aria-label="Notifications alt+T" tabindex="-1" aria-live="polite" aria-relevant="additions text" aria-atomic="false"></section><div class="min-h-screen bg-background"><nav class="fixed inset-x-0 top-0 z-50 border-b border-foreground/[0.08] bg-white/90 px-5 backdrop-blur-md sm:px-6 lg:px-8"><div class="mx-auto flex h-[var(--nav-h)] max-w-site items-center justify-between"><a aria-label="Axym Labs home" class="inline-flex shrink-0 items-baseline text-[1.05rem] font-semibold tracking-[-0.02em] text-foreground transition-colors hover:text-primary focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary" href="/">Axym<span class="hidden sm:inline">&nbsp;Labs</span></a><div class="flex items-center gap-4 sm:gap-7"><a class="text-[0.9rem] transition-colors hover:text-primary text-foreground/70" href="/work/">Work</a><a class="text-[0.9rem] transition-colors hover:text-primary text-primary" aria-current="page" href="/#updates">Updates</a><a class="text-[0.9rem] transition-colors hover:text-primary text-foreground/70" href="/about/">About</a><a class="text-[0.9rem] transition-colors hover:text-primary text-foreground/70" href="/contact/">Contact</a><a href="https://axo.axym.org" target="_blank" rel="noopener noreferrer" class="hidden items-center gap-0.5 text-[0.9rem] text-foreground/70 transition-colors hover:text-primary md:inline-flex">AxoSim<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right h-3.5 w-3.5" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div></div></nav><main class="pt-[var(--nav-h)]"><article class="publication-canvas update-page w-full px-5 pb-24 pt-14 sm:px-8 sm:pt-20 md:px-12"><div class="mx-auto grid w-full max-w-[66rem] gap-12 lg:grid-cols-[12.5rem_minmax(0,44rem)] lg:gap-16"><aside class="hidden lg:block"><div class="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto pb-8"><nav aria-label="Contents" class="text-[0.84rem] leading-snug"><p class="mb-3 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Contents</p><ol class="space-y-0.5 border-l border-foreground/10"><li><a href="#setup" aria-current="location" class="-ml-px block border-l py-1 transition-colors pl-3 border-primary text-primary">Setup</a></li><li><a href="#how-stable-are-sensitivities-across-instances-of-a-class" class="-ml-px block border-l py-1 transition-colors pl-3 border-transparent text-muted-foreground hover:text-foreground">How stable are sensitivities across instances of a class?</a></li><li><a href="#how-selective-are-parameter-groups-for-classes-and-their-supergroups" class="-ml-px block border-l py-1 transition-colors pl-3 border-transparent text-muted-foreground hover:text-foreground">How selective are parameter groups for classes and their supergroups?</a></li><li><a href="#do-classes-differ-in-where-their-sensitivity-lies-across-depth-and-image-space" class="-ml-px block border-l py-1 transition-colors pl-3 border-transparent text-muted-foreground hover:text-foreground">Do classes differ in where their sensitivity lies across depth and image space?</a></li><li><a href="#does-the-class-geometry-of-sensitivity-follow-the-wordnet-hierarchy" class="-ml-px block border-l py-1 transition-colors pl-3 border-transparent text-muted-foreground hover:text-foreground">Does the class geometry of sensitivity follow the WordNet hierarchy?</a></li><li><a href="#how-sparse-is-the-dependence-between-parameter-groups-and-classes" class="-ml-px block border-l py-1 transition-colors pl-3 border-transparent text-muted-foreground hover:text-foreground">How sparse is the dependence between parameter groups and classes?</a></li><li><a href="#implications-for-kpsa" class="-ml-px block border-l py-1 transition-colors pl-3 border-transparent text-muted-foreground hover:text-foreground">Implications for KPSA</a></li><li><a href="#references" class="-ml-px block border-l py-1 transition-colors pl-3 border-transparent text-muted-foreground hover:text-foreground">References</a></li><li><a href="#citation" class="-ml-px block border-l py-1 transition-colors pl-3 border-transparent text-muted-foreground hover:text-foreground">Citation</a></li></ol></nav></div></aside><div class="min-w-0"><p class="mb-8 flex flex-wrap items-center gap-x-4 gap-y-1 sm:gap-x-3 text-[0.72rem] font-semibold uppercase tracking-[0.14em]"><a class="text-muted-foreground transition-colors hover:text-primary" href="/#updates">Research update</a><span aria-hidden="true" class="hidden h-px w-5 bg-foreground/20 sm:inline-block"></span><span class="text-primary">INTERPRETABILITY</span><span aria-hidden="true" class="hidden h-px w-5 bg-foreground/20 sm:inline-block"></span><time datetime="2026-11-17" class="font-medium normal-case tracking-normal text-muted-foreground">Nov 17, 2026</time></p><div><!-- Generated by publish-work/render-latex-publications.py. -->
+<div class="latex-publication">
+<header class="publication-head"> <div class="publication-title-block"><h1 class="publication-title">Exploring How ImageNet Classes Relate to Vision Model Features</h1><p class="publication-authors">Davide
+Wiest</p></div></header>
+<!-- l. 26 --><p class="noindent">A trained network does not use all of its parameters for every input. <a href="https://axym.org/work/kpsa/">Kernelized
+Parameter Sensitivity Atlases</a> (KPSA) build on this: they store where a model’s
+sensitivity lies for a set of source inputs and retrieve it for new ones <span class="cite">[<a href="#Xkpsa">1</a>]</span>. Retrieval
+works when inputs that are alike in a query space also rely on similar
+parameters. In this update we ask how this reliance is organized by the
+categories of the data, using ImageNet’s 1,000 classes and the WordNet hierarchy
+above them.
+</p><!-- l. 28 --><p class="indent">   We compare two ViT-B/16 models with identical architecture: one trained
+with labels on ImageNet-1k and one trained without labels by DINO
+self-distillation <span class="cite">[<a href="#Xsteiner2022">2</a>,&nbsp;<a href="#Xcaron2021">3</a>]</span>. Across both, sensitivity is shared by all images in the first
+blocks and becomes class-specific in the second half of the network.
+With depth, a growing share of the parameter groups’ class selectivity is
+selectivity for broad WordNet categories, and the class geometry of sensitivity
+follows the WordNet hierarchy most closely in blocks 6 and 7. A single
+image relies on an effective 6% of the parameter groups in the supervised
+model and 13% in the self-supervised one. The class-to-category structure
+connects to the <a href="https://axym.org/work/hierarchical-data-hypothesis/">hierarchical data hypothesis</a>, which states that broad
+categories capture what their subcategories share <span class="cite">[<a href="#Xhdh">4</a>]</span>. You can explore
+input-conditioned sensitivity for single images and words in the <a href="https://axym.org/work/kpsa-demo/">interactive
+KPSA demo</a>.
+   
+</p>
+   <h2 class="sectionHead" id="setup">  <a id="x1-1000"></a>Setup</h2>
+<p><a id="x1-1000doc"></a>
+<!-- l. 32 --></p><p class="noindent">For an input <span class="mathjax-inline"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="0" style="font-size: 133.1%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D465 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math></mjx-assistive-mml></mjx-container></span> with training loss <span class="mathjax-inline"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="1" style="font-size: 133.1%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c2113"></mjx-c></mjx-mi><mjx-mo class="mjx-n"><mjx-c class="mjx-c28"></mjx-c></mjx-mo><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D465 TEX-I"></mjx-c></mjx-mi><mjx-mo class="mjx-n"><mjx-c class="mjx-c29"></mjx-c></mjx-mo></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>ℓ</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></math></mjx-assistive-mml></mjx-container></span>, the sensitivity of parameter group <span class="mathjax-inline"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="2" style="font-size: 133.1%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D45A TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>m</mi></math></mjx-assistive-mml></mjx-container></span> is
+its squared gradient norm <span class="mathjax-inline"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="3" style="font-size: 133.1%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mo class="mjx-n"><mjx-c class="mjx-c2016"></mjx-c></mjx-mo><mjx-msub><mjx-mi class="mjx-n"><mjx-c class="mjx-c2207"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em;"><mjx-texatom size="s" texclass="ORD"><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D703 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em;"><mjx-mi class="mjx-i" size="s"><mjx-c class="mjx-c1D45A TEX-I"></mjx-c></mjx-mi></mjx-script></mjx-msub></mjx-texatom></mjx-script></mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c2113"></mjx-c></mjx-mi><mjx-mo class="mjx-n"><mjx-c class="mjx-c28"></mjx-c></mjx-mo><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D465 TEX-I"></mjx-c></mjx-mi><mjx-mo class="mjx-n"><mjx-c class="mjx-c29"></mjx-c></mjx-mo><mjx-msup><mjx-mo class="mjx-n"><mjx-c class="mjx-c2016"></mjx-c></mjx-mo><mjx-script style="vertical-align: 0.363em;"><mjx-mn class="mjx-n" size="s"><mjx-c class="mjx-c32"></mjx-c></mjx-mn></mjx-script></mjx-msup></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mo data-mjx-texclass="OPEN" fence="false" stretchy="false">‖</mo><msub><mi mathvariant="normal">∇</mi><mrow data-mjx-texclass="ORD"><msub><mi>θ</mi><mi>m</mi></msub></mrow></msub><mi>ℓ</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><msup><mo data-mjx-texclass="CLOSE" fence="false" stretchy="false">‖</mo><mn>2</mn></msup></math></mjx-assistive-mml></mjx-container></span>, the diagonal block of the empirical neural
+tangent kernel. Normalized over all groups, it gives the profile <span class="mathjax-inline"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="4" style="font-size: 133.1%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D460 TEX-I"></mjx-c></mjx-mi><mjx-mo class="mjx-n"><mjx-c class="mjx-c28"></mjx-c></mjx-mo><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D465 TEX-I"></mjx-c></mjx-mi><mjx-mo class="mjx-n"><mjx-c class="mjx-c29"></mjx-c></mjx-mo></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></math></mjx-assistive-mml></mjx-container></span> that
+KPSA stores, a distribution over parameter groups <span class="cite">[<a href="#Xkpsa">1</a>]</span>. The groups are the
+36,864 MLP features of the 12 transformer blocks: each couples one row
+of the first MLP projection, its bias, and the matching column of the
+second projection. A group’s gradient is a sum over tokens, so its energy
+splits exactly into per-token terms, which we place on the 14 by 14 image
+grid.
+</p><!-- l. 34 --><p class="indent">   Each model is profiled under the loss it was trained on. For the supervised
+                                                                     
+
+                                                                     
+AugReg model this is the negative log-likelihood of the labelled class; it classifies
+76.1% of the images correctly. For DINO it is the self-distillation cross-entropy
+between the frozen teacher and the student over two global and ten local crops,
+drawn with a fixed seed per image, with the student’s gradient. The
+released checkpoint does not contain the teacher’s centering vector, so
+we use the mean teacher output over 20,000 crops of training images.
+Every analysis uses 50 validation images per class, 50,000 images per
+model.
+</p><!-- l. 36 --><p class="indent">   Supergroups come from the WordNet hypernym tree: we split it from the
+root until every group holds at most 250 or at most 50 classes, which gives 35
+and 155 supergroups. We compare profiles with the Bhattacharyya coefficient <span class="mathjax-inline"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="5" style="font-size: 133.1%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-munder limits="false"><mjx-mo class="mjx-sop"><mjx-c class="mjx-c2211 TEX-S1"></mjx-c></mjx-mo><mjx-script style="vertical-align: -0.285em;"><mjx-mi class="mjx-i" size="s"><mjx-c class="mjx-c1D45A TEX-I"></mjx-c></mjx-mi></mjx-script></mjx-munder><mjx-msqrt space="2"><mjx-sqrt><mjx-surd><mjx-mo class="mjx-sop"><mjx-c class="mjx-c221A TEX-S1"></mjx-c></mjx-mo></mjx-surd><mjx-box style="padding-top: 0.107em;"><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D460 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em;"><mjx-mi class="mjx-i" size="s"><mjx-c class="mjx-c1D45A TEX-I"></mjx-c></mjx-mi></mjx-script></mjx-msub><mjx-mo class="mjx-n"><mjx-c class="mjx-c28"></mjx-c></mjx-mo><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D465 TEX-I"></mjx-c></mjx-mi><mjx-mo class="mjx-n"><mjx-c class="mjx-c29"></mjx-c></mjx-mo><mjx-mstyle><mjx-mspace style="width: 0.167em;"></mjx-mspace></mjx-mstyle><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D460 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em;"><mjx-mi class="mjx-i" size="s"><mjx-c class="mjx-c1D45A TEX-I"></mjx-c></mjx-mi></mjx-script></mjx-msub><mjx-mo class="mjx-n"><mjx-c class="mjx-c28"></mjx-c></mjx-mo><mjx-msup><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D465 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: 0.289em;"><mjx-mo class="mjx-var" size="s"><mjx-c class="mjx-c2032"></mjx-c></mjx-mo></mjx-script></mjx-msup><mjx-mo class="mjx-n"><mjx-c class="mjx-c29"></mjx-c></mjx-mo></mjx-box></mjx-sqrt></mjx-msqrt></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><munder><mo data-mjx-texclass="OP">∑</mo><mi>m</mi></munder><msqrt><msub><mi>s</mi><mi>m</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mstyle scriptlevel="0"><mspace width="0.167em"></mspace></mstyle><msub><mi>s</mi><mi>m</mi></msub><mo stretchy="false">(</mo><msup><mi>x</mi><mo data-mjx-alternate="1">′</mo></msup><mo stretchy="false">)</mo></msqrt></math></mjx-assistive-mml></mjx-container></span>,
+which is 1 for identical profiles and 0 for disjoint ones.
+   
+</p>
+   <h2 class="sectionHead" id="how-stable-are-sensitivities-across-instances-of-a-class">  <a id="x1-2000"></a>How stable are sensitivities across instances of a class?</h2>
+<p><a id="x1-2000doc"></a>
+<!-- l. 40 --></p><p class="noindent">In blocks 1 to 4, any two images have similar profiles, between 0.79 and
+0.90, and pairs from one class are at most 0.03 more similar than pairs
+from different supergroups. From block 5 on, this gap widens. In the
+supervised model, two images of the same class reach 0.57 in block 11,
+compared with 0.14 for different classes of one supergroup and 0.08
+for different supergroups. DINO separates the three kinds of pairs less
+sharply, with 0.33, 0.21 and 0.15 in block 11. Supergroup membership
+thus raises similarity in both models, even though DINO never saw a
+label.
+<a id="x1-2001r1"></a>
+</p>
+   <figure class="publication-figure"><img alt="Two line plots of profile similarity against transformer block for pairs of images of the same class, of the same supergroup, and of different supergroups" decoding="async" loading="lazy" src="/work/kpsa-class-sensitivity/fig1-stability.svg"><figcaption><span class="pplb7t-x-x-109">Figure 1. </span>Mean Bhattacharyya coefficient between the block-restricted
+profiles of two images of the same class, of different classes in one of 155
+supergroups, and of different supergroups. The band spans the 25th to 75th
+percentile of the same-class value over the 1,000 classes.</figcaption></figure>
+   
+   <h2 class="sectionHead" id="how-selective-are-parameter-groups-for-classes-and-their-supergroups">  <a id="x1-3000"></a>How selective are parameter groups for classes and their supergroups?</h2>
+<!-- l. 50 --><p class="noindent">We measure how much a parameter group’s sensitivity tells about the class of
+                                                                     
+
+                                                                     
+the image. For each group, we take the distribution of its sensitivity over the
+1,000 classes and measure, in bits, how far it is from the class frequencies: a
+group that is equally sensitive to all classes scores 0 bits, and a group sensitive to
+a single class scores about 10 bits. We average this over the groups of
+a block, weighted by their share of the total sensitivity, and subtract
+the value obtained with shuffled image labels. Selectivity stays at or
+below 0.11 bits in blocks 1 to 4 of both models and rises with depth to
+3.21 bits in block 11 of the supervised model and 1.80 bits in block 12 of
+DINO.
+</p><!-- l. 52 --><p class="indent">   To see how much of this selectivity is about broad categories, we compute the
+same quantity with the classes merged into their supergroups and divide it by
+the class value. The share is 100% when a group’s sensitivity differs only
+between supergroups and is spread evenly over the classes within each, and
+near 0 when it singles out classes within a supergroup. The 35 coarse
+supergroups account for 37% of the class selectivity in block 1 of the
+supervised model and for 58% in block 10; in DINO the share rises from
+35% to 68% in block 8. For the 155 supergroups, the share reaches 84%
+and 92%. Deeper parameter groups are therefore more selective, and
+most of their selectivity separates broad categories rather than single
+classes.
+<a id="x1-3001r2"></a>
+</p>
+   <figure class="publication-figure"><img alt="Three line plots: class information against block for both models, and the share of class information carried by supergroups against block for each model" decoding="async" loading="lazy" src="/work/kpsa-class-sensitivity/fig2-selectivity.svg"><figcaption><span class="pplb7t-x-x-109">Figure 2. </span>Left: mass-weighted information of parameter-group sensitivity
+about the class, above a shuffled-label control. Middle and right: the share of this
+information that the supergroup alone carries, for 35 and 155 supergroups,
+computed on the classes that share their supergroup with at least one other
+class.</figcaption></figure>
+   
+   <h2 class="sectionHead" id="do-classes-differ-in-where-their-sensitivity-lies-across-depth-and-image-space">  <a id="x1-4000"></a>Do classes differ in where their sensitivity lies across depth and image
+space?</h2>
+<!-- l. 62 --><p class="noindent">The supervised model places most of its sensitivity in blocks 8 to 10, with 17% of
+the total in each of blocks 9 and 10. DINO places 35% of it in block 1 and at most
+14% in any later block. Within this common shape, the class explains 14% of the
+variance of an image’s mean sensitivity depth in both models, compared with
+2% under shuffled labels. In the supervised model, the mean depth ranges from
+block 5.4 for carousel, slot and koala to block 7.9 for balloon, parachute and
+gong.
+                                                                     
+
+                                                                     
+</p><!-- l. 64 --><p class="indent">   For the image grid we take each image’s 37 most sensitive groups, 0.1% of all
+groups, and their per-patch energy. The class explains 10% of the variance of the
+vertical centre of this energy in the supervised model and 2.5% in DINO, against
+2% under shuffled labels. Table lamps and shower caps draw sensitivity from the
+upper part of the image, unicycles and sarongs from the lower part. The
+horizontal centre does not depend on the class in either model. The share of
+energy on the class token depends on the class more strongly than depth does:
+the class explains 21% of its variance in the supervised model and 20% in
+DINO.
+<a id="x1-4001r3"></a>
+</p>
+   <figure class="publication-figure"><img alt="Two heatmaps of sensitivity share per block for 1,000 classes, and a scatter plot of class-mean sensitivity centres on the image grid" decoding="async" loading="lazy" src="/work/kpsa-class-sensitivity/fig3-depth-space.svg"><figcaption><span class="pplb7t-x-x-109">Figure 3. </span>Left and middle: the share of sensitivity in each block, averaged
+over the 50 images of each class, with classes sorted by mean depth. Right: the
+class-mean centre of the per-patch energy of each image’s 37 most sensitive
+groups on the 14 by 14 patch grid. <span class="mathjax-inline"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="6" style="font-size: 129.3%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-msup><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D702 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: 0.363em;"><mjx-mn class="mjx-n" size="s"><mjx-c class="mjx-c32"></mjx-c></mjx-mn></mjx-script></mjx-msup></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>η</mi><mn>2</mn></msup></math></mjx-assistive-mml></mjx-container></span> is the share of variance explained by the
+class.</figcaption></figure>
+   
+   <h2 class="sectionHead" id="does-the-class-geometry-of-sensitivity-follow-the-wordnet-hierarchy">  <a id="x1-5000"></a>Does the class geometry of sensitivity follow the WordNet hierarchy?</h2>
+<!-- l. 74 --><p class="noindent">The depth of the deepest common WordNet ancestor of two classes measures
+how closely they are related: tabby cat and tiger cat meet in domestic cat, deep in
+the tree, while tabby cat and pickup truck meet only near the root. For each block
+we compare the 1,000 class-mean profiles with one another and correlate the
+similarity of two classes with the depth of their deepest common ancestor. The
+rank correlation rises from 0.32 in block 1 to 0.49 in block 6 of the supervised
+model, and from 0.27 to 0.51 in block 7 of DINO. Beyond the middle of the
+network it falls again, to 0.21 and 0.06 in block 12. The parameters most
+specific to single classes therefore sit later than those whose use mirrors the
+full hierarchy. The middle blocks are where the sensitivity of classes is
+organized coarse-to-fine, consistent with the hierarchical data hypothesis
+<span class="cite">[<a href="#Xhdh">4</a>]</span>.
+<a id="x1-5001r4"></a>
+</p>
+   <figure class="publication-figure"><img alt="Line plot of the Spearman correlation between class profile similarity and WordNet common-ancestor depth against block, for both models" decoding="async" loading="lazy" src="/work/kpsa-class-sensitivity/fig4-hierarchy.svg"><figcaption><span class="pplb7t-x-x-109">Figure 4. </span>Spearman correlation, over all pairs of the 1,000 classes, between
+the similarity of their class-mean profiles in one block and the depth of their
+deepest common WordNet ancestor. Dotted lines: the same correlation for
+profiles over all blocks.</figcaption></figure>
+   
+                                                                     
+
+                                                                     
+   <h2 class="sectionHead" id="how-sparse-is-the-dependence-between-parameter-groups-and-classes">  <a id="x1-6000"></a>How sparse is the dependence between parameter groups and classes?</h2>
+<!-- l. 84 --><p class="noindent">We count parameter groups by the exponential of the profile’s entropy, the
+effective number of groups. A single image depends on a median of 2,368
+of the 36,864 groups in the supervised model and on 4,823 in DINO,
+and the top 1% of groups carry a median 52% and 35% of an image’s
+sensitivity. The class mean of 50 images spreads over 5,926 and 8,212 effective
+groups, so images of one class share part of their groups and add their
+own.
+</p><!-- l. 86 --><p class="indent">   Counted the other way, a group’s sensitivity spreads over the classes
+according to its depth. Weighted by sensitivity, a group in blocks 1 to 5 serves
+more than 830 of the 1,000 classes effectively, in both models. In the supervised
+model this number drops to 27 classes in block 11; in DINO it drops to 47 in
+block 12. Dependence between parameter groups and classes is therefore dense
+in early blocks and sparse in late ones, and sparser for the supervised
+objective.
+<a id="x1-6001r5"></a>
+</p>
+   <figure class="publication-figure"><img alt="Histogram of the effective number of parameter groups per image and per class, and a line plot of the effective number of classes per group against block" decoding="async" loading="lazy" src="/work/kpsa-class-sensitivity/fig5-sparsity.svg"><figcaption><span class="pplb7t-x-x-109">Figure 5. </span>Left: the effective number of parameter groups, the exponential of
+the profile entropy, for single images and for class means. Right: the
+effective number of classes over which a group’s sensitivity is spread, as a
+sensitivity-weighted geometric mean over the groups of a block.</figcaption></figure>
+   
+   <h2 class="sectionHead" id="implications-for-kpsa">  <a id="x1-7000"></a>Implications for KPSA</h2>
+<!-- l. 96 --><p class="noindent">A sensitivity atlas retrieves profiles from source inputs that are close to a query.
+These measurements show where such retrieval has most to gain from a
+semantic query space: late blocks, where profiles differ between classes and
+between broad categories, and the block range from 6 to 8, where they follow
+the class hierarchy. In early blocks, a constant profile already describes
+most images. Code for these measurements is in <a href="https://github.com/Axym-Labs/kpsa"><span class="cmtt-10x-x-109">Axym-Labs/kpsa</span></a> under
+<span class="cmtt-10x-x-109">src/kpsa/adoption</span>.
+   
+</p>
+   <h2 class="likesectionHead" id="references">  <a id="x1-8000"></a>References</h2>
+                                                                     
+
+                                                                     
+<!-- l. 98 --><p class="noindent">
+     </p><section class="thebibliography" role="doc-bibliography"><dl><dt>
+  [1]</dt><dd><a id="Xkpsa"></a>D.                                 Wiest,                                 A.                                 H.
+     Ariq and A. M. Chowdhury. <a href="https://arxiv.org/abs/2610.12737">Kernelized Parameter Sensitivity Atlases
+     for Amortized Conditional Interpretability</a>. arXiv:2610.12737, 2026.
+     </dd><dt>
+  [2]</dt><dd><a id="Xsteiner2022"></a>A.  Steiner  et  al.  <a href="https://arxiv.org/abs/2106.10270">How  to  train  your  ViT?  Data,  Augmentation,  and
+     Regularization in Vision Transformers</a>. <span class="pplri7t-x-x-109">TMLR</span>, 2022.
+     </dd><dt>
+  [3]</dt><dd><a id="Xcaron2021"></a>M.   Caron   et   al.   <a href="https://arxiv.org/abs/2104.14294">Emerging   Properties   in   Self-Supervised   Vision
+     Transformers</a>. <span class="pplri7t-x-x-109">ICCV</span>, 2021.
+     </dd><dt>
+  [4]</dt><dd><a id="Xhdh"></a>D. Wiest. <a href="https://axym.org/work/hierarchical-data-hypothesis/">The Hierarchical Data Hypothesis</a>. Axym Labs, 2026.</dd></dl></section>
+</div>
+</div><div class="latex-publication"><section class="publication-citation" id="citation"><h2 class="publication-citation-heading">Citation</h2><div class="publication-code"><button type="button" class="publication-copy" aria-label="Copy citation to clipboard">Copy</button><pre class="verbatim">@misc{wiest2026kpsaclasssensitivity,
+  author       = {Wiest, Davide},
+  title        = {Exploring How ImageNet Classes Relate to Vision Model Features},
+  year         = {2026},
+  howpublished = {Axym Labs research update},
+  url          = {https://axym.org/work/kpsa-class-sensitivity/}
+}</pre></div></section></div></div></div></article></main><footer class="border-t border-foreground/10 bg-paper px-5 pb-10 pt-[72px] sm:px-6 lg:px-8 lg:pt-[120px] min-[1800px]:pt-[143px]"><div class="mx-auto max-w-site"><div class="flex flex-col gap-10 md:flex-row md:items-end md:justify-between"><p aria-hidden="true" class="select-none text-[4.2rem] font-semibold leading-[0.85] tracking-[-0.055em] text-foreground sm:text-[6rem] lg:text-[8.5rem]">Axym Labs</p><ul class="space-y-2.5 text-[0.95rem] md:pb-2"><li><a href="https://github.com/Axym-Labs" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 text-foreground/80 transition-colors hover:text-primary"><svg viewBox="0 0 24 24" class="h-[1rem] w-[1rem]" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg>GitHub</a></li><li><a href="https://huggingface.co/Axym-Labs" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 text-foreground/80 transition-colors hover:text-primary"><svg viewBox="0 0 24 24" class="h-[1rem] w-[1rem]" aria-hidden="true" focusable="false" fill="currentColor"><path d="M1.4446 11.5059c0 1.1021.1673 2.1585.4847 3.1563-.0378-.0028-.0691-.0058-.1058-.0058-.4209 0-.8015.16-1.0704.4512-.3454.3737-.4984.8335-.4316 1.293a1.576 1.576 0 0 0 .2148.5978c-.2319.1864-.4018.4456-.4844.7578-.0646.2448-.131.7543.2149 1.2794a1.4552 1.4552 0 0 0-.0625.1055c-.208.3923-.2207.8372-.0371 1.25.2783.6258.9696 1.1175 2.3126 1.6467.8356.3292 1.5988.5411 1.6056.543 1.1046.2847 2.104.4277 2.969.4277 1.4173 0 2.4754-.3849 3.1525-1.1446 1.538.2651 2.791.1403 3.592.006.6773.7555 1.7332 1.1387 3.1467 1.1387.8649 0 1.8643-.143 2.969-.4278.0068-.0019.77-.2138 1.6056-.543 1.343-.5292 2.0343-1.0208 2.3126-1.6466.1836-.4129.171-.8577-.037-1.25a1.4685 1.4685 0 0 0-.0626-.1056c.346-.525.2795-1.0346.2149-1.2793-.0826-.3122-.2525-.5714-.4844-.7579.11-.1816.1831-.3788.2148-.5977.0669-.4595-.0862-.9193-.4316-1.293-.2688-.2913-.6495-.4513-1.0704-.4513-.0209 0-.0376.0008-.0588.0018.3162-.9966.4846-2.0518.4846-3.1523 0-5.807-4.7362-10.5144-10.5789-10.5144-5.8426 0-10.5788 4.7073-10.5788 10.5144Zm10.5788-9.4831c5.2727 0 9.5476 4.246 9.5476 9.483a9.4201 9.4201 0 0 1-.2696 2.2365c-.0039-.0047-.0079-.011-.0117-.0156-.274-.3255-.6679-.5059-1.1075-.5059-.352 0-.714.1155-1.0763.3438-.2403.1517-.5058.422-.7793.7598-.2534-.3492-.608-.5832-1.0137-.6465a1.5174 1.5174 0 0 0-.2344-.0176c-.9263 0-1.4828.7993-1.6935 1.5177-.1046.2426-.6065 1.3482-1.3614 2.0978-1.1681 1.1601-1.4458 2.3534-.8396 3.6382-.843.1029-1.5836.0927-2.365-.006.5906-1.212.3626-2.4388-.8426-3.6322-.755-.7496-1.2568-1.8552-1.3614-2.0978-.2107-.7184-.7673-1.5177-1.6935-1.5177-.078 0-.1568.0054-.2344.0176-.4057.0633-.7604.2973-1.0137.6465-.2735-.3379-.539-.6081-.7794-.7598-.3622-.2283-.7243-.3438-1.0762-.3438-.4266 0-.8094.171-1.0821.4786a9.4208 9.4208 0 0 1-.2598-2.1936c0-5.237 4.2749-9.483 9.5475-9.483zM8.6443 7.0036c-.4838.0043-.9503.2667-1.1934.7227-.3536.6633-.1006 1.4873.5645 1.84.351.1862.4883-.5261.836-.6485.3107-.1095.841.399 1.0078.086.3536-.6634.1025-1.4874-.5625-1.84a1.3659 1.3659 0 0 0-.6524-.1602Zm6.8403 0c-.2199-.002-.4426.05-.6504.1602-.665.3526-.9181 1.1766-.5645 1.84.1669.313.6971-.1955 1.0079-.086.3476.1224.4867.8347.838.6485.6649-.3527.916-1.1767.5624-1.84-.243-.456-.7096-.7184-1.1934-.7227Zm-9.7565 1.418a.8768.8768 0 0 0-.877.877c0 .4846.3925.877.877.877a.8768.8768 0 0 0 .877-.877.8768.8768 0 0 0-.877-.877zm12.6434 0c-.4845 0-.879.3925-.879.877 0 .4846.3945.877.879.877a.8768.8768 0 0 0 .877-.877.8768.8768 0 0 0-.877-.877zM8.7927 11.459c-.179-.003-.2793.1107-.2793.416 0 .8097.3874 2.125 1.4279 2.924.207-.7123 1.3453-1.2832 1.5079-1.2012.2315.1167.2191.4417.6074.7266.3884-.285.374-.6098.6056-.7266.1627-.082 1.3009.4889 1.5079 1.2012 1.0404-.799 1.4278-2.1144 1.4278-2.924 0-1.2212-1.583.6402-3.5413.6485-1.4686-.0061-2.7266-1.0558-3.2639-1.0645zM4.312 14.4768c.5792.365 1.6964 2.2751 2.1056 3.0177.1371.2488.371.3536.582.3536.4188 0 .7465-.4138.0391-.9395-1.0636-.791-.6914-2.0846-.1836-2.1642a.4302.4302 0 0 1 .0664-.004c.4616 0 .666.7892.666.7892s.5959 1.4898 1.6213 2.508c.942.9356 1.062 1.703.4961 2.6661-.0164-.004-.0159.0236-.1484.2149-.1853.2673-.4322.4688-.7188.6152-.5062.2269-1.1397.2696-1.7833.2696-1.037 0-2.1017-.1824-2.6975-.336-.0293-.0075-3.6505-.9567-3.1916-1.8224.0771-.1454.2033-.2031.3633-.2031.6463 0 1.823.9551 2.3283.9551.113 0 .196-.0865.2285-.2031.2249-.8045-3.2787-1.0522-2.9846-2.1642.0519-.1967.193-.2757.3907-.2754.854 0 2.7704 1.4923 3.172 1.4923.0307 0 .0525-.0085.0645-.0274.2012-.3227.1096-.5865-1.3087-1.4395-1.4182-.8533-2.4315-1.329-1.8653-1.9416.0651-.0707.1574-.1015.2695-.1015.8611.0002 2.8948 1.84 2.8948 1.84s.5487.5683.8809.5683c.0762 0 .1416-.0315.1855-.1054.2355-.3946-2.1858-2.2183-2.3224-2.971-.0926-.51.0641-.7676.3555-.7676-.0006.008.1701-.0285.4942.1759zm16.2257.5918c-.1366.7526-2.5579 2.5764-2.3224 2.9709.044.074.1092.1055.1855.1055.3321 0 .881-.5684.881-.5684s2.0336-1.8397 2.8947-1.84c.1121 0 .2044.0308.2695.1016.5662.6125-.447 1.0882-1.8653 1.9415-1.4183.853-1.51 1.1168-1.3087 1.4396.012.0188.0337.0273.0644.0273.4016 0 2.3181-1.4923 3.1721-1.4923.1977-.0002.3388.0787.3907.2754.294 1.112-3.2095 1.3597-2.9846 2.1642.0325.1166.1156.2032.2285.2032.5054 0 1.682-.9552 2.3283-.9552.16 0 .2862.0577.3633.2032.459.8656-3.1623 1.8149-3.1916 1.8224-.5958.1535-1.6605.336-2.6975.336-.6351 0-1.261-.0409-1.7638-.2599-.2949-.1472-.5488-.3516-.7383-.625-.0411-.0682-.1026-.1476-.1426-.205-.5726-.9679-.455-1.7371.4903-2.676 1.0254-1.0182 1.6212-2.508 1.6212-2.508s.2044-.7891.666-.7891a.4318.4318 0 0 1 .0665.0039c.5078.0796.88 1.3732-.1836 2.1642-.7074.5257-.3797.9395.039.9395.211 0 .445-.1047.5821-.3535.4092-.7426 1.5264-2.6527 2.1056-3.0178.5588-.3524.99-.1816.8497.5918z"></path></svg>Hugging Face</a></li><li><a href="https://discord.gg/n3uqR4tnSv" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 text-foreground/80 transition-colors hover:text-primary"><svg viewBox="0 0 24 24" class="h-[1rem] w-[1rem]" aria-hidden="true" focusable="false" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"></path></svg>Discord</a></li><li><a href="mailto:contact@axym.org" class="inline-flex items-center gap-2.5 text-foreground/80 transition-colors hover:text-primary"><svg viewBox="0 0 24 24" class="h-[1rem] w-[1rem]" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"></path><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>contact@axym.org</a></li></ul></div><div class="mt-12 flex flex-col gap-4 border-t border-foreground/10 pt-6 text-[0.88rem] text-muted-foreground md:flex-row md:items-center md:justify-between"><p>A small deep learning research group in Darmstadt, Germany.</p><ul class="flex flex-wrap gap-x-6 gap-y-2"><li><a class="transition-colors hover:text-primary" href="/about/">About</a></li><li><a class="transition-colors hover:text-primary" href="/contact/">Contact</a></li><li><a class="transition-colors hover:text-primary" href="/legal/">Legal notice and privacy</a></li><li><a href="https://axo.axym.org" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-primary">AxoSim documentation</a></li></ul></div></div></footer></div></div>
   </body>
 </html>

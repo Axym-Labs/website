@@ -5,6 +5,7 @@ category: update
 eyebrow: INTERPRETABILITY
 summary: In Qwen3-0.6B-Base, 15 of 86,016 MLP features hold 48% of the next-token loss's parameter sensitivity on an average input, and the KPSA estimator reproduces this. Zeroing the six of them in block 3 breaks the model, while zeroing 15 random features of the same blocks leaves it intact.
 author: Davide Wiest
+correspondence: dw@axym.org
 draft: false
 listed: true
 date: 2026-11-17
@@ -16,7 +17,7 @@ content_format: html
 <div class="latex-publication">
 <header class='publication-head'> <div class='publication-title-block'><h1 class='publication-title'>A Handful of Neurons Hold Up a Language Model</h1><p class='publication-authors'>Davide Wiest</p><p class='publication-affiliations'>Axym
 Labs</p></div></header>
-<!-- l. 26 --><p class='noindent'>While building the <a href='https://axym.org/work/kpsa-demo/'>interactive KPSA demo</a> for the language model
+<!-- l. 27 --><p class='noindent'>While building the <a href='https://axym.org/work/kpsa-demo/'>interactive KPSA demo</a> for the language model
 Qwen3-0.6B-Base <span class='cite'>[<a href='#Xqwen3'>2</a>]</span>, we found that a handful of MLP features dominate its
 parameter sensitivity on every input. Of its 86,016 MLP features, 15 hold 48% of
 the next-token loss’s sensitivity on an average input. Six of them sit in block 3
@@ -27,7 +28,7 @@ changes the loss only slightly.
 </p>
    <h2 class='sectionHead' id='setup'>  <a id='x1-1000'></a>Setup</h2>
 <p><a id='x1-1000doc'></a>
-<!-- l. 30 --></p><p class='noindent'>As in <a href='https://axym.org/work/kpsa/'>KPSA</a> <span class='cite'>[<a href='#Xkpsa'>1</a>]</span> and our <a href='https://axym.org/work/kpsa-class-sensitivity/'>update on ImageNet classes</a>, the sensitivity of a
+<!-- l. 31 --></p><p class='noindent'>As in <a href='https://axym.org/work/kpsa/'>KPSA</a> <span class='cite'>[<a href='#Xkpsa'>1</a>]</span> and our <a href='https://axym.org/work/kpsa-class-sensitivity/'>update on ImageNet classes</a>, the sensitivity of a
 parameter group is the squared norm of the loss gradient with respect to it, and
 an input’s profile is this quantity normalized over all groups. A group here is
 one MLP feature of a transformer block: the matching rows of the gate and up
@@ -40,13 +41,13 @@ features are those whose mean share over the 300,000 sources exceeds
 </p>
    <h2 class='sectionHead' id='fifteen-features-hold-half-of-the-sensitivity'>  <a id='x1-2000'></a>Fifteen features hold half of the sensitivity</h2>
 <p><a id='x1-2000doc'></a>
-<!-- l. 34 --></p><p class='noindent'>The largest feature alone holds 13.8% of the mean profile, and the 15
+<!-- l. 35 --></p><p class='noindent'>The largest feature alone holds 13.8% of the mean profile, and the 15
 together hold 48%. The next 15 features hold 2.9%. The concentration is not
 an effect of averaging: on the median held-out token, the 15 features
 hold 48% of the sensitivity, and on 90% of tokens between 38% and 61%.
 Of a token’s 15 most sensitive features, a median of 11 belong to this
 set.
-</p><!-- l. 36 --><p class='indent'>   KPSA retrieves profiles from an atlas instead of computing gradients, and its
+</p><!-- l. 37 --><p class='indent'>   KPSA retrieves profiles from an atlas instead of computing gradients, and its
                                                                      
 
                                                                      
@@ -63,14 +64,14 @@ held-out tokens. Right: share of each held-out token’s sensitivity in the 15
 features, exact and estimated by KPSA.</figcaption></figure>
    
    <h2 class='sectionHead' id='zeroing-six-features-breaks-the-model'>  <a id='x1-3000'></a>Zeroing six features breaks the model</h2>
-<!-- l. 46 --><p class='noindent'>We zero features by setting their activation, the input to the down projection, to
+<!-- l. 47 --><p class='noindent'>We zero features by setting their activation, the input to the down projection, to
 zero at every position, and measure the next-token loss on 512 held-out
 Wikipedia paragraphs of 96 tokens. Zeroing all 15 features raises the loss from
 3.05 to 6.88 nats and lowers top-1 accuracy from 42% to 17%. Zeroing 15 random
 features of the same blocks leaves the loss at 3.05 (largest of ten draws:
 3.07), and zeroing the next 15 features by mean sensitivity raises it to
 3.16.
-</p><!-- l. 48 --><p class='indent'>   Almost all of the damage comes from the six features of block 3. Zeroing
+</p><!-- l. 49 --><p class='indent'>   Almost all of the damage comes from the six features of block 3. Zeroing
 them alone raises the loss to 6.46 nats, while zeroing the nine features of block 28
 raises it to 3.33. On 64 of these paragraphs, the block-3 features reach activations
 between 670 and 3,700, where the median feature of the block peaks
@@ -84,7 +85,7 @@ effects.
    <figure class='publication-figure'><img alt='Horizontal bar plots of next-token loss and top-1 accuracy for the intact model and for five sets of zeroed features' decoding='async' loading='lazy' src='/work/qwen-sensitivity-hubs/fig2-ablation.svg' /><figcaption><span class='pplb7t-x-x-109'>Figure 2. </span>Next-token loss and top-1 accuracy on 48,640 held-out tokens with
 a set of MLP features zeroed. Random features: mean over ten draws of six
 features from block 3 and nine from block 28, excluding the 15.</figcaption></figure>
-<!-- l. 56 --><p class='indent'>   Greedy continuations show what the loss measures. With the six block-3
+<!-- l. 57 --><p class='indent'>   Greedy continuations show what the loss measures. With the six block-3
 features zeroed, the model repeats words of the prompt (bold below); with the
 nine block-28 features zeroed, it continues fluently.
                                                                      
@@ -116,7 +117,7 @@ nine block-28 features zeroed, it continues fluently.
      is the process by which is the process by which …”</span></li></ul>
    
    <h2 class='sectionHead' id='outlook'>  <a id='x1-4000'></a>Outlook</h2>
-<!-- l. 68 --><p class='noindent'>Whether these features serve a function or are a byproduct of optimization is
+<!-- l. 69 --><p class='noindent'>Whether these features serve a function or are a byproduct of optimization is
 open, and exploring it would be interesting. If they serve a function,
 this could point to circuits with a centralized structure, in which a few
 features take part in the computation for every input. For KPSA, these
@@ -127,7 +128,7 @@ every word. Code for these measurements is in <a href='https://github.com/Axym-L
    
 </p>
    <h2 class='likesectionHead' id='references'>  <a id='x1-5000'></a>References</h2>
-<!-- l. 70 --><p class='noindent'>
+<!-- l. 71 --><p class='noindent'>
      </p><section class='thebibliography' role='doc-bibliography'><dl><dt>
   [1]</dt><dd><a id='Xkpsa'></a>D.                                 Wiest,                                 A.                                 H.
      Ariq and A. M. Chowdhury. <a href='https://arxiv.org/abs/2610.12737'>Kernelized Parameter Sensitivity Atlases

@@ -5,6 +5,7 @@ category: update
 eyebrow: INTERPRETABILITY
 summary: We measure which MLP parameter groups the training loss of a supervised and a self-supervised ViT-B/16 is sensitive to on 50,000 ImageNet images. Sensitivity becomes class-specific in the second half of both networks, it is carried increasingly by WordNet supergroups with depth, and its class geometry follows the WordNet hierarchy most closely in the middle blocks.
 author: Davide Wiest
+correspondence: dw@axym.org
 draft: false
 listed: true
 date: 2026-11-17
@@ -16,14 +17,14 @@ content_format: html
 <div class="latex-publication">
 <header class='publication-head'> <div class='publication-title-block'><h1 class='publication-title'>Exploring How ImageNet Classes Relate to Vision Model Features</h1><p class='publication-authors'>Davide
 Wiest</p><p class='publication-affiliations'>Axym Labs</p></div></header>
-<!-- l. 26 --><p class='noindent'>A trained network does not use all of its parameters for every input. <a href='https://axym.org/work/kpsa/'>Kernelized
+<!-- l. 27 --><p class='noindent'>A trained network does not use all of its parameters for every input. <a href='https://axym.org/work/kpsa/'>Kernelized
 Parameter Sensitivity Atlases</a> (KPSA) build on this: they store where a model’s
 sensitivity lies for a set of source inputs and retrieve it for new ones <span class='cite'>[<a href='#Xkpsa'>1</a>]</span>. Retrieval
 works when inputs that are alike in a query space also rely on similar
 parameters. In this update we ask how this reliance is organized by the
 categories of the data, using ImageNet’s 1,000 classes and the WordNet hierarchy
 above them.
-</p><!-- l. 28 --><p class='indent'>   We compare two ViT-B/16 models with identical architecture: one trained
+</p><!-- l. 29 --><p class='indent'>   We compare two ViT-B/16 models with identical architecture: one trained
 with labels on ImageNet-1k and one trained without labels by DINO
 self-distillation <span class='cite'>[<a href='#Xsteiner2022'>2</a>, <a href='#Xcaron2021'>3</a>]</span>. Across both, sensitivity is shared by all images in the first
 blocks and becomes class-specific in the second half of the network.
@@ -40,7 +41,7 @@ KPSA demo</a>.
 </p>
    <h2 class='sectionHead' id='setup'>  <a id='x1-1000'></a>Setup</h2>
 <p><a id='x1-1000doc'></a>
-<!-- l. 32 --></p><p class='noindent'>For an input <span class='mathjax-inline'>\\(x\\)</span> with training loss <span class='mathjax-inline'>\\(\\ell (x)\\)</span>, the sensitivity of parameter group <span class='mathjax-inline'>\\(m\\)</span> is
+<!-- l. 33 --></p><p class='noindent'>For an input <span class='mathjax-inline'>\\(x\\)</span> with training loss <span class='mathjax-inline'>\\(\\ell (x)\\)</span>, the sensitivity of parameter group <span class='mathjax-inline'>\\(m\\)</span> is
 its squared gradient norm <span class='mathjax-inline'>\\(\\lVert \\nabla _{\\theta _m}\\ell (x)\\rVert ^2\\)</span>, the diagonal block of the empirical neural
 tangent kernel. Normalized over all groups, it gives the profile <span class='mathjax-inline'>\\(s(x)\\)</span> that
 KPSA stores, a distribution over parameter groups <span class='cite'>[<a href='#Xkpsa'>1</a>]</span>. The groups are the
@@ -49,7 +50,7 @@ of the first MLP projection, its bias, and the matching column of the
 second projection. A group’s gradient is a sum over tokens, so its energy
 splits exactly into per-token terms, which we place on the 14 by 14 image
 grid.
-</p><!-- l. 34 --><p class='indent'>   Each model is profiled under the loss it was trained on. For the supervised
+</p><!-- l. 35 --><p class='indent'>   Each model is profiled under the loss it was trained on. For the supervised
                                                                      
 
                                                                      
@@ -61,7 +62,7 @@ released checkpoint does not contain the teacher’s centering vector, so
 we use the mean teacher output over 20,000 crops of training images.
 Every analysis uses 50 validation images per class, 50,000 images per
 model.
-</p><!-- l. 36 --><p class='indent'>   Supergroups come from the WordNet hypernym tree: we split it from the
+</p><!-- l. 37 --><p class='indent'>   Supergroups come from the WordNet hypernym tree: we split it from the
 root until every group holds at most 250 or at most 50 classes, which gives 35
 and 155 supergroups. We compare profiles with the Bhattacharyya coefficient <span class='mathjax-inline'>\\(\\sum _m \\sqrt {s_m(x)\\,s_m(x')}\\)</span>,
 which is 1 for identical profiles and 0 for disjoint ones.
@@ -69,7 +70,7 @@ which is 1 for identical profiles and 0 for disjoint ones.
 </p>
    <h2 class='sectionHead' id='how-stable-are-sensitivities-across-instances-of-a-class'>  <a id='x1-2000'></a>How stable are sensitivities across instances of a class?</h2>
 <p><a id='x1-2000doc'></a>
-<!-- l. 40 --></p><p class='noindent'>In blocks 1 to 4, any two images have similar profiles, between 0.79 and
+<!-- l. 41 --></p><p class='noindent'>In blocks 1 to 4, any two images have similar profiles, between 0.79 and
 0.90, and pairs from one class are at most 0.03 more similar than pairs
 from different supergroups. From block 5 on, this gap widens. In the
 supervised model, two images of the same class reach 0.57 in block 11,
@@ -86,7 +87,7 @@ supergroups, and of different supergroups. The band spans the 25th to 75th
 percentile of the same-class value over the 1,000 classes.</figcaption></figure>
    
    <h2 class='sectionHead' id='how-selective-are-parameter-groups-for-classes-and-their-supergroups'>  <a id='x1-3000'></a>How selective are parameter groups for classes and their supergroups?</h2>
-<!-- l. 50 --><p class='noindent'>We measure how much a parameter group’s sensitivity tells about the class of
+<!-- l. 51 --><p class='noindent'>We measure how much a parameter group’s sensitivity tells about the class of
                                                                      
 
                                                                      
@@ -99,7 +100,7 @@ the value obtained with shuffled image labels. Selectivity stays at or
 below 0.11 bits in blocks 1 to 4 of both models and rises with depth to
 3.21 bits in block 11 of the supervised model and 1.80 bits in block 12 of
 DINO.
-</p><!-- l. 52 --><p class='indent'>   To see how much of this selectivity is about broad categories, we compute the
+</p><!-- l. 53 --><p class='indent'>   To see how much of this selectivity is about broad categories, we compute the
 same quantity with the classes merged into their supergroups and divide it by
 the class value. The share is 100% when a group’s sensitivity differs only
 between supergroups and is spread evenly over the classes within each, and
@@ -120,7 +121,7 @@ class.</figcaption></figure>
    
    <h2 class='sectionHead' id='do-classes-differ-in-where-their-sensitivity-lies-across-depth-and-image-space'>  <a id='x1-4000'></a>Do classes differ in where their sensitivity lies across depth and image
 space?</h2>
-<!-- l. 62 --><p class='noindent'>The supervised model places most of its sensitivity in blocks 8 to 10, with 17% of
+<!-- l. 63 --><p class='noindent'>The supervised model places most of its sensitivity in blocks 8 to 10, with 17% of
 the total in each of blocks 9 and 10. DINO places 35% of it in block 1 and at most
 14% in any later block. Within this common shape, the class explains 14% of the
 variance of an image’s mean sensitivity depth in both models, compared with
@@ -130,7 +131,7 @@ gong.
                                                                      
 
                                                                      
-</p><!-- l. 64 --><p class='indent'>   For the image grid we take each image’s 37 most sensitive groups, 0.1% of all
+</p><!-- l. 65 --><p class='indent'>   For the image grid we take each image’s 37 most sensitive groups, 0.1% of all
 groups, and their per-patch energy. The class explains 10% of the variance of the
 vertical centre of this energy in the supervised model and 2.5% in DINO, against
 2% under shuffled labels. Table lamps and shower caps draw sensitivity from the
@@ -148,7 +149,7 @@ groups on the 14 by 14 patch grid. <span class='mathjax-inline'>\\(\\eta ^2\\)</
 class.</figcaption></figure>
    
    <h2 class='sectionHead' id='does-the-class-geometry-of-sensitivity-follow-the-wordnet-hierarchy'>  <a id='x1-5000'></a>Does the class geometry of sensitivity follow the WordNet hierarchy?</h2>
-<!-- l. 74 --><p class='noindent'>The depth of the deepest common WordNet ancestor of two classes measures
+<!-- l. 75 --><p class='noindent'>The depth of the deepest common WordNet ancestor of two classes measures
 how closely they are related: tabby cat and tiger cat meet in domestic cat, deep in
 the tree, while tabby cat and pickup truck meet only near the root. For each block
 we compare the 1,000 class-mean profiles with one another and correlate the
@@ -171,14 +172,14 @@ profiles over all blocks.</figcaption></figure>
 
                                                                      
    <h2 class='sectionHead' id='how-sparse-is-the-dependence-between-parameter-groups-and-classes'>  <a id='x1-6000'></a>How sparse is the dependence between parameter groups and classes?</h2>
-<!-- l. 84 --><p class='noindent'>We count parameter groups by the exponential of the profile’s entropy, the
+<!-- l. 85 --><p class='noindent'>We count parameter groups by the exponential of the profile’s entropy, the
 effective number of groups. A single image depends on a median of 2,368
 of the 36,864 groups in the supervised model and on 4,823 in DINO,
 and the top 1% of groups carry a median 52% and 35% of an image’s
 sensitivity. The class mean of 50 images spreads over 5,926 and 8,212 effective
 groups, so images of one class share part of their groups and add their
 own.
-</p><!-- l. 86 --><p class='indent'>   Counted the other way, a group’s sensitivity spreads over the classes
+</p><!-- l. 87 --><p class='indent'>   Counted the other way, a group’s sensitivity spreads over the classes
 according to its depth. Weighted by sensitivity, a group in blocks 1 to 5 serves
 more than 830 of the 1,000 classes effectively, in both models. In the supervised
 model this number drops to 27 classes in block 11; in DINO it drops to 47 in
@@ -193,7 +194,7 @@ effective number of classes over which a group’s sensitivity is spread, as a
 sensitivity-weighted geometric mean over the groups of a block.</figcaption></figure>
    
    <h2 class='sectionHead' id='implications-for-kpsa'>  <a id='x1-7000'></a>Implications for KPSA</h2>
-<!-- l. 96 --><p class='noindent'>A sensitivity atlas retrieves profiles from source inputs that are close to a query.
+<!-- l. 97 --><p class='noindent'>A sensitivity atlas retrieves profiles from source inputs that are close to a query.
 These measurements show where such retrieval has most to gain from a
 semantic query space: late blocks, where profiles differ between classes and
 between broad categories, and the block range from 6 to 8, where they follow
@@ -206,7 +207,7 @@ most images. Code for these measurements is in <a href='https://github.com/Axym-
                                                                      
 
                                                                      
-<!-- l. 98 --><p class='noindent'>
+<!-- l. 99 --><p class='noindent'>
      </p><section class='thebibliography' role='doc-bibliography'><dl><dt>
   [1]</dt><dd><a id='Xkpsa'></a>D.                                 Wiest,                                 A.                                 H.
      Ariq and A. M. Chowdhury. <a href='https://arxiv.org/abs/2610.12737'>Kernelized Parameter Sensitivity Atlases

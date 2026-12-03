@@ -20,24 +20,24 @@
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"Organization","name":"Axym Labs","url":"https://axym.org/","email":"contact@axym.org","sameAs":["https://github.com/Axym-Labs"]}
     </script>
-    <script type="module" crossorigin src="/assets/index-DyDG9XAT.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-Czg6Uzpu.css">
+    <script type="module" crossorigin src="/assets/index-B4Ma0x3x.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DnP3M7og.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","name":"Exploring How ImageNet Classes Relate to Vision Model Features","headline":"Exploring How ImageNet Classes Relate to Vision Model Features","description":"We measure which MLP parameter groups the training loss of a supervised and a self-supervised ViT-B/16 is sensitive to on 50,000 ImageNet images. Sensitivity becomes class-specific in the second half of both networks, it is carried increasingly by WordNet supergroups with depth, and its class geometry follows the WordNet hierarchy most closely in the middle blocks.","url":"https://axym.org/work/kpsa-class-sensitivity/","author":[{"@type":"Person","name":"Davide Wiest"}],"publisher":{"@type":"Organization","name":"Axym Labs","url":"https://axym.org"},"datePublished":"2026-11-17T00:00:00.000Z"}</script>
   </head>
 
   <body>
     <div id="root"><div role="region" aria-label="Notifications (F8)" tabindex="-1" style="pointer-events: none;"><ol tabindex="-1" class="fixed top-0 z-[100] flex max-h-screen w-full flex-col-reverse p-4 sm:bottom-0 sm:right-0 sm:top-auto sm:flex-col md:max-w-[420px]"></ol></div><section aria-label="Notifications alt+T" tabindex="-1" aria-live="polite" aria-relevant="additions text" aria-atomic="false"></section><div class="min-h-screen bg-background"><nav class="fixed inset-x-0 top-0 z-50 border-b border-foreground/[0.08] bg-white/90 px-5 backdrop-blur-md sm:px-6 lg:px-8"><div class="mx-auto flex h-[var(--nav-h)] max-w-site items-center justify-between"><a aria-label="Axym Labs home" class="inline-flex shrink-0 items-baseline text-[1.05rem] font-semibold tracking-[-0.02em] text-foreground transition-colors hover:text-primary focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary" href="/">Axym<span class="hidden sm:inline">&nbsp;Labs</span></a><div class="flex items-center gap-4 sm:gap-7"><a class="text-[0.9rem] transition-colors hover:text-primary text-foreground/70" href="/work/">Work</a><a class="text-[0.9rem] transition-colors hover:text-primary text-primary" aria-current="page" href="/#updates">Updates</a><a class="text-[0.9rem] transition-colors hover:text-primary text-foreground/70" href="/about/">About</a><a class="text-[0.9rem] transition-colors hover:text-primary text-foreground/70" href="/contact/">Contact</a><a href="https://axo.axym.org" target="_blank" rel="noopener noreferrer" class="hidden items-center gap-0.5 text-[0.9rem] text-foreground/70 transition-colors hover:text-primary md:inline-flex">AxoSim<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right h-3.5 w-3.5" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div></div></nav><main class="pt-[var(--nav-h)]"><article class="publication-canvas update-page w-full px-5 pb-24 pt-14 sm:px-8 sm:pt-20 md:px-12"><div class="mx-auto grid w-full max-w-[66rem] gap-12 lg:grid-cols-[12.5rem_minmax(0,44rem)] lg:gap-16"><aside class="hidden lg:block"><div class="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto pb-8"><nav aria-label="Contents" class="text-[0.84rem] leading-snug"><p class="mb-3 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Contents</p><ol class="space-y-0.5 border-l border-foreground/10"><li><a href="#setup" aria-current="location" class="-ml-px block border-l py-1 transition-colors pl-3 border-primary text-primary">Setup</a></li><li><a href="#how-stable-are-sensitivities-across-instances-of-a-class" class="-ml-px block border-l py-1 transition-colors pl-3 border-transparent text-muted-foreground hover:text-foreground">How stable are sensitivities across instances of a class?</a></li><li><a href="#how-selective-are-parameter-groups-for-classes-and-their-supergroups" class="-ml-px block border-l py-1 transition-colors pl-3 border-transparent text-muted-foreground hover:text-foreground">How selective are parameter groups for classes and their supergroups?</a></li><li><a href="#do-classes-differ-in-where-their-sensitivity-lies-across-depth-and-image-space" class="-ml-px block border-l py-1 transition-colors pl-3 border-transparent text-muted-foreground hover:text-foreground">Do classes differ in where their sensitivity lies across depth and image space?</a></li><li><a href="#does-the-class-geometry-of-sensitivity-follow-the-wordnet-hierarchy" class="-ml-px block border-l py-1 transition-colors pl-3 border-transparent text-muted-foreground hover:text-foreground">Does the class geometry of sensitivity follow the WordNet hierarchy?</a></li><li><a href="#how-sparse-is-the-dependence-between-parameter-groups-and-classes" class="-ml-px block border-l py-1 transition-colors pl-3 border-transparent text-muted-foreground hover:text-foreground">How sparse is the dependence between parameter groups and classes?</a></li><li><a href="#implications-for-kpsa" class="-ml-px block border-l py-1 transition-colors pl-3 border-transparent text-muted-foreground hover:text-foreground">Implications for KPSA</a></li><li><a href="#references" class="-ml-px block border-l py-1 transition-colors pl-3 border-transparent text-muted-foreground hover:text-foreground">References</a></li><li><a href="#citation" class="-ml-px block border-l py-1 transition-colors pl-3 border-transparent text-muted-foreground hover:text-foreground">Citation</a></li></ol></nav></div></aside><div class="min-w-0"><p class="mb-8 flex flex-wrap items-center gap-x-4 gap-y-1 sm:gap-x-3 text-[0.72rem] font-semibold uppercase tracking-[0.14em]"><a class="text-muted-foreground transition-colors hover:text-primary" href="/#updates">Research update</a><span aria-hidden="true" class="hidden h-px w-5 bg-foreground/20 sm:inline-block"></span><span class="text-primary">INTERPRETABILITY</span><span aria-hidden="true" class="hidden h-px w-5 bg-foreground/20 sm:inline-block"></span><time datetime="2026-11-17" class="font-medium normal-case tracking-normal text-muted-foreground">Nov 17, 2026</time></p><div><!-- Generated by publish-work/render-latex-publications.py. -->
 <div class="latex-publication">
-<header class="publication-head"> <div class="publication-title-block"><h1 class="publication-title">Exploring How ImageNet Classes Relate to Vision Model Features</h1><p class="publication-authors">Davide
-Wiest</p></div></header>
-<!-- l. 26 --><p class="noindent">A trained network does not use all of its parameters for every input. <a href="https://axym.org/work/kpsa/">Kernelized
+<header class="publication-head"> <div class="publication-title-block"><h1 class="publication-title">Exploring How ImageNet Classes Relate to Vision Model Features</h1><p class="publication-authors"><span class="publication-author-names">Davide
+Wiest</span><span class="publication-correspondence">Correspondence: <a href="mailto:dw@axym.org">dw@axym.org</a></span></p></div></header>
+<!-- l. 27 --><p class="noindent">A trained network does not use all of its parameters for every input. <a href="https://axym.org/work/kpsa/">Kernelized
 Parameter Sensitivity Atlases</a> (KPSA) build on this: they store where a model’s
 sensitivity lies for a set of source inputs and retrieve it for new ones <span class="cite">[<a href="#Xkpsa">1</a>]</span>. Retrieval
 works when inputs that are alike in a query space also rely on similar
 parameters. In this update we ask how this reliance is organized by the
 categories of the data, using ImageNet’s 1,000 classes and the WordNet hierarchy
 above them.
-</p><!-- l. 28 --><p class="indent">   We compare two ViT-B/16 models with identical architecture: one trained
+</p><!-- l. 29 --><p class="indent">   We compare two ViT-B/16 models with identical architecture: one trained
 with labels on ImageNet-1k and one trained without labels by DINO
 self-distillation <span class="cite">[<a href="#Xsteiner2022">2</a>,&nbsp;<a href="#Xcaron2021">3</a>]</span>. Across both, sensitivity is shared by all images in the first
 blocks and becomes class-specific in the second half of the network.
@@ -54,7 +54,7 @@ KPSA demo</a>.
 </p>
    <h2 class="sectionHead" id="setup">  <a id="x1-1000"></a>Setup</h2>
 <p><a id="x1-1000doc"></a>
-<!-- l. 32 --></p><p class="noindent">For an input <span class="mathjax-inline"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="0" style="font-size: 133.1%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D465 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math></mjx-assistive-mml></mjx-container></span> with training loss <span class="mathjax-inline"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="1" style="font-size: 133.1%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c2113"></mjx-c></mjx-mi><mjx-mo class="mjx-n"><mjx-c class="mjx-c28"></mjx-c></mjx-mo><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D465 TEX-I"></mjx-c></mjx-mi><mjx-mo class="mjx-n"><mjx-c class="mjx-c29"></mjx-c></mjx-mo></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>ℓ</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></math></mjx-assistive-mml></mjx-container></span>, the sensitivity of parameter group <span class="mathjax-inline"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="2" style="font-size: 133.1%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D45A TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>m</mi></math></mjx-assistive-mml></mjx-container></span> is
+<!-- l. 33 --></p><p class="noindent">For an input <span class="mathjax-inline"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="0" style="font-size: 133.1%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D465 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math></mjx-assistive-mml></mjx-container></span> with training loss <span class="mathjax-inline"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="1" style="font-size: 133.1%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c2113"></mjx-c></mjx-mi><mjx-mo class="mjx-n"><mjx-c class="mjx-c28"></mjx-c></mjx-mo><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D465 TEX-I"></mjx-c></mjx-mi><mjx-mo class="mjx-n"><mjx-c class="mjx-c29"></mjx-c></mjx-mo></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>ℓ</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></math></mjx-assistive-mml></mjx-container></span>, the sensitivity of parameter group <span class="mathjax-inline"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="2" style="font-size: 133.1%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D45A TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>m</mi></math></mjx-assistive-mml></mjx-container></span> is
 its squared gradient norm <span class="mathjax-inline"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="3" style="font-size: 133.1%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mo class="mjx-n"><mjx-c class="mjx-c2016"></mjx-c></mjx-mo><mjx-msub><mjx-mi class="mjx-n"><mjx-c class="mjx-c2207"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em;"><mjx-texatom size="s" texclass="ORD"><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D703 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em;"><mjx-mi class="mjx-i" size="s"><mjx-c class="mjx-c1D45A TEX-I"></mjx-c></mjx-mi></mjx-script></mjx-msub></mjx-texatom></mjx-script></mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c2113"></mjx-c></mjx-mi><mjx-mo class="mjx-n"><mjx-c class="mjx-c28"></mjx-c></mjx-mo><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D465 TEX-I"></mjx-c></mjx-mi><mjx-mo class="mjx-n"><mjx-c class="mjx-c29"></mjx-c></mjx-mo><mjx-msup><mjx-mo class="mjx-n"><mjx-c class="mjx-c2016"></mjx-c></mjx-mo><mjx-script style="vertical-align: 0.363em;"><mjx-mn class="mjx-n" size="s"><mjx-c class="mjx-c32"></mjx-c></mjx-mn></mjx-script></mjx-msup></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mo data-mjx-texclass="OPEN" fence="false" stretchy="false">‖</mo><msub><mi mathvariant="normal">∇</mi><mrow data-mjx-texclass="ORD"><msub><mi>θ</mi><mi>m</mi></msub></mrow></msub><mi>ℓ</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><msup><mo data-mjx-texclass="CLOSE" fence="false" stretchy="false">‖</mo><mn>2</mn></msup></math></mjx-assistive-mml></mjx-container></span>, the diagonal block of the empirical neural
 tangent kernel. Normalized over all groups, it gives the profile <span class="mathjax-inline"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="4" style="font-size: 133.1%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D460 TEX-I"></mjx-c></mjx-mi><mjx-mo class="mjx-n"><mjx-c class="mjx-c28"></mjx-c></mjx-mo><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D465 TEX-I"></mjx-c></mjx-mi><mjx-mo class="mjx-n"><mjx-c class="mjx-c29"></mjx-c></mjx-mo></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></math></mjx-assistive-mml></mjx-container></span> that
 KPSA stores, a distribution over parameter groups <span class="cite">[<a href="#Xkpsa">1</a>]</span>. The groups are the
@@ -63,7 +63,7 @@ of the first MLP projection, its bias, and the matching column of the
 second projection. A group’s gradient is a sum over tokens, so its energy
 splits exactly into per-token terms, which we place on the 14 by 14 image
 grid.
-</p><!-- l. 34 --><p class="indent">   Each model is profiled under the loss it was trained on. For the supervised
+</p><!-- l. 35 --><p class="indent">   Each model is profiled under the loss it was trained on. For the supervised
                                                                      
 
                                                                      
@@ -75,7 +75,7 @@ released checkpoint does not contain the teacher’s centering vector, so
 we use the mean teacher output over 20,000 crops of training images.
 Every analysis uses 50 validation images per class, 50,000 images per
 model.
-</p><!-- l. 36 --><p class="indent">   Supergroups come from the WordNet hypernym tree: we split it from the
+</p><!-- l. 37 --><p class="indent">   Supergroups come from the WordNet hypernym tree: we split it from the
 root until every group holds at most 250 or at most 50 classes, which gives 35
 and 155 supergroups. We compare profiles with the Bhattacharyya coefficient <span class="mathjax-inline"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="5" style="font-size: 133.1%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-munder limits="false"><mjx-mo class="mjx-sop"><mjx-c class="mjx-c2211 TEX-S1"></mjx-c></mjx-mo><mjx-script style="vertical-align: -0.285em;"><mjx-mi class="mjx-i" size="s"><mjx-c class="mjx-c1D45A TEX-I"></mjx-c></mjx-mi></mjx-script></mjx-munder><mjx-msqrt space="2"><mjx-sqrt><mjx-surd><mjx-mo class="mjx-sop"><mjx-c class="mjx-c221A TEX-S1"></mjx-c></mjx-mo></mjx-surd><mjx-box style="padding-top: 0.107em;"><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D460 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em;"><mjx-mi class="mjx-i" size="s"><mjx-c class="mjx-c1D45A TEX-I"></mjx-c></mjx-mi></mjx-script></mjx-msub><mjx-mo class="mjx-n"><mjx-c class="mjx-c28"></mjx-c></mjx-mo><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D465 TEX-I"></mjx-c></mjx-mi><mjx-mo class="mjx-n"><mjx-c class="mjx-c29"></mjx-c></mjx-mo><mjx-mstyle><mjx-mspace style="width: 0.167em;"></mjx-mspace></mjx-mstyle><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D460 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em;"><mjx-mi class="mjx-i" size="s"><mjx-c class="mjx-c1D45A TEX-I"></mjx-c></mjx-mi></mjx-script></mjx-msub><mjx-mo class="mjx-n"><mjx-c class="mjx-c28"></mjx-c></mjx-mo><mjx-msup><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D465 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: 0.289em;"><mjx-mo class="mjx-var" size="s"><mjx-c class="mjx-c2032"></mjx-c></mjx-mo></mjx-script></mjx-msup><mjx-mo class="mjx-n"><mjx-c class="mjx-c29"></mjx-c></mjx-mo></mjx-box></mjx-sqrt></mjx-msqrt></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><munder><mo data-mjx-texclass="OP">∑</mo><mi>m</mi></munder><msqrt><msub><mi>s</mi><mi>m</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mstyle scriptlevel="0"><mspace width="0.167em"></mspace></mstyle><msub><mi>s</mi><mi>m</mi></msub><mo stretchy="false">(</mo><msup><mi>x</mi><mo data-mjx-alternate="1">′</mo></msup><mo stretchy="false">)</mo></msqrt></math></mjx-assistive-mml></mjx-container></span>,
 which is 1 for identical profiles and 0 for disjoint ones.
@@ -83,7 +83,7 @@ which is 1 for identical profiles and 0 for disjoint ones.
 </p>
    <h2 class="sectionHead" id="how-stable-are-sensitivities-across-instances-of-a-class">  <a id="x1-2000"></a>How stable are sensitivities across instances of a class?</h2>
 <p><a id="x1-2000doc"></a>
-<!-- l. 40 --></p><p class="noindent">In blocks 1 to 4, any two images have similar profiles, between 0.79 and
+<!-- l. 41 --></p><p class="noindent">In blocks 1 to 4, any two images have similar profiles, between 0.79 and
 0.90, and pairs from one class are at most 0.03 more similar than pairs
 from different supergroups. From block 5 on, this gap widens. In the
 supervised model, two images of the same class reach 0.57 in block 11,
@@ -100,7 +100,7 @@ supergroups, and of different supergroups. The band spans the 25th to 75th
 percentile of the same-class value over the 1,000 classes.</figcaption></figure>
    
    <h2 class="sectionHead" id="how-selective-are-parameter-groups-for-classes-and-their-supergroups">  <a id="x1-3000"></a>How selective are parameter groups for classes and their supergroups?</h2>
-<!-- l. 50 --><p class="noindent">We measure how much a parameter group’s sensitivity tells about the class of
+<!-- l. 51 --><p class="noindent">We measure how much a parameter group’s sensitivity tells about the class of
                                                                      
 
                                                                      
@@ -113,7 +113,7 @@ the value obtained with shuffled image labels. Selectivity stays at or
 below 0.11 bits in blocks 1 to 4 of both models and rises with depth to
 3.21 bits in block 11 of the supervised model and 1.80 bits in block 12 of
 DINO.
-</p><!-- l. 52 --><p class="indent">   To see how much of this selectivity is about broad categories, we compute the
+</p><!-- l. 53 --><p class="indent">   To see how much of this selectivity is about broad categories, we compute the
 same quantity with the classes merged into their supergroups and divide it by
 the class value. The share is 100% when a group’s sensitivity differs only
 between supergroups and is spread evenly over the classes within each, and
@@ -134,7 +134,7 @@ class.</figcaption></figure>
    
    <h2 class="sectionHead" id="do-classes-differ-in-where-their-sensitivity-lies-across-depth-and-image-space">  <a id="x1-4000"></a>Do classes differ in where their sensitivity lies across depth and image
 space?</h2>
-<!-- l. 62 --><p class="noindent">The supervised model places most of its sensitivity in blocks 8 to 10, with 17% of
+<!-- l. 63 --><p class="noindent">The supervised model places most of its sensitivity in blocks 8 to 10, with 17% of
 the total in each of blocks 9 and 10. DINO places 35% of it in block 1 and at most
 14% in any later block. Within this common shape, the class explains 14% of the
 variance of an image’s mean sensitivity depth in both models, compared with
@@ -144,7 +144,7 @@ gong.
                                                                      
 
                                                                      
-</p><!-- l. 64 --><p class="indent">   For the image grid we take each image’s 37 most sensitive groups, 0.1% of all
+</p><!-- l. 65 --><p class="indent">   For the image grid we take each image’s 37 most sensitive groups, 0.1% of all
 groups, and their per-patch energy. The class explains 10% of the variance of the
 vertical centre of this energy in the supervised model and 2.5% in DINO, against
 2% under shuffled labels. Table lamps and shower caps draw sensitivity from the
@@ -162,7 +162,7 @@ groups on the 14 by 14 patch grid. <span class="mathjax-inline"><mjx-container c
 class.</figcaption></figure>
    
    <h2 class="sectionHead" id="does-the-class-geometry-of-sensitivity-follow-the-wordnet-hierarchy">  <a id="x1-5000"></a>Does the class geometry of sensitivity follow the WordNet hierarchy?</h2>
-<!-- l. 74 --><p class="noindent">The depth of the deepest common WordNet ancestor of two classes measures
+<!-- l. 75 --><p class="noindent">The depth of the deepest common WordNet ancestor of two classes measures
 how closely they are related: tabby cat and tiger cat meet in domestic cat, deep in
 the tree, while tabby cat and pickup truck meet only near the root. For each block
 we compare the 1,000 class-mean profiles with one another and correlate the
@@ -185,14 +185,14 @@ profiles over all blocks.</figcaption></figure>
 
                                                                      
    <h2 class="sectionHead" id="how-sparse-is-the-dependence-between-parameter-groups-and-classes">  <a id="x1-6000"></a>How sparse is the dependence between parameter groups and classes?</h2>
-<!-- l. 84 --><p class="noindent">We count parameter groups by the exponential of the profile’s entropy, the
+<!-- l. 85 --><p class="noindent">We count parameter groups by the exponential of the profile’s entropy, the
 effective number of groups. A single image depends on a median of 2,368
 of the 36,864 groups in the supervised model and on 4,823 in DINO,
 and the top 1% of groups carry a median 52% and 35% of an image’s
 sensitivity. The class mean of 50 images spreads over 5,926 and 8,212 effective
 groups, so images of one class share part of their groups and add their
 own.
-</p><!-- l. 86 --><p class="indent">   Counted the other way, a group’s sensitivity spreads over the classes
+</p><!-- l. 87 --><p class="indent">   Counted the other way, a group’s sensitivity spreads over the classes
 according to its depth. Weighted by sensitivity, a group in blocks 1 to 5 serves
 more than 830 of the 1,000 classes effectively, in both models. In the supervised
 model this number drops to 27 classes in block 11; in DINO it drops to 47 in
@@ -207,7 +207,7 @@ effective number of classes over which a group’s sensitivity is spread, as a
 sensitivity-weighted geometric mean over the groups of a block.</figcaption></figure>
    
    <h2 class="sectionHead" id="implications-for-kpsa">  <a id="x1-7000"></a>Implications for KPSA</h2>
-<!-- l. 96 --><p class="noindent">A sensitivity atlas retrieves profiles from source inputs that are close to a query.
+<!-- l. 97 --><p class="noindent">A sensitivity atlas retrieves profiles from source inputs that are close to a query.
 These measurements show where such retrieval has most to gain from a
 semantic query space: late blocks, where profiles differ between classes and
 between broad categories, and the block range from 6 to 8, where they follow
@@ -220,7 +220,7 @@ most images. Code for these measurements is in <a href="https://github.com/Axym-
                                                                      
 
                                                                      
-<!-- l. 98 --><p class="noindent">
+<!-- l. 99 --><p class="noindent">
      </p><section class="thebibliography" role="doc-bibliography"><dl><dt>
   [1]</dt><dd><a id="Xkpsa"></a>D.                                 Wiest,                                 A.                                 H.
      Ariq and A. M. Chowdhury. <a href="https://arxiv.org/abs/2610.12737">Kernelized Parameter Sensitivity Atlases

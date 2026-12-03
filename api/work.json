@@ -11,6 +11,15 @@
       "url": "https://axo.axym.org"
     },
     {
+      "slug": "fisher-from-a-small-model",
+      "title": "A Large Model's Fisher from a Small Model's Gradients",
+      "eyebrow": "PARAMETER SENSITIVITY",
+      "category": "update",
+      "summary": "We estimate the Fisher information of Qwen3-4B from one forward and backward pass of Qwen3-0.6B, a model seven times smaller, without running the large model. The estimate is closer to the exact Fisher than a generic Fisher of the large model at every set size, and it takes 5.6 times less compute than exact gradients.",
+      "date": "2026-12-04",
+      "url": "https://axym.org/work/fisher-from-a-small-model/"
+    },
+    {
       "slug": "hierarchical-data-hypothesis",
       "title": "The Hierarchical Data Hypothesis",
       "eyebrow": "DATA DISTRIBUTIONS",

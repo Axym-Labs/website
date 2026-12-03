@@ -1,0 +1,164 @@
+%---
+% slug: fisher-from-a-small-model
+% title: A Large Model's Fisher from a Small Model's Gradients
+% category: update
+% eyebrow: PARAMETER SENSITIVITY
+% summary: We estimate the Fisher information of Qwen3-4B from one forward and backward pass of Qwen3-0.6B, a model seven times smaller, without running the large model. The estimate is closer to the exact Fisher than a generic Fisher of the large model at every set size, and it takes 5.6 times less compute than exact gradients.
+% author: Davide Wiest
+% correspondence: dw@axym.org
+% draft: false
+% listed: true
+% date: 2026-12-04
+% rank: 0.9
+% cover_image: /work/covers/fisher-from-a-small-model.svg
+%---
+\documentclass[11pt]{article}
+\usepackage{publication-web}
+\begin{document}
+
+\publicationtitle{A Large Model's Fisher from a Small Model's Gradients}
+\publicationauthors{Davide Wiest}
+\publicationaffiliations{Axym Labs}
+
+\begin{publicationhead}
+\makepublicationtitle
+\end{publicationhead}
+
+We estimate the Fisher information of a large language model from the forward and backward pass of a much smaller one. For Qwen3-4B the small model is Qwen3-0.6B, which is about seven times smaller, and the large model is not run when the estimate is computed \cite{qwen3}. The estimator builds on the platonic representation hypothesis \cite{prh}. Because the hidden states of two language models agree up to a linear map, the small model's states can stand in for those of the large model, and we find that the energy of its gradients carries over as well. To our knowledge, this is the first estimate of a model's Fisher that is obtained from a different, smaller model.
+
+On sets of 64 examples from ten corpora, the cost that the estimate assigns to a weight perturbation is within a factor of 1.33 of the exact cost, compared with 1.58 for a generic Fisher of the large model and 1.91 for the exact Fisher of another task. For a single example the factors are 3.2 and 18. The estimate takes 5.6 times less compute per example than exact gradients, and forward-only gradient estimators are far less accurate on the same quantity. The estimator extends \href{https://axym.org/work/kpsa/}{KPSA} \cite{kpsa}, which retrieves normalized sensitivity profiles from an atlas, to the Fisher itself. Below we define the estimator, report the results, and then go through its design.
+
+\publicationfigure[\linewidth]
+  {figures/fisher-from-a-small-model-fig1-overview.png}
+  {/work/fisher-from-a-small-model/fig1-overview.svg}
+  {Diagram of the estimator: the small model's hidden states are mapped into the large model's space and give each feature's share through the large model's weights, the small model's gradient norms give the energy of each weight matrix, and their product is the estimated Fisher diagonal}
+  {How the estimate is composed. The small model runs one forward and one backward pass on the input. Its hidden states, mapped into the large model's space, give every feature's share of a weight matrix through the large model's weights. The squared gradient norms of its own weight matrices give the energy of each weight matrix of the large model. The product is the estimated Fisher diagonal, and the Fisher of a set is its mean over the examples.}
+
+\section{Definition}\label{definition}
+
+For an input \(x\) with next-token loss \(\ell(x)\), the energy of a weight group \(g\) is its squared gradient norm \(F_g(x)=\lVert\nabla_{\theta_g}\ell(x)\rVert^2\), and the Fisher of a set of inputs is the mean of \(F_g\) over the set. This is the diagonal of the empirical Fisher, summed within groups. As in KPSA, a group belongs to one MLP feature of a transformer block: the feature's row of the gate projection, its row of the up projection, or its column of the down projection. Qwen3-4B has 36 blocks with 9,728 features each, which gives 1,050,624 groups in 108 weight matrices.
+
+The estimate for one input takes five steps.
+
+\begin{enumerate}
+\item Run the small model forward and backward on \(x\). Keep the hidden state \(h_k(x)\) that enters each MLP at the prediction position, the squared gradient norm \(e_k(x)\) of each of its 84 MLP weight matrices, and the squared norm of its output error.
+\item Map the states into the large model's space, \(\hat x_\ell = A_\ell\,[h_{k-1},h_k,h_{k+1},1]\), where \(k\) is the block of the small model at the same relative depth as block \(\ell\). The maps \(A_\ell\) are ridge regressions fit on 32,000 Wikipedia prefixes, which requires forward passes of both models and no gradients.
+\item Compute the forward factors of every feature \(j\) with the large model's weights. With \(g=W_{\mathrm{gate}}\hat x_\ell\), \(u=W_{\mathrm{up}}\hat x_\ell\) and \(a=\mathrm{silu}(g)\,u\), the factors are \(a_j^2\) for the column of the down projection, \(\lVert\hat x_\ell\rVert^2\,(u_j\,\mathrm{silu}'(g_j))^2\) for the row of the gate projection and \(\lVert\hat x_\ell\rVert^2\,\mathrm{silu}(g_j)^2\) for the row of the up projection. Each factor is normalized over the features of the block, which gives \(\phi_{1,j},\phi_{2,j},\phi_{3,j}\). The share of group \(j\) within its weight matrix \(m\) is
+\[
+\hat s_{m,j}(x)\;\propto\;\Big(c_{j0}+\sum_{i=1}^{3}c_{ji}\sqrt{\phi_{i,j}}\Big)^{2},
+\]
+normalized over the groups of the matrix.
+\item Predict the energy of each of the 108 weight matrices of the large model with a log-linear model, \(\log\hat E_m(x)=b_m+w_m^{\top}z(x)\). The inputs \(z(x)\) are the logarithms of the summed forward factors, of the small model's output error and of its 84 matrix energies \(e_k(x)\).
+\item Multiply: \(\hat F_{m,j}(x)=\hat E_m(x)\,\hat s_{m,j}(x)\).
+\end{enumerate}
+
+The coefficients \(c\), \(b\) and \(w\) are fit once by ridge regression on 2,000 Wikipedia examples with exact gradients of the large model. Afterwards the large model contributes only its weights. Two variants trade accuracy against cost: without the backward pass of the small model, \(z(x)\) lacks the matrix energies, and with a forward pass of the large model, its own hidden states replace the mapped ones.
+
+\section{Results}\label{results}
+
+Applications use a Fisher to price changes of the weights, so we score an estimate by the costs it assigns to weight perturbations. The cost of a perturbation is \(\sum_g F_g\,\omega_g\), where \(\omega_g\) is the squared size of the perturbation on group \(g\). We use 29 perturbations in five families: one that changes every weight by the same relative amount, four with random sizes per group, and eight each that are restricted to 1\% of the features, to 0.1\% of the features, and to a single block. For each set we compare the predicted with the exact costs on a logarithmic scale, after fitting one scale per family on separate sets, and report the median absolute error as a factor. A factor of 1.33 means that a predicted cost is typically within 33\% of the exact one.
+
+The sets come from ten corpora that resemble the data of Fisher applications: Python problems (MBPP), fictitious-author questions for unlearning (TOFU), hazardous-knowledge questions (WMDP-bio), sentiment classification (SST-2), natural language inference in English (MNLI) and German (XNLI), news (AG News), instructions (Alpaca), biomedical questions (PubMedQA) and Wikipedia prose. Each corpus gives three test sets of 64 examples, and an example is a prefix with its next token. Every fitted part of the estimator saw Wikipedia only.
+
+\begin{itemize}
+\item \textbf{The estimate from the small model is closer to the exact Fisher than any Fisher computed on other data.} On the 30 sets of 64 examples its error factor is 1.33 (95\% interval 1.26 to 1.44). A generic Fisher of the large model, computed on 2,000 Wikipedia examples, reaches 1.58, the exact Fisher of another set of the same corpus 1.57, and the exact Fisher of a set from another corpus 1.91. The estimate is more accurate than the Fisher of another corpus in each of the ten corpora.
+\item \textbf{The margin grows as the set shrinks.} For a single example the estimate is within a factor of 3.2, where the generic Fisher and the Fishers of other sets are off by a factor of 18 to 19 (Figure 2).
+\item \textbf{A forward pass of the small model alone already suffices for most of this.} Without its backward pass the factor is 1.41 at 64 examples and 3.5 for a single example. With a forward pass of the large model in place of the mapped states, the factors are 1.39 and 1.9.
+\item \textbf{Forward-only gradient estimators are far less accurate.} Synthetic gradients, linear gradient prediction, direct feedback and forward gradients all end up less accurate than the generic Fisher (Table 1).
+\item \textbf{The estimate is 5.6 times cheaper per example than exact gradients,} and 12.5 times cheaper without the backward pass of the small model (Figure 4).
+\end{itemize}
+
+\publicationfigure[0.86\linewidth]
+  {figures/fisher-from-a-small-model-fig2-set-size.png}
+  {/work/fisher-from-a-small-model/fig2-set-size.svg}
+  {Line plot of the error factor against the number of examples in the set, from 1 to 64, for three variants of the estimator and three Fishers computed on other data}
+  {Error factor of the predicted perturbation costs for Qwen3-4B against the size of the set, on 30 test sets from ten corpora. For sizes below 64 the targets are random subsets of each set. The three baselines are exact or generic Fishers of the large model computed on other data.}
+
+\section{The design of the estimator}\label{design}
+
+\subsection{What a forward pass determines}\label{forward-factors}
+
+The gradient of an MLP weight matrix is a sum over positions of an outer product between a backpropagated error and a forward activation. For the down projection, \(\nabla W_{\mathrm{down}}=\sum_t\delta_t a_t^{\top}\), so the energy of column \(j\) is \(\sum_t a_{t,j}^2\lVert\delta_t\rVert^2\). For the gate projection, the energy of row \(j\) is \(\sum_t (W_{\mathrm{down}}^{\top}\delta_t)_j^2\,(u_{t,j}\,\mathrm{silu}'(g_{t,j}))^2\,\lVert x_t\rVert^2\), and the up projection is analogous. The activations in these expressions are exact after a forward pass, and only the error \(\delta_t\) at the MLP output requires a backward pass.
+
+The estimator therefore takes the forward factors as they are and lets the four coefficients per group account for the error term. Taken alone, the factor of the down projection is the squared activation that activation-based pruning and merging methods use as an importance score \cite{wanda,regmean}. On Qwen3-0.6B, the Hellinger distance between estimated and exact shares over all groups is 0.46 for the mean profile, 0.40 for KPSA's kernel regression and 0.32 for the forward factors with fitted coefficients, and about 250 examples suffice for the fit.
+
+\subsection{States transfer between models, error directions do not}\label{transfer}
+
+The platonic representation hypothesis states that models trained on different data and objectives converge to a shared representation \cite{prh}. For language models a rotation and one scale already align the hidden states of two models well enough to swap them \cite{platoskey}. We measured this alignment for the two quantities that a gradient consists of. Between Qwen2.5-0.5B and Qwen3-0.6B, rotated hidden states have a cosine of 0.76 to 0.87 with the true states at every block. The backpropagated errors behave differently, with a cosine of 0.04 in the first block and 0.21 in the middle that reaches 0.79 only at the last block, where the error is close to the output error.
+
+\publicationfigure[0.7\linewidth]
+  {figures/fisher-from-a-small-model-fig3-transfer.png}
+  {/work/fisher-from-a-small-model/fig3-transfer.svg}
+  {Line plot of the cosine between transferred and true quantities at each of the 28 blocks of Qwen3-0.6B, high and flat for hidden states and rising from near zero for backpropagated errors}
+  {Cosine between quantities of Qwen2.5-0.5B after a rotation and one scale and the same quantities of Qwen3-0.6B, at the prediction position of held-out Wikipedia contexts, for the best-matching block of the small model. Hidden states are centered.}
+
+The signed gradient of a model is thus out of reach from another model, and the forward-only gradient estimators of Table 1 face the same obstacle when they predict the error from the model's own states. A Fisher needs less, since it consists of squared gradients, in which the forward factors are exact and the error enters only through its energy.
+
+\subsection{Gradient energy transfers}\label{energy}
+
+How much gradient each depth of the network receives for a given input is the part that no forward pass contains, and it is what the backward pass of the small model supplies. For Qwen3-4B, the mean energies of the generic examples are off by a typical factor of 6.1 for the 108 matrix energies of a single input. The log-linear model on the large model's own forward factors and output error reduces this factor to 1.80, and adding the 84 matrix energies of Qwen3-0.6B reduces it to 1.60. The energies of a model with 28 blocks and a seventh of the parameters therefore predict where the gradient of a model with 36 blocks concentrates.
+
+The mapped states improve with more forward passes. A map fit on 2,000 pairs from one block of the small model reaches a centered cosine of 0.59 with the states of Qwen3-4B, and a map on 32,000 pairs with the two neighbouring blocks reaches 0.71. The error factor on the sets of 64 examples falls from 1.43 to 1.33 with it.
+
+\subsection{Runtime analysis}\label{runtime}
+
+We measured all costs on one RTX 5090 in 32-bit precision, for prefixes of 32 tokens on average and at the best batch size of each pass. Exact gradients of Qwen3-4B with the energies of all weight groups take 8.60 ms per example. A forward and backward pass of Qwen3-0.6B takes 1.43 ms, and the maps, forward factors and coefficients add 0.10 ms, so the estimate is 5.6 times cheaper per example. Without the backward pass the small model takes 0.58 ms, which gives a factor of 12.5, and a forward pass of the large model takes 2.99 ms, which gives 2.8.
+
+The fits cost 134 seconds once per pair of models: 114 seconds for the forward passes of both models on the 32,000 prefixes of the maps, 17 seconds for the exact gradients of the large model on 2,000 examples, and 3 seconds for those of the small model. The estimate overtakes exact computation after about 19,000 examples. At \(10^5\) examples the speedup is 3.0, or 4.2 without the backward pass, and at \(10^6\) examples it is 5.2 and 10.5.
+
+\publicationfigure[0.7\linewidth]
+  {figures/fisher-from-a-small-model-fig4-speedup.png}
+  {/work/fisher-from-a-small-model/fig4-speedup.svg}
+  {Line plot of the speedup over exact gradients against the number of examples, rising from below one to the limits 5.6, 12.5 and 2.8 for the three variants}
+  {Speedup over exact gradients of Qwen3-4B, including the one-time fits, against the total number of examples whose Fisher is estimated. Dotted lines mark the limits without the one-time cost.}
+
+\subsection{Relationship to other estimators}\label{related}
+
+\textbf{KPSA.} KPSA estimates an input's normalized sensitivity profile by kernel regression over stored source profiles in a query space \cite{kpsa}. The estimator here keeps its groups and its amortization and changes two parts: the forward factors of each feature replace the query space, and the energies of the weight matrices add the magnitude that turns a profile into a Fisher.
+
+\textbf{Perturbation-based estimators.} The Fisher can be estimated from loss values alone by simultaneous perturbation \cite{spall2005}, and zeroth-order fine-tuning uses the same differences as gradient estimates \cite{mezo}. These estimators need many perturbed forward passes of the model itself to resolve single weight groups, while our estimate needs one pass of a smaller model.
+
+\textbf{Gradient estimators.} Synthetic gradients \cite{dni}, linear gradient prediction \cite{ciosek2025}, direct feedback \cite{dfa} and forward gradients \cite{baydin2022} replace the backward pass with a prediction of the backpropagated error. Table 1 lists the error factor of each on Qwen3-0.6B over all MLP weight groups, next to our forward factors, for sets of 33 to 110 Wikipedia contexts on one topic. The error factor is defined as above, with perturbations that mimic quantization, low-rank changes, fine-tuning updates and the removal of features. Every competitor receives the exact activations of the model and only has to supply the error at each MLP output. All of them are less accurate than the generic Fisher, which uses no information about the input, whereas the forward factors with fitted coefficients are more accurate than it without any additional pass.
+
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Estimator & Extra passes & Error factor \\
+\midrule
+\textbf{Ours, with energies of Qwen2.5-0.5B} & small model & \textbf{1.15} \\
+\textbf{Ours, forward factors only} & 0 & \textbf{1.21} \\
+Generic Fisher & 0 & 1.26 \\
+Forward gradients, eight directions per block & 224 & 1.27 \\
+Forward gradients, one direction per block & 28 & 1.31 \\
+Synthetic gradients, MLP module & 0 & 1.42 \\
+Direct feedback from the output error & 0 & 1.43 \\
+Linear gradient prediction & 0 & 1.45 \\
+Synthetic gradients, linear module & 0 & 1.55 \\
+Forward gradient, one shared direction & 1 & 1.99 \\
+\bottomrule
+\end{tabular}
+
+\section{Remaining open questions}\label{open}
+
+\begin{itemize}
+\item Does the transfer of gradient energy hold between model families and between modalities, as the alignment of hidden states does?
+\item Can the coefficients be fit without gradients of the large model, so that a model is never backpropagated at all?
+\item How well do the same forward factors estimate attention weights and Kronecker-factored Fishers?
+\item Can the small model contribute information about the sign of the gradient near the output, where error directions begin to align?
+\end{itemize}
+
+\begin{thebibliography}{99}
+\bibitem{qwen3} Qwen Team. \href{https://arxiv.org/abs/2505.09388}{Qwen3 Technical Report}. arXiv:2505.09388, 2025.
+\bibitem{prh} M. Huh, B. Cheung, T. Wang and P. Isola. \href{https://arxiv.org/abs/2405.07987}{The Platonic Representation Hypothesis}. \textit{ICML}, 2024.
+\bibitem{kpsa} D. Wiest, A. H. Ariq and A. M. Chowdhury. \href{https://arxiv.org/abs/2610.12737}{Kernelized Parameter Sensitivity Atlases for Amortized Conditional Interpretability}. arXiv:2610.12737, 2026.
+\bibitem{platoskey} Hazy Research. \href{https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key}{Plato's Key}. Blog post, 2026.
+\bibitem{wanda} M. Sun, Z. Liu, A. Bair and J. Z. Kolter. \href{https://arxiv.org/abs/2306.11695}{A Simple and Effective Pruning Approach for Large Language Models}. \textit{ICLR}, 2024.
+\bibitem{regmean} X. Jin, X. Ren, D. Preotiuc-Pietro and P. Cheng. \href{https://arxiv.org/abs/2212.09849}{Dataless Knowledge Fusion by Merging Weights of Language Models}. \textit{ICLR}, 2023.
+\bibitem{spall2005} J. C. Spall. \href{https://www.jhuapl.edu/SPSA/PDF-SPSA/Spall_JCGS05_000.pdf}{Monte Carlo Computation of the Fisher Information Matrix in Nonstandard Settings}. \textit{Journal of Computational and Graphical Statistics}, 14(4), 2005.
+\bibitem{mezo} S. Malladi, T. Gao, E. Nichani, A. Damian, J. D. Lee, D. Chen and S. Arora. \href{https://arxiv.org/abs/2305.17333}{Fine-Tuning Language Models with Just Forward Passes}. \textit{NeurIPS}, 2023.
+\bibitem{dni} M. Jaderberg, W. M. Czarnecki, S. Osindero, O. Vinyals, A. Graves, D. Silver and K. Kavukcuoglu. \href{https://arxiv.org/abs/1608.05343}{Decoupled Neural Interfaces using Synthetic Gradients}. \textit{ICML}, 2017.
+\bibitem{ciosek2025} K. Ciosek, N. Felicioni and J. Elenter Litwin. \href{https://arxiv.org/abs/2511.05187}{Linear Gradient Prediction with Control Variates}. arXiv:2511.05187, 2025.
+\bibitem{dfa} A. N\o{}kland. \href{https://arxiv.org/abs/1609.01596}{Direct Feedback Alignment Provides Learning in Deep Neural Networks}. \textit{NeurIPS}, 2016.
+\bibitem{baydin2022} A. G. Baydin, B. A. Pearlmutter, D. Syme, F. Wood and P. Torr. \href{https://arxiv.org/abs/2202.08587}{Gradients without Backpropagation}. arXiv:2202.08587, 2022.
+\end{thebibliography}
+
+\end{document}

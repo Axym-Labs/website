@@ -26,6 +26,8 @@ export interface WorkItem {
   /** false hides the item from the axym.org homepage only (default true). */
   homepage?: boolean;
   author?: string;
+  /** Correspondence email, shown next to the authors. */
+  correspondence?: string;
   /** Kind in the sheet's title block when the category does not say it, e.g. "library". */
   kind?: string;
   date: string;
@@ -58,6 +60,7 @@ const parseWorkItem = (markdownContent: string): WorkItem => {
     listed: attributes.listed,
     homepage: attributes.homepage,
     author: attributes.author,
+    correspondence: attributes.correspondence,
     kind: attributes.kind,
     date: (attributes.date as unknown) instanceof Date ? (attributes.date as unknown as Date).toISOString().slice(0, 10) : attributes.date,
     rank: attributes.rank,

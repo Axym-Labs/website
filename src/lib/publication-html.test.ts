@@ -3,6 +3,16 @@ import { iconForHref } from "./platform-icons";
 import { preparePublicationHtml, publicationHeadings } from "./publication-html";
 
 describe("preparePublicationHtml", () => {
+  it("adds the correspondence address next to the authors when the page has one", () => {
+    const head = "<p class='publication-authors'>Davide Wiest</p>";
+
+    expect(preparePublicationHtml(head)).toBe(head);
+    const html = preparePublicationHtml(head, { correspondence: "dw@axym.org" });
+    expect(html).toContain('<span class="publication-author-names">Davide Wiest</span>');
+    expect(html).toContain('Correspondence: <a href="mailto:dw@axym.org">dw@axym.org</a>');
+    expect(preparePublicationHtml(head, { correspondence: "not an address" })).toBe(head);
+  });
+
   it("restores ordinary spaces in verbatim blocks and adds a copy button", () => {
     const html = preparePublicationHtml("<pre class='verbatim' id='verbatim-1'>\n@misc{x,\n\u00a0\u00a0year\u00a0=\u00a0{2026}\n}\n</pre>");
 

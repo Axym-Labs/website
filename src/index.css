@@ -245,6 +245,16 @@ All colors MUST be HSL.
   font-weight: 500;
 }
 
+.publication-canvas .latex-publication .publication-correspondence {
+  margin-left: 0.8rem;
+  padding-left: 0.8rem;
+  border-left: 1px solid hsl(var(--foreground) / 0.2);
+  color: hsl(var(--muted-foreground));
+  font-size: 0.92rem;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
 .publication-canvas .latex-publication .publication-affiliations,
 .publication-canvas .latex-publication .publication-date {
   color: hsl(var(--muted-foreground));

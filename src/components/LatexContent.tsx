@@ -37,9 +37,11 @@ const loadMathJax = () => {
 
 interface LatexContentProps {
   children: string;
+  /** Correspondence email of the page (front matter), shown next to the authors. */
+  correspondence?: string;
 }
 
-const LatexContent = ({ children }: LatexContentProps) => {
+const LatexContent = ({ children, correspondence }: LatexContentProps) => {
   const container = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -51,7 +53,7 @@ const LatexContent = ({ children }: LatexContentProps) => {
     return () => (window as MathJaxWindow).MathJax?.typesetClear?.([element]);
   }, [children]);
 
-  const html = useMemo(() => preparePublicationHtml(children), [children]);
+  const html = useMemo(() => preparePublicationHtml(children, { correspondence }), [children, correspondence]);
 
   // One delegated handler serves every copy button in the rendered HTML.
   const handleClick = (event: MouseEvent<HTMLDivElement>) => {

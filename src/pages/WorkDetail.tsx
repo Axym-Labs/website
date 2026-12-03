@@ -13,7 +13,7 @@ import { publicationHeadings } from "@/lib/publication-html";
 import { setPageMetadata } from "@/lib/seo";
 
 const Content = ({ item }: { item: WorkItem }) =>
-  item.content_format === "html" ? <LatexContent>{item.content}</LatexContent> : <MarkdownContent>{item.content}</MarkdownContent>;
+  item.content_format === "html" ? <LatexContent correspondence={item.correspondence}>{item.content}</LatexContent> : <MarkdownContent>{item.content}</MarkdownContent>;
 
 const Breadcrumb = ({ item }: { item: WorkItem }) => (
   <p className="mb-8 flex flex-wrap items-center gap-x-4 gap-y-1 sm:gap-x-3 text-[0.72rem] font-semibold uppercase tracking-[0.14em]">

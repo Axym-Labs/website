@@ -16,11 +16,17 @@ const COPY_BUTTON =
  * - section headings get stable ids for the table of contents.
  * - an affiliation line that only says "Axym Labs" is dropped: the site
  *   already says where the work comes from, and other affiliations stay.
+ * - the authors line gets "Correspondence: <email>" when the page's front
+ *   matter has a correspondence field.
  * - booktabs \cmidrule leaves a stray <span> inside <tr> and a row of empty
  *   cells, whose column span tex4ht gets wrong; the row is marked and hidden.
  */
-export function preparePublicationHtml(html: string): string {
+export function preparePublicationHtml(html: string, options: { correspondence?: string } = {}): string {
+  const correspondence = correspondenceHtml(options.correspondence);
   return html
+    .replace(/(<p class=['"]publication-authors['"]>)([\s\S]*?)(<\/p>)/, (_match, open: string, names: string, close: string) =>
+      correspondence ? `${open}<span class="publication-author-names">${names}</span>${correspondence}${close}` : `${open}${names}${close}`,
+    )
     .replace(/<p class=['"]publication-affiliations['"]>\s*Axym\s+Labs\s*<\/p>/g, "")
     .replace(/<pre class='verbatim'([^>]*)>([\s\S]*?)<\/pre>/g, (_match, attributes: string, body: string) =>
       `<div class="publication-code">${COPY_BUTTON}<pre class='verbatim'${attributes}>${body.replace(/\u00a0|&nbsp;|&#x00A0;|&#160;/g, " ")}</pre></div>`,
@@ -39,6 +45,12 @@ export function preparePublicationHtml(html: string): string {
     .replace(/<(h[23]) class=['"]((?:like)?(?:sub)?sectionHead)['"]>([\s\S]*?)<\/\1>/g, (_match, tag: string, cls: string, inner: string) =>
       `<${tag} class="${cls}" id="${headingId(inner)}">${inner}</${tag}>`,
     );
+}
+
+/** "Correspondence: <email>" for the authors line; empty for a missing or malformed address. */
+export function correspondenceHtml(email?: string): string {
+  if (!email || !/^[\w.+-]+@[\w-]+(\.[\w-]+)+$/.test(email)) return "";
+  return `<span class="publication-correspondence">Correspondence: <a href="mailto:${email}">${email}</a></span>`;
 }
 
 const headingText = (inner: string) =>

@@ -92,7 +92,12 @@ const KpsaDemo = () => {
             <header className="publication-head">
               <div className="publication-title-block">
                 <h1 className="publication-title">{TITLE}</h1>
-                <p className="publication-authors">Davide Wiest</p>
+                <p className="publication-authors">
+                  <span className="publication-author-names">Davide Wiest</span>
+                  <span className="publication-correspondence">
+                    Correspondence: <a href="mailto:dw@axym.org">dw@axym.org</a>
+                  </span>
+                </p>
               </div>
             </header>
             <p>

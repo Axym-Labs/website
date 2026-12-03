@@ -5,6 +5,7 @@ category: demo
 eyebrow: INTERACTIVE DEMO
 summary: Pick an image or a word and see which MLP features of a vision or language model KPSA ranks for it, as features to deactivate or as a sparse sensitivity circuit across depth.
 author: Davide Wiest
+correspondence: dw@axym.org
 draft: false
 listed: false
 date: 2026-11-17

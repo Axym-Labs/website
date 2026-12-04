@@ -10,6 +10,7 @@ const routes = [
   "/work/axosim/",
   "/work/axobench/",
   "/work/fisher-from-a-small-model/",
+  "/work/fisher-atlas/",
   "/work/axosim-fly-geometry/",
   "/work/hierarchical-data-hypothesis/",
   "/work/kpsa-class-sensitivity/",

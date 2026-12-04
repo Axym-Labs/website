@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="stylesheet" href="/publication.css" />
+    <meta charset="UTF-8" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Forward Passes Match the Fisher in Its Own Applications, Even Through Platonic Representations | Axym Labs</title>
+    <meta name="description" content="Fisher methods compute squared gradients on the data of every task. On Qwen3-4B we replace them by one forward pass on the task's texts and a table of backward energies that is computed once. The replacement matches or beats the exact Fisher in pruning, unlearning and model merging, comes within 4% of it in sparse fine-tuning, and keeps most of the effect when the forward pass is that of a model seven times smaller." />
+    <meta name="author" content="Axym Labs" />
+    <link rel="canonical" href="https://axym.org/work/fisher-atlas/" />
+
+
+    <meta property="og:title" content="Forward Passes Match the Fisher in Its Own Applications, Even Through Platonic Representations | Axym Labs" />
+    <meta property="og:description" content="Fisher methods compute squared gradients on the data of every task. On Qwen3-4B we replace them by one forward pass on the task's texts and a table of backward energies that is computed once. The replacement matches or beats the exact Fisher in pruning, unlearning and model merging, comes within 4% of it in sparse fine-tuning, and keeps most of the effect when the forward pass is that of a model seven times smaller." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://axym.org/work/fisher-atlas/" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"Organization","name":"Axym Labs","url":"https://axym.org/","email":"contact@axym.org","sameAs":["https://github.com/Axym-Labs"]}
+    </script>
+    <script type="module" crossorigin src="/assets/index-Djkk7uXJ.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DnP3M7og.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","name":"Forward Passes Match the Fisher in Its Own Applications, Even Through Platonic Representations","headline":"Forward Passes Match the Fisher in Its Own Applications, Even Through Platonic Representations","description":"Fisher methods compute squared gradients on the data of every task. On Qwen3-4B we replace them by one forward pass on the task's texts and a table of backward energies that is computed once. The replacement matches or beats the exact Fisher in pruning, unlearning and model merging, comes within 4% of it in sparse fine-tuning, and keeps most of the effect when the forward pass is that of a model seven times smaller.","url":"https://axym.org/work/fisher-atlas/","author":[{"@type":"Person","name":"Davide Wiest"}],"publisher":{"@type":"Organization","name":"Axym Labs","url":"https://axym.org"},"datePublished":"2026-12-04T00:00:00.000Z"}</script>
+  </head>
+
+  <body>
+    <div id="root"><div role="region" aria-label="Notifications (F8)" tabindex="-1" style="pointer-events: none;"><ol tabindex="-1" class="fixed top-0 z-[100] flex max-h-screen w-full flex-col-reverse p-4 sm:bottom-0 sm:right-0 sm:top-auto sm:flex-col md:max-w-[420px]"></ol></div><section aria-label="Notifications alt+T" tabindex="-1" aria-live="polite" aria-relevant="additions text" aria-atomic="false"></section><div class="min-h-screen bg-background"><nav class="fixed inset-x-0 top-0 z-50 border-b border-foreground/[0.08] bg-white/90 px-5 backdrop-blur-md sm:px-6 lg:px-8"><div class="mx-auto flex h-[var(--nav-h)] max-w-site items-center justify-between"><a aria-label="Axym Labs home" class="inline-flex shrink-0 items-baseline text-[1.05rem] font-semibold tracking-[-0.02em] text-foreground transition-colors hover:text-primary focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary" href="/">Axym<span class="hidden sm:inline">&nbsp;Labs</span></a><div class="flex items-center gap-4 sm:gap-7"><a class="text-[0.9rem] transition-colors hover:text-primary text-foreground/70" href="/work/">Work</a><a class="text-[0.9rem] transition-colors hover:text-primary text-primary" aria-current="page" href="/#updates">Updates</a><a class="text-[0.9rem] transition-colors hover:text-primary text-foreground/70" href="/about/">About</a><a class="text-[0.9rem] transition-colors hover:text-primary text-foreground/70" href="/contact/">Contact</a><a href="https://axo.axym.org" target="_blank" rel="noopener noreferrer" class="hidden items-center gap-0.5 text-[0.9rem] text-foreground/70 transition-colors hover:text-primary md:inline-flex">AxoSim<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right h-3.5 w-3.5" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div></div></nav><main class="pt-[var(--nav-h)]"><article class="publication-canvas update-page w-full px-5 pb-24 pt-14 sm:px-8 sm:pt-20 md:px-12"><div class="mx-auto grid w-full max-w-[66rem] gap-12 lg:grid-cols-[12.5rem_minmax(0,44rem)] lg:gap-16"><aside class="hidden lg:block"><div class="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto pb-8"><nav aria-label="Contents" class="text-[0.84rem] leading-snug"><p class="mb-3 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Contents</p><ol class="space-y-0.5 border-l border-foreground/10"><li><a href="#definition" aria-current="location" class="-ml-px block border-l py-1 transition-colors pl-3 border-primary text-primary">Definition</a></li><li><a href="#results" class="-ml-px block border-l py-1 transition-colors pl-3 border-transparent text-muted-foreground hover:text-foreground">Results</a></li><li><a href="#the-design-of-the-estimator" class="-ml-px block border-l py-1 transition-colors pl-3 border-transparent text-muted-foreground hover:text-foreground">The design of the estimator</a></li><li><a href="#where-a-set-of-texts-enters-the-fisher" class="-ml-px block border-l py-1 transition-colors pl-6 text-[0.8rem] border-transparent text-muted-foreground hover:text-foreground">Where a set of texts enters the Fisher</a></li><li><a href="#calibration-across-layers" class="-ml-px block border-l py-1 transition-colors pl-6 text-[0.8rem] border-transparent text-muted-foreground hover:text-foreground">Calibration across layers</a></li><li><a href="#through-a-smaller-model" class="-ml-px block border-l py-1 transition-colors pl-6 text-[0.8rem] border-transparent text-muted-foreground hover:text-foreground">Through a smaller model</a></li><li><a href="#runtime" class="-ml-px block border-l py-1 transition-colors pl-6 text-[0.8rem] border-transparent text-muted-foreground hover:text-foreground">Runtime</a></li><li><a href="#relationship-to-other-methods" class="-ml-px block border-l py-1 transition-colors pl-6 text-[0.8rem] border-transparent text-muted-foreground hover:text-foreground">Relationship to other methods</a></li><li><a href="#remaining-open-questions" class="-ml-px block border-l py-1 transition-colors pl-3 border-transparent text-muted-foreground hover:text-foreground">Remaining open questions</a></li><li><a href="#references" class="-ml-px block border-l py-1 transition-colors pl-3 border-transparent text-muted-foreground hover:text-foreground">References</a></li><li><a href="#citation" class="-ml-px block border-l py-1 transition-colors pl-3 border-transparent text-muted-foreground hover:text-foreground">Citation</a></li></ol></nav></div></aside><div class="min-w-0"><p class="mb-8 flex flex-wrap items-center gap-x-4 gap-y-1 sm:gap-x-3 text-[0.72rem] font-semibold uppercase tracking-[0.14em]"><a class="text-muted-foreground transition-colors hover:text-primary" href="/#updates">Research update</a><span aria-hidden="true" class="hidden h-px w-5 bg-foreground/20 sm:inline-block"></span><span class="text-primary">PARAMETER SENSITIVITY</span><span aria-hidden="true" class="hidden h-px w-5 bg-foreground/20 sm:inline-block"></span><time datetime="2026-12-04" class="font-medium normal-case tracking-normal text-muted-foreground">Dec 4, 2026</time></p><div><!-- Generated by publish-work/render-latex-publications.py. -->
+<div class="latex-publication">
+<header class="publication-head"> <div class="publication-title-block"><h1 class="publication-title">Forward Passes Match the Fisher in Its Own Applications, Even Through
+Platonic Representations</h1><p class="publication-authors"><span class="publication-author-names">Davide Wiest</span><span class="publication-correspondence">Correspondence: <a href="mailto:dw@axym.org">dw@axym.org</a></span></p></div></header>
+<!-- l. 27 --><p class="noindent">The Fisher information measures how strongly the loss on a set of data depends
+on each parameter of a model, and a family of methods is built on it: Fisher
+pruning, unlearning by selective dampening, Fisher merging and Fisher masks
+for sparse fine-tuning <span class="cite">[<a href="#Xtheis2018">4</a>,&nbsp;<a href="#Xssd">6</a>,&nbsp;<a href="#Xfishermerging">7</a>,&nbsp;<a href="#Xfishmask">8</a>]</span>. All of them obtain the Fisher from backward
+passes on the data of the task at hand. We show that these backward passes are
+not needed. A Fisher atlas stores one number per feature of the model, its
+backward energy on generic text, and combines it with a single forward pass on
+the task’s texts.
+</p><!-- l. 29 --><p class="indent">   On Qwen3-4B <span class="cite">[<a href="#Xqwen3">1</a>]</span>, we insert this estimate into four published Fisher methods
+in place of the exact Fisher. It prunes at least as well as the exact Fisher, unlearns
+better, merges ten fine-tuned models as well, and selects sparse fine-tuning
+masks with 96% of the gain of a Fisher mask. From eight texts or fewer it is also
+closer to the Fisher of the task than the exact Fisher of those same texts, and it
+takes 4.2 times less compute. This runs against the recent direction of model
+compression, where methods add gradient information back to activation-based
+scores <span class="cite">[<a href="#Xllmsurgeon">15</a>]</span>, and for unlearning, merging and sparse fine-tuning we are not aware
+of an earlier comparison.
+</p><!-- l. 31 --><p class="indent">   Surprisingly, most of the effect survives when the large model is not run on
+the texts at all. The platonic representation hypothesis suggests that
+the hidden states of two language models agree up to a linear map <span class="cite">[<a href="#Xprh">2</a>]</span>,
+so the forward pass can be that of Qwen3-0.6B, a model seven times
+smaller. With its mapped activations the estimate still prunes as well as
+the exact Fisher with a budget per layer, forgets 83% to 97% as much in
+unlearning, and reaches 0.38 of the 0.43 nats of a Fisher mask in sparse
+fine-tuning. The atlas continues <a href="https://axym.org/work/kpsa/">KPSA</a> <span class="cite">[<a href="#Xkpsa">3</a>]</span>, which amortizes normalized
+sensitivity profiles, and a <a href="https://axym.org/work/fisher-from-a-small-model/">companion update</a> studies the cross-model
+version.
+<a id="x1-2r1"></a>
+</p>
+   <figure class="publication-figure"><img alt="Diagram of the Fisher atlas in two rows. For every task, the texts pass forward through the model and give the activation energy of every feature. Once, generic text passes forward and backward through the model and gives the backward energy of every feature. The product of the two is the Fisher estimate" decoding="async" loading="lazy" src="/work/fisher-atlas/fig1-overview.svg"><figcaption><span class="pplb7t-x-x-109">Figure 1. </span>How the estimate is composed. Once per model, a forward and a
+backward pass on generic text give the backward energy of every feature, which
+is stored. For every task, one forward pass on its texts gives the activation energy
+of every feature, and the product of the two replaces the Fisher of the
+task.</figcaption></figure>
+   
+                                                                     
+
+                                                                     
+   <h2 class="sectionHead" id="definition">  <a id="x1-1000"></a>Definition</h2>
+<!-- l. 41 --><p class="noindent">We work with the Fisher that structured methods use. Every MLP feature <span class="mathjax-inline"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="0" style="font-size: 133.1%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D457 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>j</mi></math></mjx-assistive-mml></mjx-container></span> of the
+transformer has a gain <span class="mathjax-inline"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="1" style="font-size: 133.1%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D45A TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em;"><mjx-mi class="mjx-i" size="s"><mjx-c class="mjx-c1D457 TEX-I"></mjx-c></mjx-mi></mjx-script></mjx-msub></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>m</mi><mi>j</mi></msub></math></mjx-assistive-mml></mjx-container></span> that multiplies its activation, and the Fisher of a set of
+texts is the mean over the texts of the squared gradient of the loss with respect to <span class="mathjax-inline"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="2" style="font-size: 133.1%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D45A TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em;"><mjx-mi class="mjx-i" size="s"><mjx-c class="mjx-c1D457 TEX-I"></mjx-c></mjx-mi></mjx-script></mjx-msub></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>m</mi><mi>j</mi></msub></math></mjx-assistive-mml></mjx-container>
+</span><span class="cite">[<a href="#Xtheis2018">4</a>,&nbsp;<a href="#Xkwon2022">5</a>]</span>. It is at the same time the diagonal Fisher of the parameters that (IA)<span class="mathjax-inline"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="3" style="font-size: 133.1%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-msup><mjx-mi class="mjx-n"></mjx-mi><mjx-script style="vertical-align: 0.363em;"><mjx-mn class="mjx-n" size="s"><mjx-c class="mjx-c33"></mjx-c></mjx-mn></mjx-script></mjx-msup></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi></mi><mn>3</mn></msup></math></mjx-assistive-mml></mjx-container></span>
+fine-tunes <span class="cite">[<a href="#Xia3">9</a>]</span>. Qwen3-4B has 36 layers with 9,728 MLP features each, hence
+350,208 gains.
+</p><!-- l. 43 --><p class="indent">   The gradient with respect to a gain is a sum over positions of the feature’s
+activation times the gradient that arrives at it, <span class="mathjax-inline"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="4" style="font-size: 133.1%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D715"></mjx-c></mjx-mi><mjx-mi class="mjx-i"><mjx-c class="mjx-c2113"></mjx-c></mjx-mi><mjx-texatom texclass="ORD"><mjx-mo class="mjx-n"><mjx-c class="mjx-c2F"></mjx-c></mjx-mo></mjx-texatom><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D715"></mjx-c></mjx-mi><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D45A TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em;"><mjx-mi class="mjx-i" size="s"><mjx-c class="mjx-c1D457 TEX-I"></mjx-c></mjx-mi></mjx-script></mjx-msub><mjx-mo class="mjx-n" space="4"><mjx-c class="mjx-c3D"></mjx-c></mjx-mo><mjx-munder space="4" limits="false"><mjx-mo class="mjx-sop"><mjx-c class="mjx-c2211 TEX-S1"></mjx-c></mjx-mo><mjx-script style="vertical-align: -0.285em;"><mjx-mi class="mjx-i" size="s"><mjx-c class="mjx-c1D461 TEX-I"></mjx-c></mjx-mi></mjx-script></mjx-munder><mjx-msub space="2"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D44E TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em;"><mjx-mi class="mjx-i" size="s"><mjx-c class="mjx-c1D457 TEX-I"></mjx-c></mjx-mi></mjx-script></mjx-msub><mjx-mo class="mjx-n"><mjx-c class="mjx-c28"></mjx-c></mjx-mo><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D461 TEX-I"></mjx-c></mjx-mi><mjx-mo class="mjx-n"><mjx-c class="mjx-c29"></mjx-c></mjx-mo><mjx-mstyle><mjx-mspace style="width: 0.167em;"></mjx-mspace></mjx-mstyle><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D452 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em;"><mjx-mi class="mjx-i" size="s"><mjx-c class="mjx-c1D457 TEX-I"></mjx-c></mjx-mi></mjx-script></mjx-msub><mjx-mo class="mjx-n"><mjx-c class="mjx-c28"></mjx-c></mjx-mo><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D461 TEX-I"></mjx-c></mjx-mi><mjx-mo class="mjx-n"><mjx-c class="mjx-c29"></mjx-c></mjx-mo></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>∂</mi><mi>ℓ</mi><mrow data-mjx-texclass="ORD"><mo>/</mo></mrow><mi>∂</mi><msub><mi>m</mi><mi>j</mi></msub><mo>=</mo><munder><mo data-mjx-texclass="OP">∑</mo><mi>t</mi></munder><msub><mi>a</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mstyle scriptlevel="0"><mspace width="0.167em"></mspace></mstyle><msub><mi>e</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></math></mjx-assistive-mml></mjx-container></span>. The activation is known after a
+forward pass, whereas the arriving gradient requires a backward pass. The atlas
+therefore stores the mean squared arriving gradient <span class="mathjax-inline"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="5" style="font-size: 133.1%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D44F TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em;"><mjx-mi class="mjx-i" size="s"><mjx-c class="mjx-c1D457 TEX-I"></mjx-c></mjx-mi></mjx-script></mjx-msub></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>b</mi><mi>j</mi></msub></math></mjx-assistive-mml></mjx-container></span> of every feature, measured
+once on generic Wikipedia text, and the estimate for any set of texts
+is </p><div class="mathjax-block"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" display="true" tabindex="0" ctxtmenu_counter="6" style="font-size: 133.1%; position: relative;"><mjx-math display="true" class="MJX-TEX" aria-hidden="true" style="margin-left: 0px; margin-right: 0px;"><mjx-msub><mjx-texatom texclass="ORD"><mjx-mover><mjx-over style="padding-bottom: 0.105em; padding-left: 0.484em; margin-bottom: -0.531em;"><mjx-mo class="mjx-n" style="width: 0px; margin-left: -0.25em;"><mjx-c class="mjx-c5E"></mjx-c></mjx-mo></mjx-over><mjx-base><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D439 TEX-I"></mjx-c></mjx-mi></mjx-base></mjx-mover></mjx-texatom><mjx-script style="vertical-align: -0.15em; margin-left: -0.106em;"><mjx-mi class="mjx-i" size="s"><mjx-c class="mjx-c1D457 TEX-I"></mjx-c></mjx-mi></mjx-script></mjx-msub><mjx-mstyle><mjx-mspace style="width: 0.278em;"></mjx-mspace></mjx-mstyle><mjx-mo class="mjx-n" space="4"><mjx-c class="mjx-c3D"></mjx-c></mjx-mo><mjx-mstyle><mjx-mspace style="width: 0.278em;"></mjx-mspace></mjx-mstyle><mjx-msub space="4"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em;"><mjx-mi class="mjx-i" size="s"><mjx-c class="mjx-c1D457 TEX-I"></mjx-c></mjx-mi></mjx-script></mjx-msub><mjx-mstyle><mjx-mspace style="width: 0.167em;"></mjx-mspace></mjx-mstyle><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D44F TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em;"><mjx-mi class="mjx-i" size="s"><mjx-c class="mjx-c1D457 TEX-I"></mjx-c></mjx-mi></mjx-script></mjx-msub><mjx-mo class="mjx-n"><mjx-c class="mjx-c2C"></mjx-c></mjx-mo></mjx-math><mjx-assistive-mml unselectable="on" display="block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msub><mrow data-mjx-texclass="ORD"><mover><mi>F</mi><mo stretchy="false">^</mo></mover></mrow><mi>j</mi></msub><mstyle scriptlevel="0"><mspace width="0.278em"></mspace></mstyle><mo>=</mo><mstyle scriptlevel="0"><mspace width="0.278em"></mspace></mstyle><msub><mi>A</mi><mi>j</mi></msub><mstyle scriptlevel="0"><mspace width="0.167em"></mspace></mstyle><msub><mi>b</mi><mi>j</mi></msub><mo>,</mo></math></mjx-assistive-mml></mjx-container></div><p> where <span class="mathjax-inline"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="7" style="font-size: 133.1%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em;"><mjx-mi class="mjx-i" size="s"><mjx-c class="mjx-c1D457 TEX-I"></mjx-c></mjx-mi></mjx-script></mjx-msub></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>A</mi><mi>j</mi></msub></math></mjx-assistive-mml></mjx-container></span> is the activation energy of the feature on the set, the sum of
+its squared activations. For the cross-model variant, <span class="mathjax-inline"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="8" style="font-size: 133.1%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em;"><mjx-mi class="mjx-i" size="s"><mjx-c class="mjx-c1D457 TEX-I"></mjx-c></mjx-mi></mjx-script></mjx-msub></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>A</mi><mi>j</mi></msub></math></mjx-assistive-mml></mjx-container></span> comes from the
+hidden states of a smaller model that are mapped linearly into the large
+model.
+   
+   </p><h2 class="sectionHead" id="results">  <a id="x1-2000"></a>Results</h2>
+<!-- l. 51 --><p class="noindent">The tasks are ten corpora that resemble the data of Fisher applications: Python
+problems (MBPP), fictitious-author questions for unlearning (TOFU),
+hazardous-knowledge questions (WMDP-bio), sentiment classification (SST-2),
+natural language inference in English (MNLI) and German (XNLI), news (AG
+News), instructions (Alpaca), biomedical questions (PubMedQA) and Wikipedia
+prose. Every score is computed from 64 texts of a task and every effect is
+measured on held-out texts of the same task. Each method is run as published,
+once with the exact Fisher of the 64 texts and once with the estimate in its
+place.
+</p>
+     <ul class="itemize1">
+     <li class="itemize"><span class="pplb7t-x-x-109">The  estimate  is  as  close  to  the  Fisher  of  a  task  as  a  second  exact
+     Fisher. </span>Its rank correlation with the exact Fisher of the same 64 texts
+     is 0.80 over all features, and the exact Fisher of 64 other texts of the
+     task reaches 0.81. A Fisher of generic text reaches 0.48.
+                                                                     
+
+                                                                     
+     </li>
+     <li class="itemize"><span class="pplb7t-x-x-109">With few texts it is closer than the exact Fisher itself. </span>Against the
+     Fisher of 64 held-out texts of the task, the estimate from a single text
+     correlates at 0.63 and the exact Fisher of that text at 0.43. The exact
+     Fisher draws level at 16 texts (Figure 2).
+     </li>
+     <li class="itemize"><span class="pplb7t-x-x-109">It prunes at least as well as the exact Fisher. </span>Removing 30% of the
+     features with a budget per layer raises the loss by 0.21 nats with the
+     estimate and by 0.25 with the exact Fisher, and the estimate is ahead
+     in nine of ten tasks. With one budget for the whole network the two
+     are level, at 0.36 and 0.34.
+     </li>
+     <li class="itemize"><span class="pplb7t-x-x-109">It unlearns better. </span>With the rule of Selective Synaptic Dampening, the
+     estimate raises the loss on the forget task by 1.26 nats at a cost of 0.02
+     nats on the other tasks, where the exact Fisher reaches 0.86.
+     </li>
+     <li class="itemize"><span class="pplb7t-x-x-109">It merges as well. </span>Fisher merging of ten fine-tuned gain vectors keeps
+     0.23  of  the  0.50  nats  that  the  individual  vectors  gain,  the  estimate
+     keeps 0.24, and plain averaging keeps 0.13. The order is the same for
+     three, five and seven merged models.
+     </li>
+     <li class="itemize"><span class="pplb7t-x-x-109">It selects sparse fine-tuning masks nearly as well. </span>Training the 2% of
+     gains selected by a Fisher mask lowers the loss by 0.43 nats, compared
+     with 0.41 for the estimate, 0.30 for an activation score and 0.21 for a
+     random mask. At 8% the two are level at 0.47, and at 0.5% the estimate
+     reaches 0.33 of the Fisher mask’s 0.38 nats.
+     </li>
+     <li class="itemize"><span class="pplb7t-x-x-109">A forward pass of a model seven times smaller is enough for most
+     of this. </span>With the activations mapped from Qwen3-0.6B, the estimate
+                                                                     
+
+                                                                     
+     reaches 0.38 nats in sparse fine-tuning, keeps 0.20 nats in merging,
+     prunes as well as the exact Fisher with a budget per layer, and forgets
+     0.83 nats in unlearning, each without a pass of Qwen3-4B on the task’s
+     texts.</li></ul>
+<p><a id="x1-2001r2"></a>
+   </p><figure class="publication-figure"><img alt="Line plot of the rank correlation with the task's Fisher against the number of texts, from 1 to 64, for the exact Fisher, the two atlas estimates and a generic Fisher" decoding="async" loading="lazy" src="/work/fisher-atlas/fig2-fidelity.svg"><figcaption><span class="pplb7t-x-x-109">Figure 2. </span>Rank correlation over all 350,208 features between a score
+computed from the first texts of a task and the exact Fisher of 64 other texts of
+that task, as a mean over the ten tasks.</figcaption></figure>
+<p><a id="x1-2002r3"></a>
+   </p><figure class="publication-figure"><img alt="Four line plots, one per Fisher method: loss increase against the share of pruned features, forgetting against the cost on other tasks, loss change against the number of merged models, and loss change against the share of trained gains" decoding="async" loading="lazy" src="/work/fisher-atlas/fig3-applications.svg"><figcaption><span class="pplb7t-x-x-109">Figure 3. </span>The four Fisher methods on Qwen3-4B with different scores in
+place of the Fisher, as means over the ten tasks. Pruning uses a budget per layer.
+The forward-only alternative is Wanda-sp for pruning <span class="cite">[<a href="#Xflap">11</a>]</span>, selective pruning for
+unlearning <span class="cite">[<a href="#Xselectivepruning">12</a>]</span>, and the activation score described below for merging and
+sparse fine-tuning, where no forward-only method is published. Without
+information about the task, pruning and unlearning use a Fisher of generic text,
+merging averages the models, and sparse fine-tuning uses a random
+mask.</figcaption></figure>
+   <div class="tabular">
+ <table class="tabular" id="TBL-1"><colgroup id="TBL-1-1g"><col id="TBL-1-1"><col id="TBL-1-2"><col id="TBL-1-3"><col id="TBL-1-4"><col id="TBL-1-5"><col id="TBL-1-6"></colgroup><tbody><tr id="TBL-1-1-" style="vertical-align:baseline;"><td class="td01" id="TBL-1-1-1" style="white-space:normal; text-align:left;">Fisher method                      </td><td class="td11" id="TBL-1-1-2" style="white-space:normal; text-align:right;"> Exact  </td><td class="td11" id="TBL-1-1-3" style="white-space:normal; text-align:right;"> <span class="pplb7t-x-x-109">Atlas  </span></td><td class="td11" id="TBL-1-1-4" style="white-space:normal; text-align:right;"> <span class="pplb7t-x-x-109">Small model  </span></td><td class="td11" id="TBL-1-1-5" style="white-space:normal; text-align:right;"> Forward-only  </td><td class="td10" id="TBL-1-1-6" style="white-space:normal; text-align:right;"> No task</td>
+</tr><tr id="TBL-1-2-" style="vertical-align:baseline;"><td class="td01" id="TBL-1-2-1" style="white-space:normal; text-align:left;">Pruning, budget per layer <span class="mathjax-inline"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="9" style="font-size: 130.2%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mo class="mjx-n"><mjx-c class="mjx-c2193"></mjx-c></mjx-mo></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">↓</mo></math></mjx-assistive-mml></mjx-container></span>  </td><td class="td11" id="TBL-1-2-2" style="white-space:normal; text-align:right;">  0.25  </td><td class="td11" id="TBL-1-2-3" style="white-space:normal; text-align:right;">  <span class="pplb7t-x-x-109">0.21  </span></td><td class="td11" id="TBL-1-2-4" style="white-space:normal; text-align:right;">         <span class="pplb7t-x-x-109">0.19  </span></td><td class="td11" id="TBL-1-2-5" style="white-space:normal; text-align:right;">         0.19  </td><td class="td10" id="TBL-1-2-6" style="white-space:normal; text-align:right;">    0.74</td>
+</tr><tr id="TBL-1-3-" style="vertical-align:baseline;"><td class="td01" id="TBL-1-3-1" style="white-space:normal; text-align:left;">Pruning, one budget <span class="mathjax-inline"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="10" style="font-size: 130.2%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mo class="mjx-n"><mjx-c class="mjx-c2193"></mjx-c></mjx-mo></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">↓</mo></math></mjx-assistive-mml></mjx-container></span>            </td><td class="td11" id="TBL-1-3-2" style="white-space:normal; text-align:right;">  0.34  </td><td class="td11" id="TBL-1-3-3" style="white-space:normal; text-align:right;">  <span class="pplb7t-x-x-109">0.36  </span></td><td class="td11" id="TBL-1-3-4" style="white-space:normal; text-align:right;">         <span class="pplb7t-x-x-109">0.43  </span></td><td class="td11" id="TBL-1-3-5" style="white-space:normal; text-align:right;">         4.89  </td><td class="td10" id="TBL-1-3-6" style="white-space:normal; text-align:right;">    0.85</td>
+</tr><tr id="TBL-1-4-" style="vertical-align:baseline;"><td class="td01" id="TBL-1-4-1" style="white-space:normal; text-align:left;">Unlearning <span class="mathjax-inline"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="11" style="font-size: 130.2%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mo class="mjx-n"><mjx-c class="mjx-c2191"></mjx-c></mjx-mo></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">↑</mo></math></mjx-assistive-mml></mjx-container></span>                            </td><td class="td11" id="TBL-1-4-2" style="white-space:normal; text-align:right;">  0.86  </td><td class="td11" id="TBL-1-4-3" style="white-space:normal; text-align:right;">  <span class="pplb7t-x-x-109">1.26  </span></td><td class="td11" id="TBL-1-4-4" style="white-space:normal; text-align:right;">         <span class="pplb7t-x-x-109">0.83  </span></td><td class="td11" id="TBL-1-4-5" style="white-space:normal; text-align:right;">         1.28  </td><td class="td10" id="TBL-1-4-6" style="white-space:normal; text-align:right;">    0.03</td>
+</tr><tr id="TBL-1-5-" style="vertical-align:baseline;"><td class="td01" id="TBL-1-5-1" style="white-space:normal; text-align:left;">Merging <span class="mathjax-inline"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="12" style="font-size: 130.2%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mo class="mjx-n"><mjx-c class="mjx-c2191"></mjx-c></mjx-mo></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">↑</mo></math></mjx-assistive-mml></mjx-container></span>                                 </td><td class="td11" id="TBL-1-5-2" style="white-space:normal; text-align:right;">  0.23  </td><td class="td11" id="TBL-1-5-3" style="white-space:normal; text-align:right;">  <span class="pplb7t-x-x-109">0.24  </span></td><td class="td11" id="TBL-1-5-4" style="white-space:normal; text-align:right;">         <span class="pplb7t-x-x-109">0.20  </span></td><td class="td11" id="TBL-1-5-5" style="white-space:normal; text-align:right;">         0.19  </td><td class="td10" id="TBL-1-5-6" style="white-space:normal; text-align:right;">    0.13</td>
+</tr><tr id="TBL-1-6-" style="vertical-align:baseline;"><td class="td01" id="TBL-1-6-1" style="white-space:normal; text-align:left;">Sparse fine-tuning <span class="mathjax-inline"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="13" style="font-size: 130.2%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mo class="mjx-n"><mjx-c class="mjx-c2191"></mjx-c></mjx-mo></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">↑</mo></math></mjx-assistive-mml></mjx-container></span>               </td><td class="td11" id="TBL-1-6-2" style="white-space:normal; text-align:right;">  0.43  </td><td class="td11" id="TBL-1-6-3" style="white-space:normal; text-align:right;">  <span class="pplb7t-x-x-109">0.41  </span></td><td class="td11" id="TBL-1-6-4" style="white-space:normal; text-align:right;">         <span class="pplb7t-x-x-109">0.38  </span></td><td class="td11" id="TBL-1-6-5" style="white-space:normal; text-align:right;">         0.30  </td><td class="td10" id="TBL-1-6-6" style="white-space:normal; text-align:right;">    0.21</td>
+</tr></tbody></table>                                                          </div>
+<!-- l. 87 --><p class="indent">   Table 1: Four Fisher methods on Qwen3-4B with different scores in place of
+the Fisher, as means over the ten tasks. Pruning: loss increase after removing
+30% of the features. Unlearning: loss increase on the forget task at a cost of 0.02
+nats on the other tasks. Merging: loss reduction kept after merging ten models.
+Sparse fine-tuning: loss reduction with 2% of the gains trained. All values are in
+nats. The forward-only alternative is Wanda-sp for pruning, selective pruning
+for unlearning and an activation score otherwise. Without information
+about the task, the methods use a generic Fisher, averaging or a random
+mask.
+   
+</p>
+   <h2 class="sectionHead" id="the-design-of-the-estimator">  <a id="x1-3000"></a>The design of the estimator</h2>
+   
+                                                                     
+
+                                                                     
+   <h3 class="subsectionHead" id="where-a-set-of-texts-enters-the-fisher">  <a id="x1-4000"></a>Where a set of texts enters the Fisher</h3>
+<!-- l. 93 --><p class="noindent">The Fisher of a feature differs between sets of texts for two reasons: the feature is
+more or less active on a set, and the gradient that arrives at it is larger or smaller.
+The atlas keeps the first part exact and replaces the second by its value on
+generic text. This costs little accuracy. If <span class="mathjax-inline"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="14" style="font-size: 133.1%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D44F TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em;"><mjx-mi class="mjx-i" size="s"><mjx-c class="mjx-c1D457 TEX-I"></mjx-c></mjx-mi></mjx-script></mjx-msub></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>b</mi><mi>j</mi></msub></math></mjx-assistive-mml></mjx-container></span> is measured on the 64 texts of the
+task instead of generic text, the rank correlation with the exact Fisher
+rises only from 0.80 to 0.84, so almost everything that is specific to a set
+lies in the activations. The table itself is stable, since two disjoint halves
+of the generic texts give backward energies with a rank correlation of
+0.996.
+</p><!-- l. 95 --><p class="indent">   The same factorization explains the advantage with few texts. The
+gradient of one text is a noisy sample, because it depends on which tokens
+the model happens to predict badly, whereas the activation energy of a
+feature varies little between texts of one task. An exact Fisher of few
+texts inherits the noise of both factors, and the estimate only that of the
+activations.
+   
+</p>
+   <h3 class="subsectionHead" id="calibration-across-layers">  <a id="x1-5000"></a>Calibration across layers</h3>
+<!-- l. 99 --><p class="noindent">Activation scores such as those of Wanda and FLAP are the forward factor with a
+weight norm in place of the backward energy <span class="cite">[<a href="#Xwanda">10</a>,&nbsp;<a href="#Xflap">11</a>]</span>. Inside one layer this
+changes little: the activation score has a rank correlation of 0.73 with the exact
+Fisher within layers, compared with 0.76 for the atlas. Across layers it does not
+hold, because weight norms say nothing about how much gradient a layer
+receives. Over all features the correlation of the activation score falls to 0.22, and
+uses that compare features of different layers fail with it. Pruning 30% of the
+features with one budget for the network raises the loss by 4.6 nats with the
+activation score, and a sparse fine-tuning mask chosen with it reaches 0.30 nats
+where the atlas reaches 0.41. FLAP repairs this for pruning by standardizing
+its scores within each layer and adding a bias compensation. The atlas
+needs no such step, since its backward energies carry the scale of every
+layer.
+</p><!-- l. 101 --><p class="indent">   Where a method only compares two sets of texts feature by feature, the
+backward energy cancels. Unlearning by dampening uses the ratio of the Fisher
+on the forget set to the Fisher on the retain set, and with the atlas this
+ratio equals the ratio of activation energies. Selective pruning, which
+                                                                     
+
+                                                                     
+removes the features with the largest ratio <span class="cite">[<a href="#Xselectivepruning">12</a>]</span>, is therefore the same score
+with a different rule, and both are ahead of the exact Fisher in Figure
+3.
+   
+</p>
+   <h3 class="subsectionHead" id="through-a-smaller-model">  <a id="x1-6000"></a>Through a smaller model</h3>
+<!-- l. 105 --><p class="noindent">The platonic representation hypothesis states that models trained on different
+data converge to a shared representation <span class="cite">[<a href="#Xprh">2</a>]</span>. Since the estimate needs only
+activations from the task’s texts, it can take them from another model whose
+hidden states are mapped linearly into the large one. With Qwen3-0.6B and
+maps that are fit once on public text, the estimate has a rank correlation of 0.68
+with the exact Fisher of Qwen3-4B, which is between the generic Fisher
+at 0.48 and the estimate from the large model’s own forward pass at
+0.80. In this variant the large model contributes its weights and its atlas
+and is never run on the task’s texts. The <a href="https://axym.org/work/fisher-from-a-small-model/">companion update</a> studies it,
+including which quantities transfer between the two models and which do
+not.
+   
+</p>
+   <h3 class="subsectionHead" id="runtime">  <a id="x1-7000"></a>Runtime</h3>
+<!-- l. 109 --><p class="noindent">We measured all costs on one RTX 5090 in 16-bit precision, for texts of up to 128
+tokens and at the fastest batch size of each pass. The exact Fisher needs one
+forward and one backward pass of Qwen3-4B per text and takes 13.0 ms. The
+forward pass that the atlas needs takes 3.1 ms, a factor of 4.2, and it stores no
+activations for a backward pass. With the small model the estimate takes 2.7 ms
+per text, of which 0.6 ms are the forward pass of Qwen3-0.6B and the rest
+evaluates the large model’s features from the mapped states. The atlas itself costs
+one exact pass over 512 generic texts, about seven seconds, once per
+model.
+   
+</p>
+   <h3 class="subsectionHead" id="relationship-to-other-methods">  <a id="x1-8000"></a>Relationship to other methods</h3>
+<!-- l. 113 --><p class="noindent"><span class="pplb7t-x-x-109">KPSA. </span>KPSA stores normalized sensitivity profiles of source inputs and retrieves
+                                                                     
+
+                                                                     
+them for new inputs by kernel regression in a query space <span class="cite">[<a href="#Xkpsa">3</a>]</span>. The Fisher atlas
+keeps the amortization and restricts it to the part of the Fisher that needs a
+backward pass. Because the forward part is computed exactly on the
+new inputs, the result is a Fisher with magnitudes that are comparable
+across layers, for any set of inputs, where KPSA returns a normalized
+profile.
+</p><!-- l. 115 --><p class="indent">   <span class="pplb7t-x-x-109">Kronecker-factored curvature. </span>K-FAC writes the Fisher of a layer as a
+product of an input covariance and a covariance of backpropagated gradients
+<span class="cite">[<a href="#Xkfac">14</a>]</span>, and compression methods have been read as special cases that keep only
+the input factor <span class="cite">[<a href="#Xllmsurgeon">15</a>]</span>. Recent work adds the gradient factor back and reports
+gains at aggressive compression <span class="cite">[<a href="#Xllmsurgeon">15</a>]</span>. The atlas takes a third route: it keeps the
+gradient factor and computes it once on generic data, so that a new set of texts
+costs a forward pass only.
+</p><!-- l. 117 --><p class="indent">   <span class="pplb7t-x-x-109">Forward-only methods. </span>For pruning with a budget per layer, activation-based
+scores are known to match gradient-based ones <span class="cite">[<a href="#Xwanda">10</a>,&nbsp;<a href="#Xflap">11</a>]</span>, and for merging,
+RegMean replaces the Fisher by input Gram matrices of linear layers <span class="cite">[<a href="#Xregmean">13</a>]</span>. For
+unlearning by dampening, for diagonal merging weights and for sparse
+fine-tuning masks, the Fisher defines the method, and we are not aware of a
+comparison with a forward-only replacement.
+   
+</p>
+   <h2 class="sectionHead" id="remaining-open-questions">  <a id="x1-9000"></a>Remaining open questions</h2>
+     <ul class="itemize1">
+     <li class="itemize">Does the estimate hold for attention weights and for single weights,
+     where the backward factor has a row structure?
+     </li>
+     <li class="itemize">At very small budgets a Fisher mask selects better gains than the atlas.
+     Which property of the task’s gradients does it use that the activations
+     lack?
+     </li>
+     <li class="itemize">How  large  can  the  distance  between  the  generic  text  and  the  task
+     become before the stored backward energies are no longer valid?
+     </li>
+     <li class="itemize">Can  the  atlas  replace  the  Fisher  inside  optimizers  and  Laplace
+     approximations, where the Fisher is recomputed many times?</li></ul>
+   
+   <h2 class="likesectionHead" id="references">  <a id="x1-10000"></a>References</h2>
+<!-- l. 128 --><p class="noindent">
+     </p><section class="thebibliography" role="doc-bibliography"><dl><dt>
+  [1]</dt><dd><a id="Xqwen3"></a>Qwen Team. <a href="https://arxiv.org/abs/2505.09388">Qwen3 Technical Report</a>. arXiv:2505.09388, 2025.
+     </dd><dt>
+  [2]</dt><dd><a id="Xprh"></a>M. Huh, B. Cheung, T. Wang and P. Isola. <a href="https://arxiv.org/abs/2405.07987">The Platonic Representation
+     Hypothesis</a>. <span class="pplri7t-x-x-109">ICML</span>, 2024.
+     </dd><dt>
+  [3]</dt><dd><a id="Xkpsa"></a>D.                                 Wiest,                                 A.                                 H.
+     Ariq and A. M. Chowdhury. <a href="https://arxiv.org/abs/2610.12737">Kernelized Parameter Sensitivity Atlases
+     for Amortized Conditional Interpretability</a>. arXiv:2610.12737, 2026.
+     </dd><dt>
+  [4]</dt><dd><a id="Xtheis2018"></a>L.                            Theis,                            I.                            Korshunova,
+     A. Tejani and F. Huszár. <a href="https://arxiv.org/abs/1801.05787">Faster Gaze Prediction with Dense Networks
+     and Fisher Pruning</a>. arXiv:1801.05787, 2018.
+     </dd><dt>
+  [5]</dt><dd><a id="Xkwon2022"></a>W.  Kwon,  S.  Kim,  M.  W.  Mahoney,  J.  Hassoun,  K.  Keutzer  and  A.
+     Gholami. <a href="https://arxiv.org/abs/2204.09656">A Fast Post-Training Pruning Framework for Transformers</a>.
+     <span class="pplri7t-x-x-109">NeurIPS</span>, 2022.
+     </dd><dt>
+  [6]</dt><dd><a id="Xssd"></a>J.  Foster,  S.  Schoepf  and  A.  Brintrup.  <a href="https://arxiv.org/abs/2308.07707">Fast  Machine  Unlearning
+     Without  Retraining  Through  Selective  Synaptic  Dampening</a>.  <span class="pplri7t-x-x-109">AAAI</span>,
+     2024.
+                                                                     
+
+                                                                     
+     </dd><dt>
+  [7]</dt><dd><a id="Xfishermerging"></a>M.  Matena  and  C.  Raffel.  <a href="https://arxiv.org/abs/2111.09832">Merging  Models  with  Fisher-Weighted
+     Averaging</a>. <span class="pplri7t-x-x-109">NeurIPS</span>, 2022.
+     </dd><dt>
+  [8]</dt><dd><a id="Xfishmask"></a>Y.-L. Sung, V. Nair and C. Raffel. <a href="https://arxiv.org/abs/2111.09839">Training Neural Networks with Fixed
+     Sparse Masks</a>. <span class="pplri7t-x-x-109">NeurIPS</span>, 2021.
+     </dd><dt>
+  [9]</dt><dd><a id="Xia3"></a>H.  Liu,  D.  Tam,  M.  Muqeeth,  J.  Mohta,  T.  Huang,  M.  Bansal  and
+     C.  Raffel.  <a href="https://arxiv.org/abs/2205.05638">Few-Shot  Parameter-Efficient  Fine-Tuning  is  Better  and
+     Cheaper than In-Context Learning</a>. <span class="pplri7t-x-x-109">NeurIPS</span>, 2022.
+     </dd><dt>
+ [10]</dt><dd><a id="Xwanda"></a>M. Sun, Z. Liu, A. Bair and J. Z. Kolter. <a href="https://arxiv.org/abs/2306.11695">A Simple and Effective Pruning
+     Approach for Large Language Models</a>. <span class="pplri7t-x-x-109">ICLR</span>, 2024.
+     </dd><dt>
+ [11]</dt><dd><a id="Xflap"></a>Y.  An,  X.  Zhao,  T.  Yu,  M.  Tang  and  J.  Wang.  <a href="https://arxiv.org/abs/2312.11983">Fluctuation-based
+     Adaptive Structured Pruning for Large Language Models</a>. <span class="pplri7t-x-x-109">AAAI</span>, 2024.
+     </dd><dt>
+ [12]</dt><dd><a id="Xselectivepruning"></a>N. Pochinkov and N. Schoots. <a href="https://arxiv.org/abs/2403.01267">Dissecting Language Models: Machine
+     Unlearning via Selective Pruning</a>. arXiv:2403.01267, 2024.
+     </dd><dt>
+ [13]</dt><dd><a id="Xregmean"></a>X. Jin, X. Ren, D. Preotiuc-Pietro and P. Cheng. <a href="https://arxiv.org/abs/2212.09849">Dataless Knowledge
+     Fusion by Merging Weights of Language Models</a>. <span class="pplri7t-x-x-109">ICLR</span>, 2023.
+     </dd><dt>
+ [14]</dt><dd><a id="Xkfac"></a>J.   Martens   and   R.   Grosse.   <a href="https://arxiv.org/abs/1503.05671">Optimizing   Neural   Networks   with
+     Kronecker-factored Approximate Curvature</a>. <span class="pplri7t-x-x-109">ICML</span>, 2015.
+     </dd><dt>
+ [15]</dt><dd><a id="Xllmsurgeon"></a>T. F. A. van der Ouderaa, M. Nagel, M. van Baalen, Y. M. Asano and T.
+     Blankevoort. <a href="https://arxiv.org/abs/2312.17244">The LLM Surgeon</a>. <span class="pplri7t-x-x-109">ICLR</span>, 2024.</dd></dl></section>
+</div>
+</div><div class="latex-publication"><section class="publication-citation" id="citation"><h2 class="publication-citation-heading">Citation</h2><div class="publication-code"><button type="button" class="publication-copy" aria-label="Copy citation to clipboard">Copy</button><pre class="verbatim">@misc{wiest2026fisheratlas,
+  author       = {Wiest, Davide},
+  title        = {Forward Passes Match the Fisher in Its Own Applications, Even Through Platonic Representations},
+  year         = {2026},
+  howpublished = {Axym Labs research update},
+  url          = {https://axym.org/work/fisher-atlas/}
+}</pre></div></section></div></div></div></article></main><footer class="border-t border-foreground/10 bg-paper px-5 pb-10 pt-[72px] sm:px-6 lg:px-8 lg:pt-[120px] min-[1800px]:pt-[143px]"><div class="mx-auto max-w-site"><div class="flex flex-col gap-10 md:flex-row md:items-end md:justify-between"><p aria-hidden="true" class="select-none text-[4.2rem] font-semibold leading-[0.85] tracking-[-0.055em] text-foreground sm:text-[6rem] lg:text-[8.5rem]">Axym Labs</p><ul class="space-y-2.5 text-[0.95rem] md:pb-2"><li><a href="https://github.com/Axym-Labs" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 text-foreground/80 transition-colors hover:text-primary"><svg viewBox="0 0 24 24" class="h-[1rem] w-[1rem]" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg>GitHub</a></li><li><a href="https://huggingface.co/Axym-Labs" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 text-foreground/80 transition-colors hover:text-primary"><svg viewBox="0 0 24 24" class="h-[1rem] w-[1rem]" aria-hidden="true" focusable="false" fill="currentColor"><path d="M1.4446 11.5059c0 1.1021.1673 2.1585.4847 3.1563-.0378-.0028-.0691-.0058-.1058-.0058-.4209 0-.8015.16-1.0704.4512-.3454.3737-.4984.8335-.4316 1.293a1.576 1.576 0 0 0 .2148.5978c-.2319.1864-.4018.4456-.4844.7578-.0646.2448-.131.7543.2149 1.2794a1.4552 1.4552 0 0 0-.0625.1055c-.208.3923-.2207.8372-.0371 1.25.2783.6258.9696 1.1175 2.3126 1.6467.8356.3292 1.5988.5411 1.6056.543 1.1046.2847 2.104.4277 2.969.4277 1.4173 0 2.4754-.3849 3.1525-1.1446 1.538.2651 2.791.1403 3.592.006.6773.7555 1.7332 1.1387 3.1467 1.1387.8649 0 1.8643-.143 2.969-.4278.0068-.0019.77-.2138 1.6056-.543 1.343-.5292 2.0343-1.0208 2.3126-1.6466.1836-.4129.171-.8577-.037-1.25a1.4685 1.4685 0 0 0-.0626-.1056c.346-.525.2795-1.0346.2149-1.2793-.0826-.3122-.2525-.5714-.4844-.7579.11-.1816.1831-.3788.2148-.5977.0669-.4595-.0862-.9193-.4316-1.293-.2688-.2913-.6495-.4513-1.0704-.4513-.0209 0-.0376.0008-.0588.0018.3162-.9966.4846-2.0518.4846-3.1523 0-5.807-4.7362-10.5144-10.5789-10.5144-5.8426 0-10.5788 4.7073-10.5788 10.5144Zm10.5788-9.4831c5.2727 0 9.5476 4.246 9.5476 9.483a9.4201 9.4201 0 0 1-.2696 2.2365c-.0039-.0047-.0079-.011-.0117-.0156-.274-.3255-.6679-.5059-1.1075-.5059-.352 0-.714.1155-1.0763.3438-.2403.1517-.5058.422-.7793.7598-.2534-.3492-.608-.5832-1.0137-.6465a1.5174 1.5174 0 0 0-.2344-.0176c-.9263 0-1.4828.7993-1.6935 1.5177-.1046.2426-.6065 1.3482-1.3614 2.0978-1.1681 1.1601-1.4458 2.3534-.8396 3.6382-.843.1029-1.5836.0927-2.365-.006.5906-1.212.3626-2.4388-.8426-3.6322-.755-.7496-1.2568-1.8552-1.3614-2.0978-.2107-.7184-.7673-1.5177-1.6935-1.5177-.078 0-.1568.0054-.2344.0176-.4057.0633-.7604.2973-1.0137.6465-.2735-.3379-.539-.6081-.7794-.7598-.3622-.2283-.7243-.3438-1.0762-.3438-.4266 0-.8094.171-1.0821.4786a9.4208 9.4208 0 0 1-.2598-2.1936c0-5.237 4.2749-9.483 9.5475-9.483zM8.6443 7.0036c-.4838.0043-.9503.2667-1.1934.7227-.3536.6633-.1006 1.4873.5645 1.84.351.1862.4883-.5261.836-.6485.3107-.1095.841.399 1.0078.086.3536-.6634.1025-1.4874-.5625-1.84a1.3659 1.3659 0 0 0-.6524-.1602Zm6.8403 0c-.2199-.002-.4426.05-.6504.1602-.665.3526-.9181 1.1766-.5645 1.84.1669.313.6971-.1955 1.0079-.086.3476.1224.4867.8347.838.6485.6649-.3527.916-1.1767.5624-1.84-.243-.456-.7096-.7184-1.1934-.7227Zm-9.7565 1.418a.8768.8768 0 0 0-.877.877c0 .4846.3925.877.877.877a.8768.8768 0 0 0 .877-.877.8768.8768 0 0 0-.877-.877zm12.6434 0c-.4845 0-.879.3925-.879.877 0 .4846.3945.877.879.877a.8768.8768 0 0 0 .877-.877.8768.8768 0 0 0-.877-.877zM8.7927 11.459c-.179-.003-.2793.1107-.2793.416 0 .8097.3874 2.125 1.4279 2.924.207-.7123 1.3453-1.2832 1.5079-1.2012.2315.1167.2191.4417.6074.7266.3884-.285.374-.6098.6056-.7266.1627-.082 1.3009.4889 1.5079 1.2012 1.0404-.799 1.4278-2.1144 1.4278-2.924 0-1.2212-1.583.6402-3.5413.6485-1.4686-.0061-2.7266-1.0558-3.2639-1.0645zM4.312 14.4768c.5792.365 1.6964 2.2751 2.1056 3.0177.1371.2488.371.3536.582.3536.4188 0 .7465-.4138.0391-.9395-1.0636-.791-.6914-2.0846-.1836-2.1642a.4302.4302 0 0 1 .0664-.004c.4616 0 .666.7892.666.7892s.5959 1.4898 1.6213 2.508c.942.9356 1.062 1.703.4961 2.6661-.0164-.004-.0159.0236-.1484.2149-.1853.2673-.4322.4688-.7188.6152-.5062.2269-1.1397.2696-1.7833.2696-1.037 0-2.1017-.1824-2.6975-.336-.0293-.0075-3.6505-.9567-3.1916-1.8224.0771-.1454.2033-.2031.3633-.2031.6463 0 1.823.9551 2.3283.9551.113 0 .196-.0865.2285-.2031.2249-.8045-3.2787-1.0522-2.9846-2.1642.0519-.1967.193-.2757.3907-.2754.854 0 2.7704 1.4923 3.172 1.4923.0307 0 .0525-.0085.0645-.0274.2012-.3227.1096-.5865-1.3087-1.4395-1.4182-.8533-2.4315-1.329-1.8653-1.9416.0651-.0707.1574-.1015.2695-.1015.8611.0002 2.8948 1.84 2.8948 1.84s.5487.5683.8809.5683c.0762 0 .1416-.0315.1855-.1054.2355-.3946-2.1858-2.2183-2.3224-2.971-.0926-.51.0641-.7676.3555-.7676-.0006.008.1701-.0285.4942.1759zm16.2257.5918c-.1366.7526-2.5579 2.5764-2.3224 2.9709.044.074.1092.1055.1855.1055.3321 0 .881-.5684.881-.5684s2.0336-1.8397 2.8947-1.84c.1121 0 .2044.0308.2695.1016.5662.6125-.447 1.0882-1.8653 1.9415-1.4183.853-1.51 1.1168-1.3087 1.4396.012.0188.0337.0273.0644.0273.4016 0 2.3181-1.4923 3.1721-1.4923.1977-.0002.3388.0787.3907.2754.294 1.112-3.2095 1.3597-2.9846 2.1642.0325.1166.1156.2032.2285.2032.5054 0 1.682-.9552 2.3283-.9552.16 0 .2862.0577.3633.2032.459.8656-3.1623 1.8149-3.1916 1.8224-.5958.1535-1.6605.336-2.6975.336-.6351 0-1.261-.0409-1.7638-.2599-.2949-.1472-.5488-.3516-.7383-.625-.0411-.0682-.1026-.1476-.1426-.205-.5726-.9679-.455-1.7371.4903-2.676 1.0254-1.0182 1.6212-2.508 1.6212-2.508s.2044-.7891.666-.7891a.4318.4318 0 0 1 .0665.0039c.5078.0796.88 1.3732-.1836 2.1642-.7074.5257-.3797.9395.039.9395.211 0 .445-.1047.5821-.3535.4092-.7426 1.5264-2.6527 2.1056-3.0178.5588-.3524.99-.1816.8497.5918z"></path></svg>Hugging Face</a></li><li><a href="https://discord.gg/n3uqR4tnSv" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 text-foreground/80 transition-colors hover:text-primary"><svg viewBox="0 0 24 24" class="h-[1rem] w-[1rem]" aria-hidden="true" focusable="false" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"></path></svg>Discord</a></li><li><a href="mailto:contact@axym.org" class="inline-flex items-center gap-2.5 text-foreground/80 transition-colors hover:text-primary"><svg viewBox="0 0 24 24" class="h-[1rem] w-[1rem]" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"></path><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>contact@axym.org</a></li></ul></div><div class="mt-12 flex flex-col gap-4 border-t border-foreground/10 pt-6 text-[0.88rem] text-muted-foreground md:flex-row md:items-center md:justify-between"><p>A small deep learning research group in Darmstadt, Germany.</p><ul class="flex flex-wrap gap-x-6 gap-y-2"><li><a class="transition-colors hover:text-primary" href="/about/">About</a></li><li><a class="transition-colors hover:text-primary" href="/contact/">Contact</a></li><li><a class="transition-colors hover:text-primary" href="/legal/">Legal notice and privacy</a></li><li><a href="https://axo.axym.org" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-primary">AxoSim documentation</a></li></ul></div></div></footer></div></div>
+  </body>
+</html>

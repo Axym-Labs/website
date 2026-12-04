@@ -1133,12 +1133,12 @@ L 342.36 195.3
   </g>
   <g id="legend_1">
    <g id="line2d_25">
-    <path d="M 78.579961 9.68 
-L 85.379961 9.68 
+    <path d="M 76.879961 9.68 
+L 84.529961 9.68 
 L 92.179961 9.68 
 " style="fill: none; stroke: #3f007d; stroke-width: 2; stroke-linecap: round"/>
     <g>
-     <use xlink:href="#m5ed6ed14b9" x="85.379961" y="9.68" style="fill: #3f007d; stroke: #3f007d"/>
+     <use xlink:href="#m5ed6ed14b9" x="84.529961" y="9.68" style="fill: #3f007d; stroke: #3f007d"/>
     </g>
    </g>
    <g id="text_14">
@@ -1271,16 +1271,16 @@ z
    </g>
    <g id="line2d_26">
     <path d="M 188.708086 9.68 
-L 195.508086 9.68 
-L 202.308086 9.68 
+L 196.358086 9.68 
+L 204.008086 9.68 
 " style="fill: none; stroke: #6e6e6e; stroke-width: 1.5; stroke-linecap: round"/>
     <g>
-     <use xlink:href="#m17540dbc8c" x="195.508086" y="9.68" style="fill: #6e6e6e; stroke: #6e6e6e"/>
+     <use xlink:href="#m17540dbc8c" x="196.358086" y="9.68" style="fill: #6e6e6e; stroke: #6e6e6e"/>
     </g>
    </g>
    <g id="text_15">
     <!-- Backpropagated errors -->
-    <g style="fill: #1f1f1f" transform="translate(206.558086 12.655) scale(0.085 -0.085)">
+    <g style="fill: #1f1f1f" transform="translate(208.258086 12.655) scale(0.085 -0.085)">
      <defs>
       <path id="STIXGeneral-Regular-53" d="M 1018 2931 
 L 1018 2438 

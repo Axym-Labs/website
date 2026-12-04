@@ -18,7 +18,7 @@ links:
     label: AxoBench
     url: /work/axobench/
   - kind: home
-    label: AxoBench private test
+    label: AxoBench Leaderboard
     url: /work/axobench-private-test/
   - kind: docs
     label: Documentation

@@ -12,7 +12,7 @@ import { FIDELITY_KEYS, leaderboard, METRICS, type FidelityKey, type Model, type
 import { compact, fixed, formatDate } from "@/leaderboard/format";
 
 export const LEADERBOARD_SLUG = "axobench-private-test";
-const TITLE = "AxoBench Private Test Leaderboard";
+const TITLE = "AxoBench Leaderboard";
 const SUMMARY = "Learned neuron models scored on 1,875 unreleased AxoBench v2 test traces: spike timing, voltage accuracy and efficiency.";
 const { test_set: SET, models: MODELS, trivial: TRIVIAL, ceiling: CEILING } = leaderboard;
 

@@ -1,11 +1,10 @@
-"""Cover for the research update "A Large Model's Fisher from a Small Model's Gradients".
+"""Covers for the two research updates on the Fisher atlas.
 
-A plain 16:9 matplotlib drawing of the update's own data, as for the KPSA updates; not built by build.py.
+Plain 16:9 matplotlib drawings of the updates' own data, as for the KPSA updates; not built by build.py.
 
     ~/main/workspace/kpsa/.venv/bin/python scripts/covers/fisher_covers.py
 
-Data: $WORKSPACE/fisher-atlas-internal/01_estimate_exploration/artifacts/language/update_set_size.json
-(default WORKSPACE ~/main/workspace).
+Data: $WORKSPACE/fisher-atlas-internal/03_research_updates/artifacts/data/summary.json (default WORKSPACE ~/main/workspace).
 """
 
 from __future__ import annotations
@@ -20,32 +19,51 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from covers import BRAND, BRAND_LIGHT, OUT, plt  # noqa: E402
 
-ART = Path(os.environ.get("WORKSPACE", Path.home() / "main/workspace")) / "fisher-atlas-internal/01_estimate_exploration/artifacts/language"
-OTHER = "#C9C4D6"  # Fishers computed on other data
+ART = Path(os.environ.get("WORKSPACE", Path.home() / "main/workspace")) / "fisher-atlas-internal/03_research_updates/artifacts/data"
+OTHER = "#C9C4D6"  # exact and generic Fishers
 SITE_PAPER = "#F7F5F1"  # the site's panel colour
+S = json.loads((ART / "summary.json").read_text())
 
 
-def fisher_from_a_small_model() -> None:
-    """Error factor of the predicted perturbation costs against the set size (1 to 64 examples, both axes
-    logarithmic): the three variants of the estimate in violet, the three Fishers computed on other data in grey."""
-    d = json.loads((ART / "update_set_size.json").read_text())["by_size"]
-    sizes = sorted(int(k) for k in d)
+def canvas():
     fig, ax = plt.subplots(figsize=(16, 9))
     fig.patch.set_facecolor(SITE_PAPER)
     ax.set_facecolor(SITE_PAPER)
-    series = [("Fisher of another task", OTHER, 5), ("Fisher of a sibling set", OTHER, 5), ("generic Fisher", OTHER, 5),
-              ("large model, forward only", BRAND_LIGHT, 6), ("small model, forward only", BRAND_LIGHT, 6),
-              ("small model, forward + backward", BRAND, 9)]
-    for key, color, lw in series:
-        ax.plot(sizes, [d[str(n)][key]["error_factor"] for n in sizes], color=color, lw=lw, marker="o", ms=lw * 2.2, solid_capstyle="round")
-    ax.set_xscale("log", base=2)
-    ax.set_yscale("log")
     ax.axis("off")
-    fig.savefig(OUT / "fisher-from-a-small-model.svg", bbox_inches="tight", pad_inches=0.6, facecolor=fig.get_facecolor())
-    fig.savefig(OUT / "fisher-from-a-small-model.png", dpi=80, bbox_inches="tight", pad_inches=0.6, facecolor=fig.get_facecolor())
+    return fig, ax
+
+
+def save(fig, slug):
+    fig.savefig(OUT / f"{slug}.svg", bbox_inches="tight", pad_inches=0.6, facecolor=fig.get_facecolor())
+    fig.savefig(OUT / f"{slug}.png", dpi=80, bbox_inches="tight", pad_inches=0.6, facecolor=fig.get_facecolor())
     plt.close(fig)
 
 
+def fisher_atlas() -> None:
+    """Rank correlation with the task's Fisher against the number of texts (1 to 64, logarithmic): the exact Fisher of
+    the texts and the generic Fisher in grey, the atlas from the small model in light violet, the atlas in violet."""
+    d = S["fidelity_size"]
+    sizes = sorted(int(m) for m in d["exact"])
+    fig, ax = canvas()
+    ax.plot(sizes, [d["generic"][0]] * len(sizes), color=OTHER, lw=5, solid_capstyle="round")
+    for key, color, lw in (("exact", OTHER, 5), ("fwd_small", BRAND_LIGHT, 6), ("fwd", BRAND, 9)):
+        ax.plot(sizes, [d[key][str(m)][0] for m in sizes], color=color, lw=lw, marker="o", ms=lw * 2.2, solid_capstyle="round")
+    ax.set_xscale("log", base=2)
+    save(fig, "fisher-atlas")
+
+
+def fisher_from_a_small_model() -> None:
+    """Rank correlation with the exact Fisher inside each of the 36 layers of the large model: a second exact Fisher
+    and the generic Fisher in grey, the estimate from the small model in violet."""
+    d = S["fidelity_layers"]
+    x = range(1, len(d["fwd_small"]) + 1)
+    fig, ax = canvas()
+    for key, color, lw in (("generic", OTHER, 5), ("sibling", OTHER, 5), ("fwd_small", BRAND, 9)):
+        ax.plot(x, d[key], color=color, lw=lw, solid_capstyle="round")
+    save(fig, "fisher-from-a-small-model")
+
+
 if __name__ == "__main__":
+    fisher_atlas()
     fisher_from_a_small_model()
-    print("wrote fisher-from-a-small-model")
+    print("wrote the covers of fisher-atlas and fisher-from-a-small-model")

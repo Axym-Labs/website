@@ -1,0 +1,146 @@
+%---
+% slug: fisher-atlas
+% title: Forward Passes Match the Fisher in Its Own Applications, Even Through Platonic Representations
+% category: update
+% eyebrow: PARAMETER SENSITIVITY
+% summary: Fisher methods compute squared gradients on the data of every task. On Qwen3-4B we replace them by one forward pass on the task's texts and a table of backward energies that is computed once. The replacement matches or beats the exact Fisher in pruning, unlearning and model merging, comes within 4% of it in sparse fine-tuning, and keeps most of the effect when the forward pass is that of a model seven times smaller.
+% author: Davide Wiest
+% correspondence: dw@axym.org
+% draft: false
+% listed: true
+% date: 2026-12-04
+% rank: 0.95
+% cover_image: /work/covers/fisher-atlas.svg
+%---
+\documentclass[11pt]{article}
+\usepackage{publication-web}
+\begin{document}
+
+\publicationtitle{Forward Passes Match the Fisher in Its Own Applications, Even Through Platonic Representations}
+\publicationauthors{Davide Wiest}
+\publicationaffiliations{Axym Labs}
+
+\begin{publicationhead}
+\makepublicationtitle
+\end{publicationhead}
+
+The Fisher information measures how strongly the loss on a set of data depends on each parameter of a model, and a family of methods is built on it: Fisher pruning, unlearning by selective dampening, Fisher merging and Fisher masks for sparse fine-tuning \cite{theis2018,ssd,fishermerging,fishmask}. All of them obtain the Fisher from backward passes on the data of the task at hand. We show that these backward passes are not needed. A Fisher atlas stores one number per feature of the model, its backward energy on generic text, and combines it with a single forward pass on the task's texts.
+
+On Qwen3-4B \cite{qwen3}, we insert this estimate into four published Fisher methods in place of the exact Fisher. It prunes at least as well as the exact Fisher, unlearns better, merges ten fine-tuned models as well, and selects sparse fine-tuning masks with 96\% of the gain of a Fisher mask. From eight texts or fewer it is also closer to the Fisher of the task than the exact Fisher of those same texts, and it takes 4.2 times less compute. This runs against the recent direction of model compression, where methods add gradient information back to activation-based scores \cite{llmsurgeon}, and for unlearning, merging and sparse fine-tuning we are not aware of an earlier comparison.
+
+Surprisingly, most of the effect survives when the large model is not run on the texts at all. The platonic representation hypothesis suggests that the hidden states of two language models agree up to a linear map \cite{prh}, so the forward pass can be that of Qwen3-0.6B, a model seven times smaller. With its mapped activations the estimate still prunes as well as the exact Fisher with a budget per layer, forgets 83\% to 97\% as much in unlearning, and reaches 0.38 of the 0.43 nats of a Fisher mask in sparse fine-tuning. The atlas continues \href{https://axym.org/work/kpsa/}{KPSA} \cite{kpsa}, which amortizes normalized sensitivity profiles, and a \href{https://axym.org/work/fisher-from-a-small-model/}{companion update} studies the cross-model version.
+
+\publicationfigure[\linewidth]
+  {figures/fisher-atlas-fig1-overview.png}
+  {/work/fisher-atlas/fig1-overview.svg}
+  {Diagram of the Fisher atlas in two rows. For every task, the texts pass forward through the model and give the activation energy of every feature. Once, generic text passes forward and backward through the model and gives the backward energy of every feature. The product of the two is the Fisher estimate}
+  {How the estimate is composed. Once per model, a forward and a backward pass on generic text give the backward energy of every feature, which is stored. For every task, one forward pass on its texts gives the activation energy of every feature, and the product of the two replaces the Fisher of the task.}
+
+\section{Definition}\label{definition}
+
+We work with the Fisher that structured methods use. Every MLP feature \(j\) of the transformer has a gain \(m_j\) that multiplies its activation, and the Fisher of a set of texts is the mean over the texts of the squared gradient of the loss with respect to \(m_j\) \cite{theis2018,kwon2022}. It is at the same time the diagonal Fisher of the parameters that (IA)\(^3\) fine-tunes \cite{ia3}. Qwen3-4B has 36 layers with 9,728 MLP features each, hence 350,208 gains.
+
+The gradient with respect to a gain is a sum over positions of the feature's activation times the gradient that arrives at it, \(\partial\ell/\partial m_j=\sum_t a_j(t)\,e_j(t)\). The activation is known after a forward pass, whereas the arriving gradient requires a backward pass. The atlas therefore stores the mean squared arriving gradient \(b_j\) of every feature, measured once on generic Wikipedia text, and the estimate for any set of texts is
+\[
+\hat F_j \;=\; A_j\, b_j ,
+\]
+where \(A_j\) is the activation energy of the feature on the set, the sum of its squared activations. For the cross-model variant, \(A_j\) comes from the hidden states of a smaller model that are mapped linearly into the large model.
+
+\section{Results}\label{results}
+
+The tasks are ten corpora that resemble the data of Fisher applications: Python problems (MBPP), fictitious-author questions for unlearning (TOFU), hazardous-knowledge questions (WMDP-bio), sentiment classification (SST-2), natural language inference in English (MNLI) and German (XNLI), news (AG News), instructions (Alpaca), biomedical questions (PubMedQA) and Wikipedia prose. Every score is computed from 64 texts of a task and every effect is measured on held-out texts of the same task. Each method is run as published, once with the exact Fisher of the 64 texts and once with the estimate in its place.
+
+\begin{itemize}
+\item \textbf{The estimate is as close to the Fisher of a task as a second exact Fisher.} Its rank correlation with the exact Fisher of the same 64 texts is 0.80 over all features, and the exact Fisher of 64 other texts of the task reaches 0.81. A Fisher of generic text reaches 0.48.
+\item \textbf{With few texts it is closer than the exact Fisher itself.} Against the Fisher of 64 held-out texts of the task, the estimate from a single text correlates at 0.63 and the exact Fisher of that text at 0.43. The exact Fisher draws level at 16 texts (Figure 2).
+\item \textbf{It prunes at least as well as the exact Fisher.} Removing 30\% of the features with a budget per layer raises the loss by 0.21 nats with the estimate and by 0.25 with the exact Fisher, and the estimate is ahead in nine of ten tasks. With one budget for the whole network the two are level, at 0.36 and 0.34.
+\item \textbf{It unlearns better.} With the rule of Selective Synaptic Dampening, the estimate raises the loss on the forget task by 1.26 nats at a cost of 0.02 nats on the other tasks, where the exact Fisher reaches 0.86.
+\item \textbf{It merges as well.} Fisher merging of ten fine-tuned gain vectors keeps 0.23 of the 0.50 nats that the individual vectors gain, the estimate keeps 0.24, and plain averaging keeps 0.13. The order is the same for three, five and seven merged models.
+\item \textbf{It selects sparse fine-tuning masks nearly as well.} Training the 2\% of gains selected by a Fisher mask lowers the loss by 0.43 nats, compared with 0.41 for the estimate, 0.30 for an activation score and 0.21 for a random mask. At 8\% the two are level at 0.47, and at 0.5\% the estimate reaches 0.33 of the Fisher mask's 0.38 nats.
+\item \textbf{A forward pass of a model seven times smaller is enough for most of this.} With the activations mapped from Qwen3-0.6B, the estimate reaches 0.38 nats in sparse fine-tuning, keeps 0.20 nats in merging, prunes as well as the exact Fisher with a budget per layer, and forgets 0.83 nats in unlearning, each without a pass of Qwen3-4B on the task's texts.
+\end{itemize}
+
+\publicationfigure[0.86\linewidth]
+  {figures/fisher-atlas-fig2-fidelity.png}
+  {/work/fisher-atlas/fig2-fidelity.svg}
+  {Line plot of the rank correlation with the task's Fisher against the number of texts, from 1 to 64, for the exact Fisher, the two atlas estimates and a generic Fisher}
+  {Rank correlation over all 350,208 features between a score computed from the first texts of a task and the exact Fisher of 64 other texts of that task, as a mean over the ten tasks.}
+
+\publicationfigure[\linewidth]
+  {figures/fisher-atlas-fig3-applications.png}
+  {/work/fisher-atlas/fig3-applications.svg}
+  {Four line plots, one per Fisher method: loss increase against the share of pruned features, forgetting against the cost on other tasks, loss change against the number of merged models, and loss change against the share of trained gains}
+  {The four Fisher methods on Qwen3-4B with different scores in place of the Fisher, as means over the ten tasks. Pruning uses a budget per layer. The forward-only alternative is Wanda-sp for pruning \cite{flap}, selective pruning for unlearning \cite{selectivepruning}, and the activation score described below for merging and sparse fine-tuning, where no forward-only method is published. Without information about the task, pruning and unlearning use a Fisher of generic text, merging averages the models, and sparse fine-tuning uses a random mask.}
+
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Fisher method & Exact & \textbf{Atlas} & \textbf{Small model} & Forward-only & No task \\
+\midrule
+Pruning, budget per layer \(\downarrow\) & 0.25 & \textbf{0.21} & \textbf{0.19} & 0.19 & 0.74 \\
+Pruning, one budget \(\downarrow\) & 0.34 & \textbf{0.36} & \textbf{0.43} & 4.89 & 0.85 \\
+Unlearning \(\uparrow\) & 0.86 & \textbf{1.26} & \textbf{0.83} & 1.28 & 0.03 \\
+Merging \(\uparrow\) & 0.23 & \textbf{0.24} & \textbf{0.20} & 0.19 & 0.13 \\
+Sparse fine-tuning \(\uparrow\) & 0.43 & \textbf{0.41} & \textbf{0.38} & 0.30 & 0.21 \\
+\bottomrule
+\end{tabular}
+
+Table 1: Four Fisher methods on Qwen3-4B with different scores in place of the Fisher, as means over the ten tasks. Pruning: loss increase after removing 30\% of the features. Unlearning: loss increase on the forget task at a cost of 0.02 nats on the other tasks. Merging: loss reduction kept after merging ten models. Sparse fine-tuning: loss reduction with 2\% of the gains trained. All values are in nats. The forward-only alternative is Wanda-sp for pruning, selective pruning for unlearning and an activation score otherwise. Without information about the task, the methods use a generic Fisher, averaging or a random mask.
+
+\section{The design of the estimator}\label{design}
+
+\subsection{Where a set of texts enters the Fisher}\label{forward}
+
+The Fisher of a feature differs between sets of texts for two reasons: the feature is more or less active on a set, and the gradient that arrives at it is larger or smaller. The atlas keeps the first part exact and replaces the second by its value on generic text. This costs little accuracy. If \(b_j\) is measured on the 64 texts of the task instead of generic text, the rank correlation with the exact Fisher rises only from 0.80 to 0.84, so almost everything that is specific to a set lies in the activations. The table itself is stable, since two disjoint halves of the generic texts give backward energies with a rank correlation of 0.996.
+
+The same factorization explains the advantage with few texts. The gradient of one text is a noisy sample, because it depends on which tokens the model happens to predict badly, whereas the activation energy of a feature varies little between texts of one task. An exact Fisher of few texts inherits the noise of both factors, and the estimate only that of the activations.
+
+\subsection{Calibration across layers}\label{calibration}
+
+Activation scores such as those of Wanda and FLAP are the forward factor with a weight norm in place of the backward energy \cite{wanda,flap}. Inside one layer this changes little: the activation score has a rank correlation of 0.73 with the exact Fisher within layers, compared with 0.76 for the atlas. Across layers it does not hold, because weight norms say nothing about how much gradient a layer receives. Over all features the correlation of the activation score falls to 0.22, and uses that compare features of different layers fail with it. Pruning 30\% of the features with one budget for the network raises the loss by 4.6 nats with the activation score, and a sparse fine-tuning mask chosen with it reaches 0.30 nats where the atlas reaches 0.41. FLAP repairs this for pruning by standardizing its scores within each layer and adding a bias compensation. The atlas needs no such step, since its backward energies carry the scale of every layer.
+
+Where a method only compares two sets of texts feature by feature, the backward energy cancels. Unlearning by dampening uses the ratio of the Fisher on the forget set to the Fisher on the retain set, and with the atlas this ratio equals the ratio of activation energies. Selective pruning, which removes the features with the largest ratio \cite{selectivepruning}, is therefore the same score with a different rule, and both are ahead of the exact Fisher in Figure 3.
+
+\subsection{Through a smaller model}\label{platonic}
+
+The platonic representation hypothesis states that models trained on different data converge to a shared representation \cite{prh}. Since the estimate needs only activations from the task's texts, it can take them from another model whose hidden states are mapped linearly into the large one. With Qwen3-0.6B and maps that are fit once on public text, the estimate has a rank correlation of 0.68 with the exact Fisher of Qwen3-4B, which is between the generic Fisher at 0.48 and the estimate from the large model's own forward pass at 0.80. In this variant the large model contributes its weights and its atlas and is never run on the task's texts. The \href{https://axym.org/work/fisher-from-a-small-model/}{companion update} studies it, including which quantities transfer between the two models and which do not.
+
+\subsection{Runtime}\label{runtime}
+
+We measured all costs on one RTX 5090 in 16-bit precision, for texts of up to 128 tokens and at the fastest batch size of each pass. The exact Fisher needs one forward and one backward pass of Qwen3-4B per text and takes 13.0 ms. The forward pass that the atlas needs takes 3.1 ms, a factor of 4.2, and it stores no activations for a backward pass. With the small model the estimate takes 2.7 ms per text, of which 0.6 ms are the forward pass of Qwen3-0.6B and the rest evaluates the large model's features from the mapped states. The atlas itself costs one exact pass over 512 generic texts, about seven seconds, once per model.
+
+\subsection{Relationship to other methods}\label{related}
+
+\textbf{KPSA.} KPSA stores normalized sensitivity profiles of source inputs and retrieves them for new inputs by kernel regression in a query space \cite{kpsa}. The Fisher atlas keeps the amortization and restricts it to the part of the Fisher that needs a backward pass. Because the forward part is computed exactly on the new inputs, the result is a Fisher with magnitudes that are comparable across layers, for any set of inputs, where KPSA returns a normalized profile.
+
+\textbf{Kronecker-factored curvature.} K-FAC writes the Fisher of a layer as a product of an input covariance and a covariance of backpropagated gradients \cite{kfac}, and compression methods have been read as special cases that keep only the input factor \cite{llmsurgeon}. Recent work adds the gradient factor back and reports gains at aggressive compression \cite{llmsurgeon}. The atlas takes a third route: it keeps the gradient factor and computes it once on generic data, so that a new set of texts costs a forward pass only.
+
+\textbf{Forward-only methods.} For pruning with a budget per layer, activation-based scores are known to match gradient-based ones \cite{wanda,flap}, and for merging, RegMean replaces the Fisher by input Gram matrices of linear layers \cite{regmean}. For unlearning by dampening, for diagonal merging weights and for sparse fine-tuning masks, the Fisher defines the method, and we are not aware of a comparison with a forward-only replacement.
+
+\section{Remaining open questions}\label{open}
+
+\begin{itemize}
+\item Does the estimate hold for attention weights and for single weights, where the backward factor has a row structure?
+\item At very small budgets a Fisher mask selects better gains than the atlas. Which property of the task's gradients does it use that the activations lack?
+\item How large can the distance between the generic text and the task become before the stored backward energies are no longer valid?
+\item Can the atlas replace the Fisher inside optimizers and Laplace approximations, where the Fisher is recomputed many times?
+\end{itemize}
+
+\begin{thebibliography}{99}
+\bibitem{qwen3} Qwen Team. \href{https://arxiv.org/abs/2505.09388}{Qwen3 Technical Report}. arXiv:2505.09388, 2025.
+\bibitem{prh} M. Huh, B. Cheung, T. Wang and P. Isola. \href{https://arxiv.org/abs/2405.07987}{The Platonic Representation Hypothesis}. \textit{ICML}, 2024.
+\bibitem{kpsa} D. Wiest, A. H. Ariq and A. M. Chowdhury. \href{https://arxiv.org/abs/2610.12737}{Kernelized Parameter Sensitivity Atlases for Amortized Conditional Interpretability}. arXiv:2610.12737, 2026.
+\bibitem{theis2018} L. Theis, I. Korshunova, A. Tejani and F. Husz\'ar. \href{https://arxiv.org/abs/1801.05787}{Faster Gaze Prediction with Dense Networks and Fisher Pruning}. arXiv:1801.05787, 2018.
+\bibitem{kwon2022} W. Kwon, S. Kim, M. W. Mahoney, J. Hassoun, K. Keutzer and A. Gholami. \href{https://arxiv.org/abs/2204.09656}{A Fast Post-Training Pruning Framework for Transformers}. \textit{NeurIPS}, 2022.
+\bibitem{ssd} J. Foster, S. Schoepf and A. Brintrup. \href{https://arxiv.org/abs/2308.07707}{Fast Machine Unlearning Without Retraining Through Selective Synaptic Dampening}. \textit{AAAI}, 2024.
+\bibitem{fishermerging} M. Matena and C. Raffel. \href{https://arxiv.org/abs/2111.09832}{Merging Models with Fisher-Weighted Averaging}. \textit{NeurIPS}, 2022.
+\bibitem{fishmask} Y.-L. Sung, V. Nair and C. Raffel. \href{https://arxiv.org/abs/2111.09839}{Training Neural Networks with Fixed Sparse Masks}. \textit{NeurIPS}, 2021.
+\bibitem{ia3} H. Liu, D. Tam, M. Muqeeth, J. Mohta, T. Huang, M. Bansal and C. Raffel. \href{https://arxiv.org/abs/2205.05638}{Few-Shot Parameter-Efficient Fine-Tuning is Better and Cheaper than In-Context Learning}. \textit{NeurIPS}, 2022.
+\bibitem{wanda} M. Sun, Z. Liu, A. Bair and J. Z. Kolter. \href{https://arxiv.org/abs/2306.11695}{A Simple and Effective Pruning Approach for Large Language Models}. \textit{ICLR}, 2024.
+\bibitem{flap} Y. An, X. Zhao, T. Yu, M. Tang and J. Wang. \href{https://arxiv.org/abs/2312.11983}{Fluctuation-based Adaptive Structured Pruning for Large Language Models}. \textit{AAAI}, 2024.
+\bibitem{selectivepruning} N. Pochinkov and N. Schoots. \href{https://arxiv.org/abs/2403.01267}{Dissecting Language Models: Machine Unlearning via Selective Pruning}. arXiv:2403.01267, 2024.
+\bibitem{regmean} X. Jin, X. Ren, D. Preotiuc-Pietro and P. Cheng. \href{https://arxiv.org/abs/2212.09849}{Dataless Knowledge Fusion by Merging Weights of Language Models}. \textit{ICLR}, 2023.
+\bibitem{kfac} J. Martens and R. Grosse. \href{https://arxiv.org/abs/1503.05671}{Optimizing Neural Networks with Kronecker-factored Approximate Curvature}. \textit{ICML}, 2015.
+\bibitem{llmsurgeon} T. F. A. van der Ouderaa, M. Nagel, M. van Baalen, Y. M. Asano and T. Blankevoort. \href{https://arxiv.org/abs/2312.17244}{The LLM Surgeon}. \textit{ICLR}, 2024.
+\end{thebibliography}
+
+\end{document}

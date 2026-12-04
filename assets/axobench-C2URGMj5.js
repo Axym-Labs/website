@@ -32,7 +32,7 @@ format: inputs in 1 ms steps on 1,278 synaptic channels (639 excitatory, 639
 inhibitory), with the neuron’s spikes and normalized voltage as targets. They
 differ in where the inputs come from, and so in the question each answers.</dd></div>
 </dl>
-   <nav aria-label='Links' class='publication-links'><a class='publication-link publication-link-huggingface' href='https://huggingface.co/datasets/Axym-Labs/axobench'>Datasets</a><a class='publication-link publication-link-docs' href='https://axo.axym.org/axobench/benchmarking/'>Documentation</a><a class='publication-link publication-link-package' href='https://pypi.org/project/axobench/'>Package</a><a class='publication-link publication-link-home' href='https://axym.org/work/axobench-private-test/'>Private test results</a><a class='publication-link publication-link-email' href='mailto:dw@axym.org'>dw@axym.org</a></nav>
+   <nav aria-label='Links' class='publication-links'><a class='publication-link publication-link-huggingface' href='https://huggingface.co/datasets/Axym-Labs/axobench'>Datasets</a><a class='publication-link publication-link-docs' href='https://axo.axym.org/axobench/benchmarking/'>Documentation</a><a class='publication-link publication-link-package' href='https://pypi.org/project/axobench/'>Package</a><a class='publication-link publication-link-home' href='https://axym.org/work/axobench-private-test/'>Leaderboard</a><a class='publication-link publication-link-email' href='mailto:dw@axym.org'>dw@axym.org</a></nav>
    <section class='publication-citation' id='citation'><h2 class='publication-citation-heading'>Citation</h2>
                                                                      
 

@@ -4,7 +4,9 @@ Plain 16:9 matplotlib drawings of the updates' own data, as for the KPSA updates
 
     ~/main/workspace/kpsa/.venv/bin/python scripts/covers/fisher_covers.py
 
-Data: $WORKSPACE/fisher-atlas-internal/03_research_updates/artifacts/data/summary.json (default WORKSPACE ~/main/workspace).
+Data (default WORKSPACE ~/main/workspace): the summary.json of each project,
+$WORKSPACE/forward-fisher-internal/04_standalone_code/artifacts/data and
+$WORKSPACE/platonic-fisher-atlas-internal/01_research_update/artifacts/data.
 """
 
 from __future__ import annotations
@@ -19,10 +21,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from covers import BRAND, BRAND_LIGHT, OUT, plt  # noqa: E402
 
-ART = Path(os.environ.get("WORKSPACE", Path.home() / "main/workspace")) / "fisher-atlas-internal/03_research_updates/artifacts/data"
+WS = Path(os.environ.get("WORKSPACE", Path.home() / "main/workspace"))
+SF = json.loads((WS / "forward-fisher-internal/04_standalone_code/artifacts/data/summary.json").read_text())
+SP = json.loads((WS / "platonic-fisher-atlas-internal/01_research_update/artifacts/data/summary.json").read_text())
 OTHER = "#C9C4D6"  # exact and generic Fishers
 SITE_PAPER = "#F7F5F1"  # the site's panel colour
-S = json.loads((ART / "summary.json").read_text())
 
 
 def canvas():
@@ -42,12 +45,12 @@ def save(fig, slug):
 def fisher_atlas() -> None:
     """Rank correlation with the task's Fisher against the number of texts (1 to 64, logarithmic): the exact Fisher of
     the texts and the generic Fisher in grey, the atlas from the small model in light violet, the atlas in violet."""
-    d = S["fidelity_size"]
+    d = SF["fidelity_size"]
     sizes = sorted(int(m) for m in d["exact"])
     fig, ax = canvas()
     ax.plot(sizes, [d["generic"][0]] * len(sizes), color=OTHER, lw=5, solid_capstyle="round")
-    for key, color, lw in (("exact", OTHER, 5), ("fwd_small", BRAND_LIGHT, 6), ("fwd", BRAND, 9)):
-        ax.plot(sizes, [d[key][str(m)][0] for m in sizes], color=color, lw=lw, marker="o", ms=lw * 2.2, solid_capstyle="round")
+    for series, color, lw in ((d["exact"], OTHER, 5), (SP["fidelity_size"]["platonic"], BRAND_LIGHT, 6), (d["atlas"], BRAND, 9)):
+        ax.plot(sizes, [series[str(m)][0] for m in sizes], color=color, lw=lw, marker="o", ms=lw * 2.2, solid_capstyle="round")
     ax.set_xscale("log", base=2)
     save(fig, "fisher-atlas")
 
@@ -55,10 +58,10 @@ def fisher_atlas() -> None:
 def fisher_from_a_small_model() -> None:
     """Rank correlation with the exact Fisher inside each of the 36 layers of the large model: a second exact Fisher
     and the generic Fisher in grey, the estimate from the small model in violet."""
-    d = S["fidelity_layers"]
-    x = range(1, len(d["fwd_small"]) + 1)
+    d = SP["fidelity_layers"]
+    x = range(1, len(d["platonic"]) + 1)
     fig, ax = canvas()
-    for key, color, lw in (("generic", OTHER, 5), ("sibling", OTHER, 5), ("fwd_small", BRAND, 9)):
+    for key, color, lw in (("generic", OTHER, 5), ("second_exact", OTHER, 5), ("platonic", BRAND, 9)):
         ax.plot(x, d[key], color=color, lw=lw, solid_capstyle="round")
     save(fig, "fisher-from-a-small-model")
 

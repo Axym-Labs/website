@@ -2,9 +2,10 @@
   fisher-atlas                 "Forward Passes Match the Fisher in Its Own Applications, Even Through Platonic Representations"
   fisher-from-a-small-model    "Platonic Fisher Atlas: A Large Model's Fisher from a Small Model"
 
-Data: $WORKSPACE/fisher-atlas-internal/03_research_updates/artifacts/data (default WORKSPACE ~/main/workspace):
-summary.json and the result files copied by the arc's scripts/summarize.py; the transfer figure reads
-01_estimate_exploration/artifacts/language/platos_scan_Qwen2.5-0.5B.json. Every plotted value is read from these files.
+Data (default WORKSPACE ~/main/workspace), each written by the summarize module of its project:
+  $WORKSPACE/forward-fisher-internal/04_standalone_code/artifacts/data/summary.json
+  $WORKSPACE/platonic-fisher-atlas-internal/01_research_update/artifacts/data/summary.json
+Every plotted value is read from these two files; the small-model series of the first update come from the second.
 The overviews are drawn in TikZ (scripts/figures/fisher_atlas/, needs tectonic and pdftocairo).
 
 Run from the repository root:  python3 scripts/figures/fisher_atlas_figures.py
@@ -23,11 +24,33 @@ from matplotlib.lines import Line2D
 import axym_style as st
 
 FWD, SMALL = "fisher-atlas", "fisher-from-a-small-model"
-WS = Path(os.environ.get("WORKSPACE", Path.home() / "main/workspace")) / "fisher-atlas-internal"
-ART = WS / "03_research_updates/artifacts/data"
+WS = Path(os.environ.get("WORKSPACE", Path.home() / "main/workspace"))
 HERE = Path(__file__).resolve().parent
 ORANGE, BLUE = "#D95F02", "#1F6FB5"
-S = json.loads((ART / "summary.json").read_text())
+
+
+def load():
+    """The two summaries in one layout per update, with the series names used below (fwd, fwd_small, ...)."""
+    sf = json.loads((WS / "forward-fisher-internal/04_standalone_code/artifacts/data/summary.json").read_text())
+    sp = json.loads((WS / "platonic-fisher-atlas-internal/01_research_update/artifacts/data/summary.json").read_text())
+
+    def named(src, names):
+        """The tables of one summary with its arm names replaced; arms that are not listed keep their name."""
+        arm = lambda a: names.get(a, a)
+        return {"prune": {"|".join(k.split("|")[:2] + [arm(k.split("|")[2])]): v for k, v in src["prune"].items()},
+                "sparse": {k.split("|")[0] + "|" + arm(k.split("|")[1]): v for k, v in src["sparse"].items()},
+                **{t: {arm(a): v for a, v in src[t].items()} for t in ("unlearn_curve", "merge", "fidelity_size")}}
+
+    fwd, small = named(sf, {"atlas": "fwd"}), named(sp, {"platonic": "fwd_small", "own": "fwd"})
+    for t in fwd:  # the small-model series of the forward update
+        fwd[t].update({k: v for k, v in small[t].items() if "fwd_small" in k})
+    lay = sp["fidelity_layers"]
+    small["fidelity_layers"] = {"sibling": lay["second_exact"], "fwd_small": lay["platonic"], "generic": lay["generic"], "map_explained": lay["map_explained"]}
+    small["transfer_scan"] = sp["transfer_scan"]
+    return {FWD: fwd, SMALL: small}
+
+
+S = load()
 
 # one look per score, shared by every panel of both updates
 LOOK = {
@@ -68,7 +91,7 @@ def overview(slug, name) -> None:
 
 def fidelity(slug, keys) -> None:
     """Rank correlation with the task's Fisher against the number of texts the score is computed from."""
-    d = S["fidelity_size"]
+    d = S[slug]["fidelity_size"]
     sizes = sorted(int(m) for m in d["exact"])
     fig, ax = plt.subplots(figsize=(5.6, 3.2))
     for key in keys:
@@ -90,7 +113,7 @@ def fidelity(slug, keys) -> None:
 
 def layers() -> None:
     """Fidelity inside every layer of the large model, and how much of the layer's input the map explains."""
-    d = S["fidelity_layers"]
+    d = S[SMALL]["fidelity_layers"]
     x = np.arange(1, len(d["fwd_small"]) + 1)
     fig, ax = plt.subplots(figsize=(5.6, 3.0))
     ax.plot(x, d["sibling"], color=st.BASELINE_DARK, lw=1.5)
@@ -110,7 +133,7 @@ def layers() -> None:
 
 
 def transfer() -> None:
-    d = json.loads((WS / "01_estimate_exploration/artifacts/language/platos_scan_Qwen2.5-0.5B.json").read_text())
+    d = S[SMALL]["transfer_scan"]
     states, errors = d["x"]["test_cos_at_best"], d["delta"]["test_cos_at_best"]
     layers_ = np.arange(1, len(states) + 1)
     fig, ax = plt.subplots(figsize=(5.6, 3.0))
@@ -128,6 +151,7 @@ def transfer() -> None:
 
 def applications(slug, small_first) -> None:
     """The four Fisher methods, one panel each. small_first: the update on the cross-model estimate (one budget in pruning)."""
+    D = S[slug]
     alloc = "global" if small_first else "layer"
     keys = ["exact", "fwd_small", "none"] if small_first else ["exact", "fwd", "fwd_small", "pub", "none"]
     look = dict(LOOK, pub=("Forward-only alternative", BLUE, (0, (3, 2)), 1.3, "^"), none=("No information about the task", st.BASELINE, "-", 1.3, "s"))
@@ -140,10 +164,10 @@ def applications(slug, small_first) -> None:
     fig.subplots_adjust(wspace=0.36, hspace=0.55)
     # pruning
     ax = axes[0, 0]
-    fr = sorted({k.split("|")[1] for k in S["prune"] if k.startswith(alloc)}, key=float)
+    fr = sorted({k.split("|")[1] for k in D["prune"] if k.startswith(alloc)}, key=float)
     arm = {"pub": "wandasp", "none": "generic"}
     for key in keys:
-        ys = [S["prune"].get(f"{alloc}|{f}|{arm.get(key, key)}") for f in fr]
+        ys = [D["prune"].get(f"{alloc}|{f}|{arm.get(key, key)}") for f in fr]
         pts = [(100 * float(f), y) for f, y in zip(fr, ys) if y is not None]
         draw(ax, [p[0] for p in pts], [p[1] for p in pts], key)
     ax.set_yscale("log")
@@ -158,7 +182,7 @@ def applications(slug, small_first) -> None:
     ax = axes[0, 1]
     arm = {"pub": "selprune", "none": "generic"}
     for key in keys:
-        pts = [p for p in S["unlearn_curve"][arm.get(key, key)] if p[0] <= 0.1]
+        pts = [p for p in D["unlearn_curve"][arm.get(key, key)] if p[0] <= 0.1]
         draw(ax, [p[0] for p in pts], [p[1] for p in pts], key)
     ax.set_xlim(0, 0.1)
     ax.set_ylim(0, 2.0)
@@ -169,7 +193,7 @@ def applications(slug, small_first) -> None:
     ax = axes[1, 0]
     arm = {"pub": "act", "none": "uniform"}
     for key in keys:
-        d = S["merge"][arm.get(key, key)]
+        d = D["merge"][arm.get(key, key)]
         ks = sorted(int(k) for k in d)
         draw(ax, ks, [-d[str(k)][0] for k in ks], key)
     ax.set_xticks([2, 3, 5, 7, 10])
@@ -180,9 +204,9 @@ def applications(slug, small_first) -> None:
     # sparse fine-tuning
     ax = axes[1, 1]
     arm = {"pub": "act", "none": "random"}
-    shares = sorted({k.split("|")[0] for k in S["sparse"]}, key=float)
+    shares = sorted({k.split("|")[0] for k in D["sparse"]}, key=float)
     for key in keys:
-        pts = [(100 * float(s_), -S["sparse"][f"{s_}|{arm.get(key, key)}"]) for s_ in shares if f"{s_}|{arm.get(key, key)}" in S["sparse"]]
+        pts = [(100 * float(s_), -D["sparse"][f"{s_}|{arm.get(key, key)}"]) for s_ in shares if f"{s_}|{arm.get(key, key)}" in D["sparse"]]
         draw(ax, [p[0] for p in pts], [p[1] for p in pts], key)
     ax.set_xscale("log")
     ax.set_xticks([100 * float(s_) for s_ in shares], [f"{100 * float(s_):g}" for s_ in shares])

@@ -26,6 +26,27 @@
 \makepublicationtitle
 \end{publicationhead}
 
+\publicationfigure[\linewidth]
+  {figures/hierarchical-data-hypothesis-lead.png}{/work/hierarchical-data-hypothesis-lead.png}
+  {Three panels: the manifold hypothesis with one support, the union-of-manifolds hypothesis with several supports, and the hierarchical data hypothesis with two parent distributions that each contain two child distributions.}
+  {Hypotheses about where data lie and about how they are organized. The manifold and union-of-manifolds hypotheses concern the support: one low-dimensional manifold, or several. The hierarchical data hypothesis concerns how the distributions of categories relate. In the right panel, the two children of each parent (small contours) differ from each other, yet lie closer to each other than to the children of the other parent: the parents (large contours) organize the variation of their children, and the root distribution (outer contour) contains both. The hypothesis makes no assumption about the support and complements the geometric hypotheses.}
+
+\begin{publicationsummary}
+\publicationsummarypart{Problem}{Coarse-to-fine organization of data is assumed by many methods, from hierarchical output layers and tree-structured priors to hyperbolic embeddings and hierarchical self-supervised learning, yet it has not been tested on the data distributions themselves.}
+\publicationsummarypart{Hypothesis}{We state it as the \emph{hierarchical data hypothesis}: broad categories capture what their subcategories share, each finer subdivision adds new variation while subcategories of one category remain more alike than those of different categories, and this pattern repeats across scales.}
+\publicationsummarypart{Test}{We test it one parent--child relation at a time: without fitting a model, we compare the distributions of child categories with the energy distance and ask whether the parents group their children better than random regroupings of the same sizes.}
+\publicationsummarypart{Evidence}{The hypothesis holds broadly in images, text, speech, and wrist accelerometry (18 of 22 relation--representation pairs), in raw inputs and pretrained representations, often at two successive scales of one taxonomy. The test can also fail: accelerometer recordings are organized by activity but not by the wearer, and the language of spoken digits groups the digit words no better than a random split.}
+\publicationsummarypart{Learning}{The organization also shows in learning: exactly where the test detects it, classifiers' errors stay substantially within the parent category, hierarchical self-supervised methods can benefit, and a label-free objective built from the energy distance repairs its late-block loss in DINOv2-L.}
+\publicationsummarypart{Significance}{Real-world data are thus structured not only in where they lie, as the manifold hypotheses describe, but also in how their categories relate across scales, and this structure shapes what models learn.}
+\end{publicationsummary}
+
+\publicationarxivpending
+\publicationcode{https://github.com/Axym-Labs/hierarchical-data-hypothesis}
+\publicationcorrespondence{dw@axym.org}
+\makepublicationlinks
+
+\section{Hypothesis and main result}
+
 Real-world variation is resolved in stages. Cats share properties that distinguish them from dogs; within cats, big cats and domestic cats retain common structure, while lions differ from tigers, and Persians from Siamese, in finer ways. Refinement in this example does more than partition a population: it exposes variation hidden at a coarser level, and the refined distributions remain related through structure shared within their parent. We propose the following distributional hypothesis:
 
 \begin{quote}
@@ -39,25 +60,8 @@ We call this statement the \emph{hierarchical data hypothesis}.
   {Two panels for 22 relations: (a) adjusted parent organization of the supplied hierarchy against the 99th percentile of random hierarchies; (b) parent organization against child innovation.}
   {Structured refinement across 22 relations in images, text, speech, and accelerometry. (a) The atypicality test: adjusted parent organization $A$ of the supplied hierarchy against its 99th percentile over 2,000 random hierarchies with the same group sizes; above the dotted line, the test passes. (b) Profile coordinates: parent organization $A$ against child innovation $F$. Hollow: the test fails.}
 
-\begin{publicationsummary}
-\publicationsummarypart{Problem}{Coarse-to-fine organization of data is assumed by many methods, from hierarchical output layers and tree-structured priors to hyperbolic embeddings and hierarchical self-supervised learning, yet it has not been tested on the data distributions themselves.}
-\publicationsummarypart{Test}{We test it one parent--child relation at a time: without fitting a model, we compare the distributions of child categories with the energy distance and ask whether the parents group their children better than random regroupings of the same sizes.}
-\publicationsummarypart{Evidence}{The hypothesis holds broadly in images, text, speech, and wrist accelerometry (18 of 22 relation--representation pairs), in raw inputs and pretrained representations, often at two successive scales of one taxonomy. The test can also fail: accelerometer recordings are organized by activity but not by the wearer, and the language of spoken digits groups the digit words no better than a random split.}
-\publicationsummarypart{Learning}{The organization also shows in learning: exactly where the test detects it, classifiers' errors stay substantially within the parent category, hierarchical self-supervised methods can benefit, and a label-free objective built from the energy distance repairs its late-block loss in DINOv2-L.}
-\publicationsummarypart{Significance}{Real-world data are thus structured not only in where they lie, as the manifold hypotheses describe, but also in how their categories relate across scales, and this structure shapes what models learn.}
-\end{publicationsummary}
-
-\publicationarxivpending
-\publicationcode{https://github.com/Axym-Labs/hierarchical-data-hypothesis}
-\publicationcorrespondence{dw@axym.org}
-\makepublicationlinks
-
 \section{Where data lie and how categories relate}
 
-\publicationfigure[\linewidth]
-  {figures/hierarchical-data-hypothesis-lead.png}{/work/hierarchical-data-hypothesis-lead.png}
-  {Three panels: the manifold hypothesis with one support, the union-of-manifolds hypothesis with several supports, and the hierarchical data hypothesis with two parent distributions that each contain two child distributions.}
-  {Hypotheses about where data lie and about how they are organized. The manifold and union-of-manifolds hypotheses concern the support: one low-dimensional manifold, or several. The hierarchical data hypothesis concerns how the distributions of categories relate: the children of each parent differ from each other, yet lie closer to each other than to the children of the other parent.}
 
 The manifold hypotheses describe where data lie. The hierarchical data hypothesis concerns how the distributions of categories at successive levels of a taxonomy relate to one another; because it concerns probability mass rather than supports, it also covers full-dimensional and discrete distributions. Existing evidence for hierarchy comes from learned features or fitted models, where it can reflect a training objective or an architecture as much as the data. A test on the data distributions shows, before any model is trained, whether finer labels reveal new variation that coarser labels organize better than chance, at which scales, and where this fails.
 

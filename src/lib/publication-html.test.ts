@@ -3,6 +3,17 @@ import { iconForHref } from "./platform-icons";
 import { preparePublicationHtml, publicationHeadings } from "./publication-html";
 
 describe("preparePublicationHtml", () => {
+  it("replaces the citation block with the front-matter citation", () => {
+    const page = "<p>Text</p><section class=\"publication-citation\" id=\"citation\"><h2 class=\"publication-citation-heading\">Citation</h2><pre class='verbatim'>@misc{a, url = {https://axym.org/work/a/}}</pre></section>";
+
+    expect(preparePublicationHtml(page)).toContain("axym.org/work/a/");
+    const html = preparePublicationHtml(page, { citation: "@misc{a,\n  url = {https://arxiv.org/abs/2611.00001} & <x>\n}" });
+    expect(html).not.toContain("axym.org/work/a/");
+    expect(html).toContain("https://arxiv.org/abs/2611.00001} &amp; &lt;x&gt;");
+    expect(html).toContain("data-copy-code");
+    expect(html.match(/publication-citation-heading/g)).toHaveLength(1);
+  });
+
   it("adds the correspondence address next to the authors when the page has one", () => {
     const head = "<p class='publication-authors'>Davide Wiest</p>";
 

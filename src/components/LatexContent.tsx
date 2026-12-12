@@ -39,9 +39,11 @@ interface LatexContentProps {
   children: string;
   /** Correspondence email of the page (front matter), shown next to the authors. */
   correspondence?: string;
+  /** BibTeX that replaces the citation block of the source (front matter). */
+  citation?: string;
 }
 
-const LatexContent = ({ children, correspondence }: LatexContentProps) => {
+const LatexContent = ({ children, correspondence, citation }: LatexContentProps) => {
   const container = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -53,7 +55,7 @@ const LatexContent = ({ children, correspondence }: LatexContentProps) => {
     return () => (window as MathJaxWindow).MathJax?.typesetClear?.([element]);
   }, [children]);
 
-  const html = useMemo(() => preparePublicationHtml(children, { correspondence }), [children, correspondence]);
+  const html = useMemo(() => preparePublicationHtml(children, { correspondence, citation }), [children, correspondence, citation]);
 
   // One delegated handler serves every copy button in the rendered HTML.
   const handleClick = (event: MouseEvent<HTMLDivElement>) => {

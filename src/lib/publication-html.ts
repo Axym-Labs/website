@@ -18,12 +18,25 @@ const COPY_BUTTON =
  *   already says where the work comes from, and other affiliations stay.
  * - the authors line gets "Correspondence: <email>" when the page's front
  *   matter has a correspondence field.
+ * - a page whose front matter has a citation (e.g. the arXiv version) shows
+ *   it in place of the citation block of its source.
  * - booktabs \cmidrule leaves a stray <span> inside <tr> and a row of empty
  *   cells, whose column span tex4ht gets wrong; the row is marked and hidden.
  */
-export function preparePublicationHtml(html: string, options: { correspondence?: string } = {}): string {
+const escapeHtml = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+/** The citation block of a page with the given BibTeX in place of the one in its source. */
+export function overrideCitationHtml(html: string, bibtex?: string): string {
+  if (!bibtex) return html;
+  return html.replace(
+    /<section class=['"]publication-citation['"][^>]*>[\s\S]*?<\/section>/,
+    `<section class="publication-citation" id="citation"><h2 class="publication-citation-heading">Citation</h2><pre class='verbatim'>${escapeHtml(bibtex)}</pre></section>`,
+  );
+}
+
+export function preparePublicationHtml(html: string, options: { correspondence?: string; citation?: string } = {}): string {
   const correspondence = correspondenceHtml(options.correspondence);
-  return html
+  return overrideCitationHtml(html, options.citation)
     .replace(/(<p class=['"]publication-authors['"]>)([\s\S]*?)(<\/p>)/, (_match, open: string, names: string, close: string) =>
       correspondence ? `${open}<span class="publication-author-names">${names}</span>${correspondence}${close}` : `${open}${names}${close}`,
     )

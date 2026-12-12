@@ -10,6 +10,12 @@ const bibAuthor = (name: string) => {
 
 const escapeBib = (text: string) => text.replace(/([&%$#_])/g, "\\$1");
 
+/** The page's citation override (front matter `citation`), if any, without surrounding whitespace. */
+export function citationOverride(item: Pick<WorkItem, "citation">): string | undefined {
+  const text = item.citation?.trim();
+  return text ? text : undefined;
+}
+
 /** BibTeX @misc entry for a research update, from its front matter. */
 export function updateBibtex(item: Pick<WorkItem, "slug" | "title" | "date" | "author">): string {
   const authors = (item.author ?? "Axym Labs").split(/\s*(?:,|\band\b)\s*/).filter(Boolean);

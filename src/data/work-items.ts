@@ -28,6 +28,8 @@ export interface WorkItem {
   author?: string;
   /** Correspondence email, shown next to the authors. */
   correspondence?: string;
+  /** BibTeX shown in the page's citation block in place of the default, e.g. the arXiv or published version. */
+  citation?: string;
   /** Kind in the sheet's title block when the category does not say it, e.g. "library". */
   kind?: string;
   date: string;
@@ -61,6 +63,7 @@ const parseWorkItem = (markdownContent: string): WorkItem => {
     homepage: attributes.homepage,
     author: attributes.author,
     correspondence: attributes.correspondence,
+    citation: attributes.citation,
     kind: attributes.kind,
     date: (attributes.date as unknown) instanceof Date ? (attributes.date as unknown as Date).toISOString().slice(0, 10) : attributes.date,
     rank: attributes.rank,

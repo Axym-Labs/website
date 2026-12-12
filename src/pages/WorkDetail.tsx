@@ -8,12 +8,18 @@ import MarkdownContent from "@/components/MarkdownContent";
 import LatexContent from "@/components/LatexContent";
 import Navbar from "@/components/Navbar";
 import TableOfContents from "@/components/TableOfContents";
-import { updateBibtex } from "@/lib/citation";
+import { citationOverride, updateBibtex } from "@/lib/citation";
 import { publicationHeadings } from "@/lib/publication-html";
 import { setPageMetadata } from "@/lib/seo";
 
 const Content = ({ item }: { item: WorkItem }) =>
-  item.content_format === "html" ? <LatexContent correspondence={item.correspondence}>{item.content}</LatexContent> : <MarkdownContent>{item.content}</MarkdownContent>;
+  item.content_format === "html" ? (
+    <LatexContent correspondence={item.correspondence} citation={citationOverride(item)}>
+      {item.content}
+    </LatexContent>
+  ) : (
+    <MarkdownContent>{item.content}</MarkdownContent>
+  );
 
 const Breadcrumb = ({ item }: { item: WorkItem }) => (
   <p className="mb-8 flex flex-wrap items-center gap-x-4 gap-y-1 sm:gap-x-3 text-[0.72rem] font-semibold uppercase tracking-[0.14em]">
@@ -45,6 +51,11 @@ const ProjectLayout = ({ item }: { item: WorkItem }) => (
         <Breadcrumb item={item} />
       </div>
       <Content item={item} />
+      {citationOverride(item) && !item.content.includes("publication-citation") && (
+        <div className="mx-auto max-w-[46rem]">
+          <CitationBlock bibtex={citationOverride(item)!} />
+        </div>
+      )}
     </div>
   </article>
 );
@@ -68,7 +79,7 @@ const UpdateLayout = ({ item }: { item: WorkItem }) => {
         <div className="min-w-0">
           <Breadcrumb item={item} />
           <Content item={item} />
-          {!hasCitation && <CitationBlock bibtex={updateBibtex(item)} />}
+          {!hasCitation && <CitationBlock bibtex={citationOverride(item) ?? updateBibtex(item)} />}
         </div>
       </div>
     </article>

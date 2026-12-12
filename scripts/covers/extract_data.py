@@ -147,7 +147,7 @@ def axosim() -> None:
     """Normalized radar radii of the AxoSim central comparison figure."""
     path = WS / "AxoSim-paper/data/central-figure-values.csv"
     rows = list(csv.DictReader(path.open()))
-    axes = ["inference", "event_fidelity", "subthreshold_fidelity", "mean_f1", "history"]
+    axes = ["inference", "event_skill", "subthreshold_skill", "mean_f1_skill", "history"]
     _save(
         "axosim",
         {

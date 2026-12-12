@@ -48,7 +48,7 @@ def axosim(fig):
     """Central comparison: normalized radar radii, AxoSim small/medium/large vs the AxoBench baselines, in the
     report's Figure 1 styles (the strongest colour for the largest polygon)."""
     d = load("axosim")
-    labels = ["Inference\nthroughput", "Event\nfidelity", "Subthreshold\nfidelity", "Mean F1\n0–5 ms", "History\nthroughput"]
+    labels = ["Inference\nthroughput", "Event\nskill", "Subthreshold\nskill", "Mean F1\nskill", "History\nthroughput"]
     n = len(labels)
     ang = np.pi / 2 - 2 * np.pi * np.arange(n) / n
     ax = fig.add_axes([0.0, 0.0, 1.0, 1.0])

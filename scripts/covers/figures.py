@@ -445,7 +445,7 @@ def axobench_private_test_card(fig):
     order = train + d["heldout"]
     x = {c: i + (0.8 if c in d["heldout"] else 0.0) for i, c in enumerate(order)}
     ax = _card_axes(fig)
-    style = {"DBNN": ("#009E73", 2.4), "TCN, cell identity": ("#0072B2", 2.4), "Branch-ELM, per cell": ("#E69F00", 2.4),
+    style = {"DBNN": ("#009E73", 2.4), "TCN, cell identity": ("#0072B2", 2.4), "Branch-ELM, per cell": ("#E0AC3E", 2.4),
              "AxoSim small": ("#9E9AC8", 3.0), "AxoSim medium": ("#6950A3", 3.2), "AxoSim Large": (BRAND, 3.4)}
     for group, (col, lw) in style.items():
         values = f1.get(group, {})

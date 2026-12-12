@@ -38,7 +38,7 @@ MODELS = [
          family="baseline", note="with cell identity; retrained on AxoBench's full variant, published settings, 3 seeds",
          data="8,000 public training traces per cell"),
     dict(group="Branch-ELM, per cell", id="branch-elm", name="Branch-ELM", cost="branch_elm_percell",
-         source="Spieler et al. 2024", url="https://arxiv.org/abs/2306.16922", color="#E69F00", family="baseline",
+         source="Spieler et al. 2024", url="https://arxiv.org/abs/2306.16922", color="#E0AC3E", family="baseline",
          note="one model per cell; retrained on AxoBench's full variant, 87,500 steps of 32, 3 seeds",
          data="8,000 public training traces per cell"),
     dict(group="DBNN", id="dbnn", name="DBNN", cost="dbnn",

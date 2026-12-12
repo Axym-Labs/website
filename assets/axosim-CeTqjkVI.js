@@ -18,19 +18,19 @@ content_format: html
 Wiest, Jonathan Schäfer</p><p class='publication-affiliations'>Axym Labs; Department of Computer Science, TU
 Darmstadt</p></div></header>
 <p><a id='x1-2r1'></a>
-   </p><figure class='publication-figure'><img alt='AxoSim large, medium and small in purple, alongside Branch-ELM, the TCN and the CoreNEURON simulator in gray, compared on inference and history throughput, event and subthreshold fidelity, and spike Mean F1.' decoding='async' loading='lazy' src='/work/axosim-central-comparison.svg' /><figcaption><span class='pplb7t-x-x-109'>Figure 1. </span>AxoSim large, medium and small compared with the AxoBench
-baselines and the detailed simulator; larger radii indicate better performance.
-The axes show inference throughput (1-ms neuron predictions per second),
-event and subthreshold fidelity (one minus the error relative to predicting each
-trace’s mean voltage), spike Mean F1 over 0–5 ms matching tolerances, and
-history throughput (input milliseconds processed per second for a 2-s history).
-Fidelity is measured on the AxoBench v2 test split of the twelve training cells,
-and CoreNEURON, the detailed simulator, defines the top of every fidelity axis.
-Branch–ELM (one model per cell) and the TCN (cell-identity input) were
-retrained on AxoBench’s 8,000 traces per cell, AxoSim on the same 8,000 plus
-16,000 to 28,000 GPU-simulated ones; all models were timed in one session. Raw
-measurements and the mappings appear in the appendix of the technical
-report.</figcaption></figure>
+   </p><figure class='publication-figure'><img alt='AxoSim small, medium and large in purple, alongside Branch-ELM, the TCN and the CoreNEURON simulator in gray, compared on inference and history throughput and on the event, subthreshold and Mean F1 skills of the AxoBench Leaderboard.' decoding='async' loading='lazy' src='/work/axosim-central-comparison.svg' /><figcaption><span class='pplb7t-x-x-109'>Figure 1. AxoSim against the AxoBench baselines and the detailed
+simulator. </span>Axes: (i) inference throughput, 1-ms neuron predictions per
+second; (ii) event, (iii) subthreshold and (iv) Mean F1 skill, the skills of the
+AxoBench Leaderboard on the training-set cells of its private test set, from 0
+for a prediction without spikes at each trace’s mean voltage to 100 for
+the simulator re-run at half its time step; (v) history throughput, input
+milliseconds processed per second for a 2-s history. CoreNEURON, the detailed
+simulator, defines the top of every fidelity axis. Branch–ELM (one model per
+cell) and the TCN (cell-identity input) were retrained on AxoBench’s
+8,000 traces per cell, AxoSim on the same 8,000 plus 16,000 to 28,000
+GPU-simulated ones; all models were timed in one session. Larger radii are
+better; the appendix of the technical report gives the raw values and the
+mappings.</figcaption></figure>
    <dl class='publication-summary'> <div class='publication-summary-part'><dt class='publication-summary-label'>Problem</dt><dd class='publication-summary-text'>Biophysically detailed neuron simulators are accurate but costly
 when many neurons are simulated or fitted. Learned neuron models
 amortize this cost, but they are usually fitted to one cell and judged on

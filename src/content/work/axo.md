@@ -3,7 +3,7 @@ slug: axo
 title: AxoSim and AxoBench
 category: product
 eyebrow: NEURAL SIMULATION
-summary: AxoSim replaces detailed neuron simulations with learned models connected through explicit synapses, so one RTX 5090 simulates 65,536 neurons with 4,000 contacts each at 3.38× real-time speed. AxoBench provides datasets and metrics for such models, on single neurons and in recurrent circuits.
+summary: AxoSim replaces detailed neuron simulations with learned models connected through explicit synapses, so one RTX 5090 simulates half a million neurons with 2,500 contacts each in real time. AxoBench provides datasets, metrics and a leaderboard for such models.
 author: Davide Wiest
 draft: false
 date: 2026-10-12
@@ -19,7 +19,7 @@ links:
     url: /work/axobench/
   - kind: home
     label: AxoBench Leaderboard
-    url: /work/axobench-private-test/
+    url: /work/axobench-leaderboard/
   - kind: docs
     label: Documentation
     url: https://axo.axym.org

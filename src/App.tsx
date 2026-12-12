@@ -69,7 +69,7 @@ const App = () => (
             }
           />
           <Route
-            path="/work/axobench-private-test/"
+            path="/work/axobench-leaderboard/"
             element={
               <Suspense fallback={<div className="min-h-screen bg-canvas" />}>
                 <AxobenchLeaderboard />

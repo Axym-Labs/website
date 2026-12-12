@@ -45,9 +45,10 @@ def _pt(px: float) -> float:
 
 
 def axosim(fig):
-    """Central comparison: normalized radar radii, AxoSim vs released baselines."""
+    """Central comparison: normalized radar radii, AxoSim small/medium/large vs the AxoBench baselines, in the
+    report's Figure 1 styles (the strongest colour for the largest polygon)."""
     d = load("axosim")
-    labels = ["Inference\nthroughput", "Voltage\nfidelity", "Subthreshold\nfidelity", "Mean F1\n0–5 ms", "History\nthroughput"]
+    labels = ["Inference\nthroughput", "Event\nfidelity", "Subthreshold\nfidelity", "Mean F1\n0–5 ms", "History\nthroughput"]
     n = len(labels)
     ang = np.pi / 2 - 2 * np.pi * np.arange(n) / n
     ax = fig.add_axes([0.0, 0.0, 1.0, 1.0])
@@ -68,25 +69,24 @@ def axosim(fig):
         return v * np.cos(a), v * np.sin(a)
 
     s = d["series"]
-    for key, style in [("branch-elm-memory-100", dict(color=GREY, lw=1.6, ls=(0, (4, 2.5)))),
-                       ("tcn-8_224_217", dict(color=INK, lw=1.3, ls=(0, (1, 2.2)), alpha=0.75))]:
-        poly(s[key], **style)
-    poly(s["axosim-mamba-medium"], color=BRAND_MID, lw=1.8)
-    x, y = poly(s["axosim-gru-medium"], color=BRAND, lw=2.6, zorder=5)
-    ax.fill(x, y, color=BRAND, alpha=0.12, lw=0, zorder=4)
+    styles = [("Branch-ELM", "branch-elm-percell", dict(color=GREY, lw=1.6, ls=(0, (4, 2.5)))),
+              ("TCN", "tcn-identity", dict(color=INK, lw=1.3, ls=(0, (1, 2.2)), alpha=0.75)),
+              ("AxoSim large", "axosim-large", dict(color=BRAND_LIGHT, lw=2.0, ls=(0, (4, 2)))),
+              ("AxoSim medium", "axosim-medium", dict(color=BRAND_MID, lw=2.0)),
+              ("AxoSim small", "axosim-small", dict(color=BRAND, lw=2.6, zorder=5))]
+    for _, key, style in styles:
+        x, y = poly(s[key], **style)
+        if key.startswith("axosim"):
+            ax.fill(x, y, color=style["color"], alpha=0.10, lw=0, zorder=4)
     for lab, a in zip(labels, ang):
         r = 1.13
         ha = "center" if abs(np.cos(a)) < 0.2 else ("left" if np.cos(a) > 0 else "right")
         ax.text(r * np.cos(a), r * np.sin(a), lab, ha=ha, va="center", fontsize=_pt(15), color=MUTED, linespacing=1.15)
-    # legend
-    items = [("AxoSim-GRU Medium", dict(color=BRAND, lw=2.6)), ("AxoSim-Mamba Medium", dict(color=BRAND_MID, lw=1.8)),
-             ("Branch-ELM M100", dict(color=GREY, lw=1.6, ls=(0, (4, 2.5)))), ("TCN 7.2M", dict(color=INK, lw=1.3, ls=(0, (1, 2.2)), alpha=0.75))]
-    lx, ly = 1.55, 0.27
-    for i, (lab, st) in enumerate(items):
-        xx = lx
+    lx, ly = 1.55, 0.34
+    for i, (lab, _, st) in enumerate(styles[::-1]):
         yy = ly - i * 0.15
-        ax.plot([xx, xx + 0.16], [yy, yy], **st)
-        ax.text(xx + 0.22, yy, lab, va="center", fontsize=_pt(14), color=MUTED)
+        ax.plot([lx, lx + 0.16], [yy, yy], **{k: v for k, v in st.items() if k != "zorder"})
+        ax.text(lx + 0.22, yy, lab, va="center", fontsize=_pt(14), color=MUTED)
 
 
 def axobench(fig):

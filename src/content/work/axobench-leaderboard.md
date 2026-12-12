@@ -1,5 +1,6 @@
 ---
-slug: axobench-private-test
+slug: axobench-leaderboard
+redirect_from: /work/axobench-private-test/
 title: AxoBench Leaderboard
 category: update
 eyebrow: LEADERBOARD

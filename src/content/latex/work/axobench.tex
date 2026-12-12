@@ -3,7 +3,7 @@
 % title: AxoBench
 % category: product
 % eyebrow: BENCHMARK
-% summary: AxoBench measures how faithfully learned neuron models reproduce detailed simulations, separating isolated neurons, connected networks, and controlled input edits.
+% summary: AxoBench measures how faithfully learned neuron models reproduce detailed simulations of cortical neurons, by spike timing and by the voltage at and between action potentials, on unchanged and changed synaptic input.
 % author: Jonathan Schäfer, Davide Wiest
 % draft: false
 % listed: false
@@ -25,18 +25,19 @@
 
 \publicationfigure[\linewidth]
   {figures/axobench-error-anatomy.png}{/work/axobench-error-anatomy.svg}
-  {Four panels. A: mean somatic voltage around isolated spikes; the teacher peaks near -10 mV at hit and missed spikes, the model near -47 mV at hits and false spikes and without a peak at misses. B: share of retained steps and of squared subthreshold error by time since the last teacher spike. C: Voltage SERA skill, AP-free ceiling, and subthreshold skill by teacher firing rate. D: subthreshold skill and teacher variance share by frequency band.}
-  {Error anatomy of AxoSim--GRU Medium on the confirmation block of \texttt{val}: 120 traces balanced over the five morphologies, of which 24 calibrate the spike threshold and 96 are scored. \textbf{A}, mean somatic voltage around isolated hit, missed, and false spikes. \textbf{B}, share of retained steps and of squared subthreshold error by time since the last teacher spike. \textbf{C}, skill by teacher firing rate. \textbf{D}, subthreshold skill by frequency band. Written by \texttt{axobench error-anatomy} from the model's evaluation cache.}
+  {Four panels. A: mean somatic voltage around isolated spikes; the teacher peaks near -32 mV at hits and -36 mV at misses, the model near -45 mV at hits, -59 mV at misses and -40 mV at false spikes. B: share of retained steps and of squared subthreshold error by time since the last teacher spike. C: Voltage SERA skill, AP-free ceiling, and subthreshold skill by teacher firing rate. D: subthreshold skill and teacher variance share by frequency band.}
+  {Error anatomy of AxoSim large on the confirmation block of the AxoBench v2 \texttt{val} split: 120 traces balanced over the twelve training cells, of which 24 calibrate the spike threshold and 96 are scored. \textbf{A}, mean somatic voltage around isolated hit, missed, and false spikes. \textbf{B}, share of retained steps and of squared subthreshold error by time since the last teacher spike. \textbf{C}, skill by teacher firing rate. \textbf{D}, subthreshold skill by frequency band. Written by \texttt{axobench error-anatomy} from the model's evaluation cache.}
 
 \begin{publicationsummary}
-\publicationsummarypart{Purpose}{AxoBench measures how faithfully learned neuron models reproduce detailed neuron simulations, with datasets, metrics, and an evaluation protocol. It scores any NumPy prediction function and needs only NumPy, Matplotlib, and Requests.}
-\publicationsummarypart{Datasets}{Its three Hugging Face datasets share one format: inputs in 1\,ms steps on 1,278 synaptic channels (639 excitatory, 639 inhibitory), with the neuron's spikes and normalized voltage as targets. They differ in where the inputs come from, and so in the question each answers.}
+\publicationsummarypart{Purpose}{AxoBench measures how faithfully learned neuron models reproduce detailed neuron simulations, with datasets, metrics, and an evaluation protocol. Its metric set assigns one metric each to spike timing (Mean F1 over 0--5\,ms matching tolerances), to the voltage at action potentials and other rare events (event error), and to the voltage at all other times (subthreshold error); it scores predictions given as NumPy arrays and needs only NumPy, Matplotlib, Requests and the Hugging Face Hub client.}
+\publicationsummarypart{Datasets}{Its Hugging Face dataset simulates 15 layer-5 cells, the NeuronIO cell and 14 Allen all-active models, three of them without training data: inputs in 1\,ms steps on 1,278 synaptic channels (639 excitatory, 639 inhibitory), with the neuron's spikes and somatic voltage as targets. A minimal variant holds 2,000 training traces per cell and a full one 8,000, with shared validation and test splits, and paired out-of-distribution tests change the input in five ways at three strengths each.}
+\publicationsummarypart{Leaderboard}{The AxoBench Leaderboard scores learned neuron models on 1,875 unreleased test traces of the same cells, by spike timing, voltage accuracy and efficiency.}
 \end{publicationsummary}
 
 \publicationdata[Datasets]{https://huggingface.co/datasets/Axym-Labs/axobench}
 \publicationdocs{https://axo.axym.org/axobench/benchmarking/}
 \publicationpackage{https://pypi.org/project/axobench/}
-\publicationprojectpage[Leaderboard]{https://axym.org/work/axobench-private-test/}
+\publicationprojectpage[Leaderboard]{https://axym.org/work/axobench-leaderboard/}
 \publicationcorrespondence{dw@axym.org}
 \makepublicationlinks
 

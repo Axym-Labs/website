@@ -147,7 +147,7 @@ def axosim() -> None:
     """Normalized radar radii of the AxoSim central comparison figure."""
     path = WS / "AxoSim-paper/data/central-figure-values.csv"
     rows = list(csv.DictReader(path.open()))
-    axes = ["inference", "voltage_fidelity", "subthreshold_fidelity", "mean_f1", "history"]
+    axes = ["inference", "event_fidelity", "subthreshold_fidelity", "mean_f1", "history"]
     _save(
         "axosim",
         {
@@ -159,11 +159,11 @@ def axosim() -> None:
 
 
 def axobench() -> None:
-    """Panel A of the AxoBench error-anatomy figure (AxoSim-GRU Medium): the
+    """Panel A of the AxoBench error-anatomy figure (AxoSim large): the
     spike-triggered soma voltage of teacher and model around hit, missed and
     false spikes. Read back from the published vector figure, whose polylines
     are the plotted values; tick labels give the data coordinates."""
-    path = WS / "axo-website/public/figures/error-anatomy-gru-medium.svg"
+    path = WS / "axo-website/public/figures/error-anatomy-axosim-large.svg"
     s = path.read_text()
     block = s[s.find('id="axes_1"') : s.find('id="axes_2"')]
 
@@ -171,7 +171,7 @@ def axobench() -> None:
         out = []
         for g in block.split(f'<g id="{kind}tick_')[1:]:
             pos = re.search(r'<use xlink:href="#[^"]+" x="([-\d.]+)" y="([-\d.]+)"', g)
-            lab = re.search(r"<!-- ([^>]+?) -->", g)
+            lab = re.search(r"<!-- ([^>]+?) -->", g) or re.search(r"<text[^>]*>([^<]+)</text>", g)
             if pos and lab:
                 try:
                     out.append((float(pos.group(1)), float(pos.group(2)), float(lab.group(1).replace("\u2212", "-"))))

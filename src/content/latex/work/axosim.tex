@@ -3,7 +3,7 @@
 % title: AxoSim
 % category: product
 % eyebrow: NEURAL SIMULATION
-% summary: AxoSim replaces detailed neuron simulations with learned models connected through explicit synapses, and one RTX 5090 simulates 65,536 neurons with 4,000 contacts each at 3.38× real-time speed. Learned surrogates thus make detailed neurons practical at population scale.
+% summary: AxoSim replaces detailed neuron simulations with learned models connected through explicit synapses, and one RTX 5090 simulates half a million neurons with 2,500 contacts each in real time. Learned surrogates thus make detailed neurons practical at population scale.
 % author: Davide Wiest, Jonathan Schäfer
 % draft: false
 % listed: false
@@ -11,8 +11,6 @@
 % rank: 0.5
 % cover_image: /work/covers/axosim.svg
 %---
-% TODO(v2 retraining): update the abstract's F1 and throughput numbers and the
-% figure to the retrained report (copy axo-website public/figures/central-comparison.*).
 \documentclass[11pt]{article}
 \usepackage{publication-web}
 \begin{document}
@@ -27,20 +25,20 @@
 
 \publicationfigure[\linewidth]
   {figures/axosim-central-comparison.png}{/work/axosim-central-comparison.svg}
-  {AxoSim-GRU Medium and Mamba Medium in color, alongside Branch-ELM and TCN models and the CoreNEURON reference in gray, compared on inference and history throughput, dataset-relative voltage and subthreshold fidelity, and spike Mean F1.}
-  {AxoSim--GRU Medium and Mamba Medium compared with three released Branch--ELM sizes and the smallest and largest released TCN; larger radii indicate better performance. The axes show inference throughput, voltage fidelity (voltage SERA skill as a fraction of the skill of the teacher voltage clipped below action potentials), subthreshold fidelity (RMSE skill outside action-potential windows), spike Mean F1 over 0--5\,ms matching tolerances, and history throughput. The fidelity axes are dataset-relative: each model is scored on held-out traces of its own training data, AxoBench for AxoSim and NeuronIO for Branch--ELM and TCN, with firing rates matched between the datasets. CoreNEURON is the ground-truth detailed simulator, and Branch--ELM is the learned-surrogate predecessor of AxoSim. Raw measurements, fixed mappings and runtime contracts appear in the appendix of the technical report.}
+  {AxoSim large, medium and small in purple, alongside Branch-ELM, the TCN and the CoreNEURON simulator in gray, compared on inference and history throughput, event and subthreshold fidelity, and spike Mean F1.}
+  {AxoSim large, medium and small compared with the AxoBench baselines and the detailed simulator; larger radii indicate better performance. The axes show inference throughput (1-ms neuron predictions per second), event and subthreshold fidelity (one minus the error relative to predicting each trace's mean voltage), spike Mean F1 over 0--5\,ms matching tolerances, and history throughput (input milliseconds processed per second for a 2-s history). Fidelity is measured on the AxoBench v2 test split of the twelve training cells, and CoreNEURON, the detailed simulator, defines the top of every fidelity axis. Branch--ELM (one model per cell) and the TCN (cell-identity input) were retrained on AxoBench's 8,000 traces per cell, AxoSim on the same 8,000 plus 16,000 to 28,000 GPU-simulated ones; all models were timed in one session. Raw measurements and the mappings appear in the appendix of the technical report.}
 
 \begin{publicationsummary}
 \publicationsummarypart{Problem}{Detailed neuron simulators model each neuron's branches and ion channels, which makes them accurate but costly at population scale. Learned neuron models reduce this cost and are typically evaluated on single-neuron traces; in a connected network, however, each predicted spike becomes another neuron's input, so a model's errors change its own future inputs.}
-\publicationsummarypart{Approach}{We introduce AxoSim, which connects learned neuron models through synapses with delays and adjustable strengths, conditions each model on its cell's shape, and keeps the whole population trainable with gradients.}
-\publicationsummarypart{Evidence}{Its GRU neuron model reproduces the simulator's spikes with a mean F1 of 0.61, against up to 0.45 for released Branch-ELM and TCN models on their own training data, at more than 20 times Branch-ELM's throughput. One RTX~5090 simulates 65,536 neurons with 4,000 synaptic contacts each at 3.38$\times$ real-time speed and trains 20,000 neurons with 2,000 contacts each in real time.}
-\publicationsummarypart{Adaptation}{When the timing of spoken digits shifts, adapting morphology and synapse parameters at inference time raises accuracy by $6.46\pm1.20$ percentage points across six independently trained models.}
-\publicationsummarypart{Data}{We release 50,000 validated population traces from 100 recurrent networks for evaluation inside connected circuits.}
-\publicationsummarypart{Significance}{Learned neuron models thus become practical as connected, trainable populations, and their evaluation can separate how well a model imitates one neuron from how it behaves and adapts inside a recurrent network.}
+\publicationsummarypart{Approach}{We introduce AxoSim, one learned neuron model for many cells: a recurrent network, conditioned on an embedding of each cell's known features, trained on AxoBench and on traces from a GPU reimplementation of the detailed simulator. Its runtime connects these models through synapses with delays and adjustable strengths and keeps the whole population trainable with gradients.}
+\publicationsummarypart{Evidence}{On AxoBench's test split, the large model reproduces the simulator's spikes with a Mean F1 of 0.634, against 0.489 for the strongest baseline retrained on the same 8,000 traces per cell, and the medium model reaches 0.589 at 17 times Branch-ELM's throughput. One RTX~5090 simulates half a million neurons with 2,500 synaptic contacts each in real time, and in asynchronous regimes these networks match the spike irregularity and synchrony of the same networks of biophysical cells.}
+\publicationsummarypart{Adaptation}{When the timing of spoken digits shifts, adapting synaptic strengths and cell embeddings through the frozen model raises accuracy by $2.7\pm1.0$ percentage points in each of six trained populations, and a complete contact update runs in real time for about 58,000 neurons.}
+\publicationsummarypart{Release}{The small, medium and large models are on Hugging Face, together with the small model fine-tuned on the input that neurons receive inside networks, and the GPU runtime is the Python package \texttt{axosim}.}
+\publicationsummarypart{Significance}{Learned neuron models thus extend from imitating single cells to connected, trainable populations whose solutions the detailed simulator can check.}
 \end{publicationsummary}
 
 \publicationmodels{https://huggingface.co/Axym-Labs/AxoSim}
-\publicationdata{https://huggingface.co/datasets/Axym-Labs/axobench-population}
+\publicationdata{https://huggingface.co/datasets/Axym-Labs/axobench}
 \publicationcode{https://github.com/Axym-Labs/axosim}
 \publicationdocs{https://axo.axym.org}
 \publicationpackage{https://pypi.org/project/axosim/}

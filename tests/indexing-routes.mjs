@@ -14,7 +14,7 @@ const routes = [
   "/work/axosim-fly-geometry/",
   "/work/hierarchical-data-hypothesis/",
   "/work/kpsa-class-sensitivity/",
-  "/work/axobench-private-test/",
+  "/work/axobench-leaderboard/",
   "/work/qwen-sensitivity-hubs/",
   "/work/kpsa/",
   "/work/axosim-connectome-demo/",
@@ -60,6 +60,7 @@ for (const route of routes) {
 // Old routes of renamed items redirect to the new route and stay out of the sitemap.
 const redirects = {
   "/work/recursive-manifolds/": "/work/hierarchical-data-hypothesis/",
+  "/work/axobench-private-test/": "/work/axobench-leaderboard/",
 };
 for (const [from, to] of Object.entries(redirects)) {
   const html = fs.readFileSync(path.join(dist, from.slice(1), "index.html"), "utf8");

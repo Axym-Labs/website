@@ -11,7 +11,7 @@ import Toggle from "@/leaderboard/Toggle";
 import { FIDELITY_KEYS, leaderboard, METRICS, type FidelityKey, type Model, type Scale, type Split } from "@/leaderboard/data";
 import { compact, fixed, formatDate } from "@/leaderboard/format";
 
-export const LEADERBOARD_SLUG = "axobench-private-test";
+export const LEADERBOARD_SLUG = "axobench-leaderboard";
 const TITLE = "AxoBench Leaderboard";
 const DATASET_URL = "https://huggingface.co/datasets/Axym-Labs/axobench";
 const SUMMARY = "Learned neuron models scored on 1,875 unreleased AxoBench v2 test traces: spike timing, voltage accuracy and efficiency.";

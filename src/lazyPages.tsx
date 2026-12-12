@@ -20,7 +20,7 @@ export const lazyPages = {
 const byRoute: Record<string, { preload: () => Promise<void> }> = {
   "/work/axosim-connectome-demo/": lazyPages.ConnectomeDemo,
   "/work/kpsa-demo/": lazyPages.KpsaDemo,
-  "/work/axobench-private-test/": lazyPages.AxobenchLeaderboard,
+  "/work/axobench-leaderboard/": lazyPages.AxobenchLeaderboard,
 };
 
 /** Load the code of a code-split route, or a work item's page, before the first render, so a prerendered page

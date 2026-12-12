@@ -9,7 +9,7 @@ from functools import lru_cache
 import numpy as np
 from matplotlib.collections import LineCollection, PolyCollection
 from matplotlib.colors import LinearSegmentedColormap, to_rgb
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Polygon
+from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Patch, Polygon
 
 from covers import (BACKDROP, BRAND, BRAND_LIGHT, BRAND_MID, BRAND_PALE, GREY, GREY_LIGHT, HERE, INK, LABEL, MUTED,
                     PAPER, RULE)
@@ -90,30 +90,43 @@ def axosim(fig):
 
 
 def axobench(fig):
-    """Error anatomy panel A: spike-triggered soma voltage, teacher vs model."""
-    s = load("axobench")["series"]
-    ax = fig.add_axes([0.14, 0.17, 0.8, 0.72])
+    """The metric set on one trace (panel A of the AxoBench paper's Figure 1): neuron and surrogate voltage, the
+    areas between them on event steps (event error) and on all other steps (subthreshold error), the step strip,
+    and the spike pair with its tolerance window. Data: scripts/covers/data/axobench.json, written by the AxoBench
+    project's internal cover script."""
+    d = load("axobench")
+    t, v, s = np.array(d["t_ms"]), np.array(d["neuron_mv"]), np.array(d["surrogate_mv"])
+    event, subthr = "#D9480F", "#1971C2"  # the paper's colours for event and subthreshold error
+    ax = fig.add_axes([0.14, 0.17, 0.8, 0.62])
     ax.set_facecolor("none")
-    st = {
-        "teacher_hit": ("Teacher, hit", dict(color=INK, lw=2.2)),
-        "model_hit": ("Model, hit", dict(color=BRAND, lw=2.6)),
-        "teacher_missed": ("Teacher, missed", dict(color=INK, lw=1.5, ls=(0, (4, 2.4)), alpha=0.7)),
-        "model_missed": ("Model, missed", dict(color=BRAND_MID, lw=1.8, ls=(0, (4, 2.4)))),
-        "model_false": ("Model, false", dict(color=GREY, lw=1.8, ls=(0, (1, 2.2)))),
-    }
-    for key in ["teacher_missed", "model_missed", "model_false", "teacher_hit", "model_hit"]:
-        lab, kw = st[key]
-        ax.plot(s[key]["t_ms"], s[key]["v_mv"], label=lab, solid_capstyle="round", **kw)
+    for (a, b), color in [*((iv, event) for iv in d["event_ms"]), *((iv, subthr) for iv in d["rest_ms"])]:
+        m = (t >= a - 1e-9) & (t <= b + 1e-9)
+        ax.fill_between(t[m], v[m], s[m], color=color, alpha=0.8, lw=0)
+        ax.fill_between([a, b], -78, -76.3, color=color, lw=0)
+    ax.plot(t, s, color=GREY, lw=2.0, solid_capstyle="round", label="Surrogate")
+    ax.plot(t, v, color=INK, lw=2.0, solid_capstyle="round", label="Neuron")
+    top = fig.add_axes([0.14, 0.83, 0.8, 0.07])
+    _bare(top)
+    top.set_xlim(t[0], t[-1])
+    top.set_ylim(0, 1)
+    lo, hi = d["tolerance_ms"]
+    top.fill_between([lo, hi], 0.25, 0.75, color=BRAND, lw=0)
+    top.plot([d["true_spike_ms"]] * 2, [0, 1], color=INK, lw=2.4)
+    top.plot([d["surrogate_spike_ms"]] * 2, [0, 1], color=GREY, lw=2.4)
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)
     for side in ("left", "bottom"):
         ax.spines[side].set_color(LABEL)
         ax.spines[side].set_linewidth(1)
     ax.tick_params(colors=MUTED, labelsize=_pt(14), length=4, width=1)
-    ax.set_xlabel("Time from spike event (ms)", fontsize=_pt(15), color=MUTED, labelpad=8)
-    ax.set_ylabel("Soma voltage (mV)", fontsize=_pt(15), color=MUTED, labelpad=8)
-    ax.set_xlim(-10, 40)
-    ax.legend(frameon=False, fontsize=_pt(14), labelcolor=MUTED, loc="upper right", handlelength=2.4)
+    ax.set_xlabel("Time (ms)", fontsize=_pt(15), color=MUTED, labelpad=8)
+    ax.set_ylabel("Somatic voltage (mV)", fontsize=_pt(15), color=MUTED, labelpad=8)
+    ax.set_xlim(t[0], t[-1])
+    ax.set_ylim(-78, 2)
+    ax.set_yticks([-75, -50, -25, 0])
+    handles = [Patch(color=BRAND, label="Mean F1"), Patch(color=event, label="Event error"),
+               Patch(color=subthr, label="Subthreshold error")]
+    ax.legend(handles=handles, frameon=False, fontsize=_pt(14), labelcolor=MUTED, loc="upper right", handlelength=1.2)
 
 
 def axo(fig):

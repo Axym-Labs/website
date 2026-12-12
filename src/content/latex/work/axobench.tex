@@ -3,7 +3,7 @@
 % title: AxoBench
 % category: product
 % eyebrow: BENCHMARK
-% summary: AxoBench measures how faithfully learned neuron models reproduce detailed simulations of cortical neurons, by spike timing and by the voltage at and between action potentials, on unchanged and changed synaptic input.
+% summary: AxoBench is a benchmark of metrics and data for measuring how faithfully neural-network surrogates reproduce detailed neuron models: one metric each for spike timing, the voltage at action potentials and the voltage at all other times, and fifteen cortical neurons with out-of-distribution tests. With it, the public NeuronIO models show gaps in every aspect.
 % author: Jonathan Schäfer, Davide Wiest
 % draft: false
 % listed: false
@@ -15,26 +15,30 @@
 \usepackage{publication-web}
 \begin{document}
 
-\publicationtitle{AxoBench, datasets and metrics for single-neuron fidelity}
-\publicationauthors{Jonathan Sch\"afer\textsuperscript{*}, Davide Wiest\textsuperscript{*}}
-\publicationaffiliations{Axym Labs; \textsuperscript{*}equal contribution}
+\publicationtitle{AxoBench: Metrics and Data for Surrogates of Cortical Neurons}
+\publicationauthors{Jonathan Sch\"afer, Davide Wiest}
+\publicationaffiliations{Axym Labs}
 
 \begin{publicationhead}
 \makepublicationtitle
 \end{publicationhead}
 
 \publicationfigure[\linewidth]
-  {figures/axobench-error-anatomy.png}{/work/axobench-error-anatomy.svg}
-  {Four panels. A: mean somatic voltage around isolated spikes; the teacher peaks near -32 mV at hits and -36 mV at misses, the model near -45 mV at hits, -59 mV at misses and -40 mV at false spikes. B: share of retained steps and of squared subthreshold error by time since the last teacher spike. C: Voltage SERA skill, AP-free ceiling, and subthreshold skill by teacher firing rate. D: subthreshold skill and teacher variance share by frequency band.}
-  {Error anatomy of AxoSim large on the confirmation block of the AxoBench v2 \texttt{val} split: 120 traces balanced over the twelve training cells, of which 24 calibrate the spike threshold and 96 are scored. \textbf{A}, mean somatic voltage around isolated hit, missed, and false spikes. \textbf{B}, share of retained steps and of squared subthreshold error by time since the last teacher spike. \textbf{C}, skill by teacher firing rate. \textbf{D}, subthreshold skill by frequency band. Written by \texttt{axobench error-anatomy} from the model's evaluation cache.}
+  {figures/axobench-overview.png}{/work/axobench-overview.svg}
+  {Two panels. A: the somatic voltage of a neuron and of a surrogate over 85 ms, with the spike pair and its 0 to 5 ms tolerance window above, the areas between the two voltages colored by event steps and all other steps, and the three metrics: Mean F1, event error and subthreshold error. B: fifteen layer-5 neurons, one rat and fourteen mouse, with standard simulations (training 12 by 8,000, validation 12 by 250, test 15 by 250 traces) and out-of-distribution tests in five scenarios at three strengths with 40 input pairs per neuron.}
+  {\textbf{AxoBench: metrics and data for neuron surrogates.} \textbf{A}: one metric each for spike timing (Mean $F_1$), the voltage at action potentials and other rare values (event error), and the voltage at all other steps (subthreshold error). \textbf{B}: fifteen cortical neurons with standard and out-of-distribution simulations.}
 
 \begin{publicationsummary}
-\publicationsummarypart{Purpose}{AxoBench measures how faithfully learned neuron models reproduce detailed neuron simulations, with datasets, metrics, and an evaluation protocol. Its metric set assigns one metric each to spike timing (Mean F1 over 0--5\,ms matching tolerances), to the voltage at action potentials and other rare events (event error), and to the voltage at all other times (subthreshold error); it scores predictions given as NumPy arrays and needs only NumPy, Matplotlib, Requests and the Hugging Face Hub client.}
-\publicationsummarypart{Datasets}{Its Hugging Face dataset simulates 15 layer-5 cells, the NeuronIO cell and 14 Allen all-active models, three of them without training data: inputs in 1\,ms steps on 1,278 synaptic channels (639 excitatory, 639 inhibitory), with the neuron's spikes and somatic voltage as targets. A minimal variant holds 2,000 training traces per cell and a full one 8,000, with shared validation and test splits, and paired out-of-distribution tests change the input in five ways at three strengths each.}
-\publicationsummarypart{Leaderboard}{The AxoBench Leaderboard scores learned neuron models on 1,875 unreleased test traces of the same cells, by spike timing, voltage accuracy and efficiency.}
+\publicationsummarypart{Problem}{Neural networks trained to reproduce detailed biophysical neuron models are attractive surrogates, because they run far faster than the simulator.}
+\publicationsummarypart{Benchmark}{We introduce AxoBench, a benchmark of metrics and data for measuring how faithfully such a surrogate reproduces a neuron. Its metric set assigns one metric each to spike timing (Mean $F_1$), the voltage at action potentials and other rare events, and the voltage at all other times.}
+\publicationsummarypart{Metrics}{This set captures errors that the two metrics established on the NeuronIO dataset leave undetected: the spike AUC stays at 0.999 when spurious spikes triple the spike count, and the voltage error against a clipped target is zero when the action potential is missing.}
+\publicationsummarypart{Data}{The data comprise fifteen cortical neurons in place of NeuronIO's one, each simulated with biophysics fitted to it, and out-of-distribution tests of graded strength.}
+\publicationsummarypart{Findings}{Using AxoBench, we show that the public NeuronIO models leave gaps in every aspect: the best reaches a Mean $F_1$ of 0.49 at an AUC of 0.995, none produces an action potential in its voltage, and removing 70\% of the inhibitory input lowers its Mean $F_1$ to 0.30. Surrogates trained per neuron fit some neurons far better than others (Mean $F_1$ from 0.18 to 0.45), in a way that correlates with their electrophysiological properties, and a single surrogate trained on all neurons can match or exceed the fidelity of surrogates trained per neuron.}
+\publicationsummarypart{Significance}{More broadly, AxoBench introduces meaningful metrics for neuron surrogate modeling and data for training and testing surrogates of cortical neurons.}
 \end{publicationsummary}
 
 \publicationdata[Datasets]{https://huggingface.co/datasets/Axym-Labs/axobench}
+\publicationcode{https://github.com/Axym-Labs/axobench}
 \publicationdocs{https://axo.axym.org/axobench/benchmarking/}
 \publicationpackage{https://pypi.org/project/axobench/}
 \publicationprojectpage[Leaderboard]{https://axym.org/work/axobench-leaderboard/}
@@ -45,8 +49,8 @@
 \begin{verbatim}
 @misc{schaefer2026axobench,
   author = {Sch{\"a}fer, Jonathan and Wiest, Davide},
-  title  = {AxoBench: Datasets and Metrics for
-            Single-Neuron Fidelity},
+  title  = {AxoBench: Metrics and Data for
+            Surrogates of Cortical Neurons},
   year   = {2026},
   url    = {https://axym.org/work/axobench/}
 }

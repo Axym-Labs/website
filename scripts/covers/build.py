@@ -31,7 +31,7 @@ COVERS = {
     "axosim": dict(layout="blueprint", title="AxoSim", figure=F.axosim, kind="product", date="2026-10",
                    subtitle="Learned neuron models for population simulation at scale"),
     "axobench": dict(layout="blueprint", title="AxoBench", figure=F.axobench, kind="product", date="2026-10",
-                     subtitle="Datasets and metrics for single-neuron fidelity"),
+                     subtitle="Metrics and data for surrogates of cortical neurons"),
     "hierarchical-data-hypothesis": dict(layout="blueprint", title="The Hierarchical Data Hypothesis",
                                          figure=F.hierarchical_data_hypothesis, kind="paper", date="2026-11"),
     "kpsa": dict(layout="blueprint", title="Kernelized Parameter Sensitivity Atlases", figure=F.kpsa, kind="paper", date="2026-10"),

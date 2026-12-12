@@ -158,48 +158,6 @@ def axosim() -> None:
     )
 
 
-def axobench() -> None:
-    """Panel A of the AxoBench error-anatomy figure (AxoSim large): the
-    spike-triggered soma voltage of teacher and model around hit, missed and
-    false spikes. Read back from the published vector figure, whose polylines
-    are the plotted values; tick labels give the data coordinates."""
-    path = WS / "axo-website/public/figures/error-anatomy-axosim-large.svg"
-    s = path.read_text()
-    block = s[s.find('id="axes_1"') : s.find('id="axes_2"')]
-
-    def ticks(kind):
-        out = []
-        for g in block.split(f'<g id="{kind}tick_')[1:]:
-            pos = re.search(r'<use xlink:href="#[^"]+" x="([-\d.]+)" y="([-\d.]+)"', g)
-            lab = re.search(r"<!-- ([^>]+?) -->", g) or re.search(r"<text[^>]*>([^<]+)</text>", g)
-            if pos and lab:
-                try:
-                    out.append((float(pos.group(1)), float(pos.group(2)), float(lab.group(1).replace("\u2212", "-"))))
-                except ValueError:
-                    pass
-        return out
-
-    xt, yt = ticks("x"), ticks("y")
-    ax_ = np.polyfit([t[0] for t in xt], [t[2] for t in xt], 1)
-    ay_ = np.polyfit([t[1] for t in yt], [t[2] for t in yt], 1)
-    styles = {
-        "fill: none; stroke: #111111; stroke-width: 1.2; stroke-linecap: square": "teacher_hit",
-        "fill: none; stroke: #0072b2; stroke-width: 1.2; stroke-linecap: square": "model_hit",
-        "fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #111111; stroke-width: 1.2": "teacher_missed",
-        "fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #e69f00; stroke-width: 1.2": "model_missed",
-        "fill: none; stroke-dasharray: 1.2,1.98; stroke-dashoffset: 0; stroke: #cc79a7; stroke-width: 1.2": "model_false",
-    }
-    series = {}
-    for m in re.finditer(r'<path d="([^"]+)"[^>]*style="([^"]+)"', block):
-        name = styles.get(m.group(2))
-        if not name or name in series or len(m.group(1)) < 300:
-            continue
-        pts = np.array([[float(a), float(b)] for a, b in re.findall(r"([-\d.]+) ([-\d.]+)", m.group(1))])
-        series[name] = {"t_ms": _r(np.polyval(ax_, pts[:, 0]), 3), "v_mv": _r(np.polyval(ay_, pts[:, 1]), 3)}
-    assert set(series) == set(styles.values()), series.keys()
-    _save("axobench", {"source": str(path.relative_to(WS)), "series": series})
-
-
 def axo() -> None:
     """Population run of the frozen pretrained small AxoSim model substituted into the
     full FlyVis visual circuit (45,669 neurons; axosim-demo vision_medium.py with
@@ -335,7 +293,6 @@ JOBS = {
     "irregular-parameter-sharing": irregular_parameter_sharing,
     "axosim-fly-geometry": axosim_fly_geometry,
     "axosim": axosim,
-    "axobench": axobench,
     "axo": axo,
     "hierarchical-data-hypothesis": hierarchical_data_hypothesis,
     "kpsa": kpsa,

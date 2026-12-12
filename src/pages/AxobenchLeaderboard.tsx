@@ -13,6 +13,7 @@ import { compact, fixed, formatDate } from "@/leaderboard/format";
 
 export const LEADERBOARD_SLUG = "axobench-private-test";
 const TITLE = "AxoBench Leaderboard";
+const DATASET_URL = "https://huggingface.co/datasets/Axym-Labs/axobench";
 const SUMMARY = "Learned neuron models scored on 1,875 unreleased AxoBench v2 test traces: spike timing, voltage accuracy and efficiency.";
 const { test_set: SET, models: MODELS, trivial: TRIVIAL, ceiling: CEILING } = leaderboard;
 
@@ -198,7 +199,14 @@ const AxobenchLeaderboard = () => {
               <h2 className="font-serif text-[1.75rem] leading-tight text-foreground">Evaluation</h2>
               <ul className={`mt-4 list-disc space-y-2 pl-5 marker:text-muted-foreground ${PROSE}`}>
                 <li>Input: 6 s of synaptic events on {SET.channels.toLocaleString("en-US")} channels at 1 ms. Target: the spikes and somatic voltage of a detailed NEURON model.</li>
-                <li>Test set: {SET.traces_per_cell} unreleased traces per cell from the same simulations as the public splits; the first 500 ms of each trace are not scored.</li>
+                <li>
+                  Data: all models are trained on the public{" "}
+                  <a href={DATASET_URL} className="text-primary underline decoration-primary/30 underline-offset-2 hover:decoration-primary">
+                    AxoBench dataset
+                  </a>
+                  . The AxoSim models were trained on additional traces from the same simulator configuration. The test set has {SET.traces_per_cell}{" "}
+                  unreleased traces per cell from the same simulations as the public splits; the first 500 ms of each trace are not scored.
+                </li>
                 <li>Mean F1: predicted spikes are matched to true spikes within 0 to 5 ms, and F1 is averaged over the six tolerances. Each model's spike threshold is set on the cell's public validation traces.</li>
                 <li>Voltage: RMSE near spikes and voltage extremes (event error) and at all other time steps (subthreshold error).</li>
                 <li>
@@ -227,7 +235,7 @@ const AxobenchLeaderboard = () => {
                       <a href={m.url} className="font-medium text-foreground hover:text-primary hover:underline">
                         {m.name}
                       </a>
-                      <span className="text-muted-foreground"> · {m.source} · {m.data}</span>
+                      <span className="text-muted-foreground"> · {detail(m)}</span>
                     </span>
                   </li>
                 ))}

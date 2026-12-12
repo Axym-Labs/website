@@ -292,7 +292,7 @@ All colors MUST be HSL.
   font-size: 1.35rem;
 }
 
-/* Figures: plates on paper, captions in small muted type */
+/* Figures: transparent plates with a thin border, captions in small muted type */
 .publication-canvas .latex-publication .publication-figure {
   margin: 2.5rem 0;
 }
@@ -300,9 +300,9 @@ All colors MUST be HSL.
 .publication-canvas .latex-publication .publication-figure > img {
   width: 100%;
   padding: clamp(0.75rem, 3vw, 2rem);
-  border: 1px solid rgb(24 22 31 / 7%);
+  border: 1px solid rgb(24 22 31 / 16%);
   border-radius: 0.6rem;
-  background: hsl(var(--paper));
+  background: transparent;
   object-fit: contain;
 }
 

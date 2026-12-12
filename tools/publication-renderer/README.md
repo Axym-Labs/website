@@ -1,2 +1,2 @@
-Vendored from Axym-Labs/harness-execution skills/publish-work at c82fa4b783c0b4658d78d6d6068389546096daed.
+Vendored from Axym-Labs/harness-execution skills/publish-work at ff6eade76134cb2f2335065a69531197bd99b55d.
 Update by copying scripts/render-latex-publications.py and assets/latex-html/ from there.

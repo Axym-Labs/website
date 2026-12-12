@@ -17,42 +17,32 @@ content_format: html
 <header class='publication-head'> <div class='publication-title-block'><h1 class='publication-title'>The Hierarchical Data Hypothesis: Testing Coarse-to-Fine Organization in
 Data Distributions</h1><p class='publication-authors'>Davide Wiest</p><p class='publication-affiliations'>Axym Labs; Department of Computer Science,
 TU Darmstadt</p></div></header>
-<!-- l. 29 --><p class='noindent'>Real-world variation is resolved in stages. Cats share properties that distinguish
-them from dogs; within cats, big cats and domestic cats retain common structure,
-while lions differ from tigers, and Persians from Siamese, in finer ways.
-Refinement in this example does more than partition a population: it exposes
-variation hidden at a coarser level, and the refined distributions remain related
-through structure shared within their parent. We propose the following
-distributional hypothesis:
-     </p><blockquote class='quote'>
-     <!-- l. 32 --><p class='noindent'><span class='pplb7t-x-x-109'>Real-world      data      distributions      admit      coarse-to-fine
-     organizations in which parent distributions capture structure
-     shared  by  their  descendants,  while  successive  refinements
-     introduce additional variation that remains structured within
-     each parent. This organization occurs at multiple scales.</span></p></blockquote>
-<!-- l. 35 --><p class='indent'>   We call this statement the <span class='pplri7t-x-x-109'>hierarchical data hypothesis</span>.
-<a id='x1-2r1'></a>
-</p>
-   <figure class='publication-figure'><img alt='Two panels for 22 relations: (a) adjusted parent organization of the supplied hierarchy against the 99th percentile of random hierarchies; (b) parent organization against child innovation.' decoding='async' loading='lazy' src='/work/hierarchical-data-hypothesis-results.png' /><figcaption><span class='pplb7t-x-x-109'>Figure 1. </span>Structured refinement across 22 relations in images, text, speech,
-and accelerometry. (a) The atypicality test: adjusted parent organization <span class='mathjax-inline'>\\(A\\)</span> of the
-supplied hierarchy against its 99th percentile over 2,000 random hierarchies with
-the same group sizes; above the dotted line, the test passes. (b) Profile
-coordinates: parent organization <span class='mathjax-inline'>\\(A\\)</span> against child innovation <span class='mathjax-inline'>\\(F\\)</span>. Hollow: the test
-fails.</figcaption></figure>
+<p><a id='x1-2r1'></a>
+   </p><figure class='publication-figure'><img alt='Three panels: the manifold hypothesis with one support, the union-of-manifolds hypothesis with several supports, and the hierarchical data hypothesis with two parent distributions that each contain two child distributions.' decoding='async' loading='lazy' src='/work/hierarchical-data-hypothesis-lead.png' /><figcaption><span class='pplb7t-x-x-109'>Figure 1. </span>Hypotheses about where data lie and about how they are
+organized. The manifold and union-of-manifolds hypotheses concern the
+support: one low-dimensional manifold, or several. The hierarchical data
+hypothesis concerns how the distributions of categories relate. In the
+right panel, the two children of each parent (small contours) differ from
+each other, yet lie closer to each other than to the children of the other
+parent: the parents (large contours) organize the variation of their children,
+and the root distribution (outer contour) contains both. The hypothesis
+makes no assumption about the support and complements the geometric
+hypotheses.</figcaption></figure>
    <dl class='publication-summary'> <div class='publication-summary-part'><dt class='publication-summary-label'>Problem</dt><dd class='publication-summary-text'>Coarse-to-fine organization of data is assumed by many methods,
 from hierarchical output layers and tree-structured priors to hyperbolic
 embeddings and hierarchical self-supervised learning, yet it has not been tested
-on the data distributions themselves.</dd></div> <div class='publication-summary-part'><dt class='publication-summary-label'>Test</dt><dd class='publication-summary-text'>We test it one parent–child relation at a
-time: without fitting a model, we compare the distributions of child categories
-with the energy distance and ask whether the parents group their children better
+on the data distributions themselves.</dd></div> <div class='publication-summary-part'><dt class='publication-summary-label'>Hypothesis</dt><dd class='publication-summary-text'>We state it as the <span class='pplri7t-x-x-109'>hierarchical
+data hypothesis</span>: broad categories capture what their subcategories share, each
+finer subdivision adds new variation while subcategories of one category remain
+more alike than those of different categories, and this pattern repeats
+across scales.</dd></div> <div class='publication-summary-part'><dt class='publication-summary-label'>Test</dt><dd class='publication-summary-text'>We test it one parent–child relation at a time: without
+fitting a model, we compare the distributions of child categories with the
+energy distance and ask whether the parents group their children better
 than random regroupings of the same sizes.</dd></div> <div class='publication-summary-part'><dt class='publication-summary-label'>Evidence</dt><dd class='publication-summary-text'>The hypothesis
 holds broadly in images, text, speech, and wrist accelerometry (18 of 22
 relation–representation pairs), in raw inputs and pretrained representations,
 often at two successive scales of one taxonomy. The test can also fail:
 accelerometer recordings are organized by activity but not by the wearer, and
-                                                                     
-
-                                                                     
 the language of spoken digits groups the digit words no better than a
 random split.</dd></div> <div class='publication-summary-part'><dt class='publication-summary-label'>Learning</dt><dd class='publication-summary-text'>The organization also shows in learning: exactly
 where the test detects it, classifiers’ errors stay substantially within the
@@ -63,33 +53,54 @@ where they lie, as the manifold hypotheses describe, but also in how their
 categories relate across scales, and this structure shapes what models learn.</dd></div>
 </dl>
    <nav aria-label='Links' class='publication-links'><span class='publication-link publication-link-arxiv publication-link-disabled' title='Not available yet'>arXiv</span><span class='publication-link publication-link-alphaxiv publication-link-disabled' title='Not available yet'>alphaXiv</span><a class='publication-link publication-link-github' href='https://github.com/Axym-Labs/hierarchical-data-hypothesis'>Code</a><a class='publication-link publication-link-email' href='mailto:dw@axym.org'>dw@axym.org</a></nav>
+                                                                     
+
+                                                                     
    
-   <h2 class='sectionHead' id='where-data-lie-and-how-categories-relate'>  <a id='x1-1000'></a>Where data lie and how categories relate</h2>
-<p><a id='x1-1001r2'></a>
-   </p><figure class='publication-figure'><img alt='Three panels: the manifold hypothesis with one support, the union-of-manifolds hypothesis with several supports, and the hierarchical data hypothesis with two parent distributions that each contain two child distributions.' decoding='async' loading='lazy' src='/work/hierarchical-data-hypothesis-lead.png' /><figcaption><span class='pplb7t-x-x-109'>Figure 2. </span>Hypotheses about where data lie and about how they are
-organized. The manifold and union-of-manifolds hypotheses concern the
-support: one low-dimensional manifold, or several. The hierarchical data
-hypothesis concerns how the distributions of categories relate: the children of
-each parent differ from each other, yet lie closer to each other than to the children
-of the other parent.</figcaption></figure>
-<!-- l. 62 --><p class='indent'>   The manifold hypotheses describe where data lie. The hierarchical data
+   <h2 class='sectionHead' id='hypothesis-and-main-result'>  <a id='x1-1000'></a>Hypothesis and main result</h2>
+<!-- l. 50 --><p class='noindent'>Real-world variation is resolved in stages. Cats share properties that distinguish
+them from dogs; within cats, big cats and domestic cats retain common structure,
+while lions differ from tigers, and Persians from Siamese, in finer ways.
+Refinement in this example does more than partition a population: it exposes
+variation hidden at a coarser level, and the refined distributions remain related
+through structure shared within their parent. We propose the following
+distributional hypothesis:
+</p><!-- l. 52 --><p class='indent'>
+     </p><blockquote class='quote'>
+     <!-- l. 53 --><p class='noindent'><span class='pplb7t-x-x-109'>Real-world      data      distributions      admit      coarse-to-fine
+     organizations in which parent distributions capture structure
+     shared  by  their  descendants,  while  successive  refinements
+     introduce additional variation that remains structured within
+     each parent. This organization occurs at multiple scales.</span></p></blockquote>
+<!-- l. 56 --><p class='indent'>   We call this statement the <span class='pplri7t-x-x-109'>hierarchical data hypothesis</span>.
+<a id='x1-1001r2'></a>
+</p>
+   <figure class='publication-figure'><img alt='Two panels for 22 relations: (a) adjusted parent organization of the supplied hierarchy against the 99th percentile of random hierarchies; (b) parent organization against child innovation.' decoding='async' loading='lazy' src='/work/hierarchical-data-hypothesis-results.png' /><figcaption><span class='pplb7t-x-x-109'>Figure 2. </span>Structured refinement across 22 relations in images, text, speech,
+and accelerometry. (a) The atypicality test: adjusted parent organization <span class='mathjax-inline'>\\(A\\)</span> of the
+supplied hierarchy against its 99th percentile over 2,000 random hierarchies with
+the same group sizes; above the dotted line, the test passes. (b) Profile
+coordinates: parent organization <span class='mathjax-inline'>\\(A\\)</span> against child innovation <span class='mathjax-inline'>\\(F\\)</span>. Hollow: the test
+fails.</figcaption></figure>
+   
+   <h2 class='sectionHead' id='where-data-lie-and-how-categories-relate'>  <a id='x1-2000'></a>Where data lie and how categories relate</h2>
+<!-- l. 66 --><p class='noindent'>The manifold hypotheses describe where data lie. The hierarchical data
 hypothesis concerns how the distributions of categories at successive levels of a
 taxonomy relate to one another; because it concerns probability mass rather than
 supports, it also covers full-dimensional and discrete distributions. Existing
 evidence for hierarchy comes from learned features or fitted models, where it
+                                                                     
+
+                                                                     
 can reflect a training objective or an architecture as much as the data. A test on
 the data distributions shows, before any model is trained, whether finer labels
 reveal new variation that coarser labels organize better than chance, at which
 scales, and where this fails.
    
 </p>
-   <h2 class='sectionHead' id='the-test'>  <a id='x1-2000'></a>The test</h2>
-<!-- l. 66 --><p class='noindent'>A hierarchy is a sequence of nested labels; each relation links the classes of one
+   <h2 class='sectionHead' id='the-test'>  <a id='x1-3000'></a>The test</h2>
+<!-- l. 70 --><p class='noindent'>A hierarchy is a sequence of nested labels; each relation links the classes of one
 level, the parents, with those of the next, the children. The energy distance, a
 metric on distributions computed from pairwise sample distances, is exactly
-                                                                     
-
-                                                                     
 decomposable across the levels: at each relation, it splits the variation among the
 child distributions into a part already resolved by the parents and a part that first
 appears at the children.
@@ -99,7 +110,7 @@ appears at the children.
 </tr><tr id='TBL-1-2-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-2-1' style='white-space:normal; text-align:left;'><span class='mathjax-inline'>\\(F\\)</span>         </td><td class='td10' id='TBL-1-2-2' style='white-space:normal; text-align:left;'> innovation fraction: share of the variation among the children that is new at the children</td>
 </tr><tr id='TBL-1-3-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-3-1' style='white-space:normal; text-align:left;'><span class='mathjax-inline'>\\(A\\)</span>         </td><td class='td10' id='TBL-1-3-2' style='white-space:normal; text-align:left;'> adjusted parent organization: organization beyond the average random hierarchy            </td>
 </tr></table>                                                                             </div>
-<!-- l. 77 --><p class='indent'>   A relation shows <span class='pplri7t-x-x-109'>structured refinement </span>when <span class='mathjax-inline'>\\(A\\)</span> of the supplied hierarchy
+<!-- l. 81 --><p class='indent'>   A relation shows <span class='pplri7t-x-x-109'>structured refinement </span>when <span class='mathjax-inline'>\\(A\\)</span> of the supplied hierarchy
 exceeds the 99th percentile of <span class='mathjax-inline'>\\(A\\)</span> over 2,000 random hierarchies with the same
 group sizes (<span class='publication-nowrap'><span class='mathjax-inline'>\\(p\\)</span> <span class='cmmi-10x-x-109'>&lt;</span> 0.01</span>); <span class='mathjax-inline'>\\(z(A)\\)</span> gives the position of <span class='mathjax-inline'>\\(A\\)</span> among them. The supplied
 hierarchies come with the data and are fixed in advance: CIFAR-100
@@ -109,57 +120,60 @@ languages, digits, and speakers of spoken digits, and the activities and
 participants of Capture-24 wrist accelerometry.
    
 </p>
-   <h2 class='sectionHead' id='main-results'>  <a id='x1-3000'></a>Main results</h2>
-<!-- l. 81 --><p class='noindent'>Structured refinement holds in 18 of the 22 relation–representation pairs, in raw
+   <h2 class='sectionHead' id='main-results'>  <a id='x1-4000'></a>Main results</h2>
+<!-- l. 85 --><p class='noindent'>Structured refinement holds in 18 of the 22 relation–representation pairs, in raw
 inputs and in pretrained representations (DINOv2-L, Qwen3-Embedding-4B,
 HuBERT-base, and harnet10), and five datasets are organized at two successive
 relations. In 15 of the 22 pairs, <span class='mathjax-inline'>\\(F\\)</span> is 0.25 to 0.69 with positive <span class='mathjax-inline'>\\(A\\)</span>: most variation
 among the children is new, and the parent still organizes it. Neither nested
 clusters (<span class='mathjax-inline'>\\(F\\)</span> near zero) nor a flat union of classes (<span class='mathjax-inline'>\\(A\\)</span> near zero) describes the typical
+                                                                     
+
+                                                                     
 relation.
-</p><!-- l. 83 --><p class='indent'>   The failures show that innovation and organization are separate. In spoken
+</p><!-- l. 87 --><p class='indent'>   The failures show that innovation and organization are separate. In spoken
 digits, words account for nearly all variation under the language attribute
 <span class='publication-nowrap'>(<span class='mathjax-inline'>\\(F\\)</span> = 0.984</span>), yet language organizes the words no better than a random split
 <span class='publication-nowrap'>(<span class='mathjax-inline'>\\(A\\)</span> = −0.039</span>), while speakers are organized within words <span class='publication-nowrap'>(<span class='mathjax-inline'>\\(z(A)\\)</span> = 37.2</span>). In Capture-24,
 activity organizes the recordings strongly <span class='publication-nowrap'>(<span class='mathjax-inline'>\\(z(A)\\)</span> = 274.6</span>) and the person wearing the
 device not at all <span class='publication-nowrap'>(<span class='mathjax-inline'>\\(z(A)\\)</span> = −8.2</span>).
-</p><!-- l. 85 --><p class='indent'>   The profile is a property of the chosen representation. Raw inputs are already
+</p><!-- l. 89 --><p class='indent'>   The profile is a property of the chosen representation. Raw inputs are already
 organized on CIFAR-100, ImageNet-1k, Aircraft, and Amazon, largely through
 colour, but at block 20 of DINOv2-L the organization exceeds that of raw pixels,
 a colour histogram, and a randomly initialized network in all seven image
 relations, without supervision by the hierarchy.
    
-                                                                     
-
-                                                                     
 </p>
-   <h2 class='sectionHead' id='what-the-organization-means-for-learning'>  <a id='x1-4000'></a>What the organization means for learning</h2>
-<p><a id='x1-4001r3'></a>
+   <h2 class='sectionHead' id='what-the-organization-means-for-learning'>  <a id='x1-5000'></a>What the organization means for learning</h2>
+<p><a id='x1-5001r3'></a>
    </p><figure class='publication-figure'><img alt='Two scatter plots of classifier error statistics against the atypicality of the supplied hierarchy for 15 relations.' decoding='async' loading='lazy' src='/work/hierarchical-data-hypothesis-errors.png' /><figcaption><span class='pplb7t-x-x-109'>Figure 3. </span>The organization of the data predicts where and how badly a
 standard classifier errs. Each point is one of 15 relation–representation pairs; <span class='mathjax-inline'>\\(z(A)\\)</span> is
 computed without any learner on one third of the data, and the errors are those
 of a linear probe trained and tested on the other two thirds. (a) Share of errors
 that stay within the true parent, minus its chance level. (b) Severity of the errors
 below its chance level.</figcaption></figure>
-<!-- l. 94 --><p class='indent'>   <span class='pplb7t-x-x-109'>Errors. </span>Wherever the test passes, a linear probe’s errors stay within the
+<!-- l. 98 --><p class='indent'>   <span class='pplb7t-x-x-109'>Errors. </span>Wherever the test passes, a linear probe’s errors stay within the
 parent more often than chance: 34% of ImageNet-1k DINOv2-L errors
 fall within the true middle-level parent, against 1% by chance. Across
 15 pairs, <span class='mathjax-inline'>\\(z(A)\\)</span> predicts the within-parent excess (Spearman 0.73) and how
 much milder than chance the errors are (0.65); probe accuracy alone does
 not.
-</p><!-- l. 96 --><p class='indent'>   <span class='pplb7t-x-x-109'>Repair. </span>In the last blocks of DINOv2-L, agreement with WordNet falls.
+</p><!-- l. 100 --><p class='indent'>   <span class='pplb7t-x-x-109'>Repair. </span>In the last blocks of DINOv2-L, agreement with WordNet falls.
 Fine-tuning these blocks with a label-free objective built from the energy
 distance restores it, and parent organization rises on ImageNet-1k (<span class='mathjax-inline'>\\(A\\)</span> from .126 to
 .276) and on CIFAR-100, which fine-tuning never sees (.172 to .329), while
 linear-probe accuracy stays at .80.
-</p><!-- l. 98 --><p class='indent'>   <span class='pplb7t-x-x-109'>Hierarchical self-supervision. </span>Where the test fails, HCSC and HIRL gain no
+</p><!-- l. 102 --><p class='indent'>   <span class='pplb7t-x-x-109'>Hierarchical self-supervision. </span>Where the test fails, HCSC and HIRL gain no
 more at the supplied parent than at random groupings of the same shape; where
 it passes, the 1-shot gain of both exceeds every random grouping at six of eight
 parents.
+                                                                     
+
+                                                                     
    
 </p>
-   <h2 class='sectionHead' id='implications'>  <a id='x1-5000'></a>Implications</h2>
-<!-- l. 102 --><p class='noindent'>Organization favors sharing information among descendants, whereas new
+   <h2 class='sectionHead' id='implications'>  <a id='x1-6000'></a>Implications</h2>
+<!-- l. 106 --><p class='noindent'>Organization favors sharing information among descendants, whereas new
 variation requires specialization. The test therefore indicates, before any model is
 trained, at which levels of a taxonomy hierarchy-aware losses, hierarchical
 evaluation, coarse-label fallbacks, or generative models that share parameters
@@ -179,6 +193,6 @@ a parent.
   url    = {https://axym.org/work/hierarchical-data-hypothesis/}
 }
 </pre>
-<!-- l. 113 --><p class='nopar'> </p></section>
+<!-- l. 117 --><p class='nopar'> </p></section>
 </div>
 `;export{a as default};

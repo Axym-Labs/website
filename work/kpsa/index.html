@@ -20,7 +20,7 @@
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"Organization","name":"Axym Labs","url":"https://axym.org/","email":"contact@axym.org","sameAs":["https://github.com/Axym-Labs"]}
     </script>
-    <script type="module" crossorigin src="/assets/index-DZQC8wSk.js"></script>
+    <script type="module" crossorigin src="/assets/index-CsYf4i_0.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-BgcZg0OP.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","name":"Kernelized Parameter Sensitivity Atlases","headline":"Kernelized Parameter Sensitivity Atlases","description":"KPSA derives parameter-group sensitivity from a block decomposition of the empirical neural tangent kernel, measures it on a fixed source set, and estimates it for unseen inputs with a lightweight kernel. Kernel atlases amortize gradient attribution, a step toward scalable conditional interpretability.","url":"https://axym.org/work/kpsa/","author":[{"@type":"Person","name":"Davide Wiest"},{"@type":"Person","name":"Ahanaf Hasan Ariq"},{"@type":"Person","name":"Abdul Monaf Chowdhury"}],"publisher":{"@type":"Organization","name":"Axym Labs","url":"https://axym.org"},"datePublished":"2026-10-08T00:00:00.000Z"}</script>
   </head>
@@ -41,30 +41,25 @@ backpropagation.</figcaption></figure>
 about model parameters, but computing it via backpropagation for many
 samples is expensive, while static importance scores discard input dependence.</dd></div>
 <div class="publication-summary-part"><dt class="publication-summary-label">Method</dt><dd class="publication-summary-text">We derive KPSA (Kernelized Parameter Sensitivity Atlas) from a block
-decomposition of the empirical neural tangent kernel. It measures normalized
-parameter-group sensitivity on a fixed source set and functional, embeds those
-sources in an explicit query space, and uses a lightweight kernel to estimate
-sensitivities for unseen inputs.</dd></div> <div class="publication-summary-part"><dt class="publication-summary-label">Theory</dt><dd class="publication-summary-text">We characterize query-space fit through
-target stability and derive bounds that separate finite-source from irreducible
-representation error and give margin-based top-<span class="mathjax-inline"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="0" style="font-size: 133.1%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D458 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math></mjx-assistive-mml></mjx-container></span> recovery.</dd></div> <div class="publication-summary-part"><dt class="publication-summary-label">Sensitivity
-circuits</dt><dd class="publication-summary-text">This paper studies two interpretability applications. Firstly, KPSA
-identifies parameter groups with high susceptibility to perturbations across
-vision, forecasting, and protein-modeling setups. Across a fivefold range of
-parameter budgets (0.02–0.1%), its selected groups attain 39–85% of the
-perturbation susceptibility of a first-order backpropagation oracle. In vision and
-forecasting, these parameter groups form sparse sensitivity circuits that
+decomposition of the empirical neural tangent kernel. KPSA measures
+the normalized sensitivity of parameter groups for a functional on a
+fixed set of source inputs and estimates it for unseen inputs from their
+representation with a lightweight kernel.</dd></div> <div class="publication-summary-part"><dt class="publication-summary-label">Theory</dt><dd class="publication-summary-text">We derive bounds that separate
+finite-source from representation error and give margin-based top-<span class="mathjax-inline"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="0" style="font-size: 133.1%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D458 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math></mjx-assistive-mml></mjx-container></span> recovery.</dd></div>
+<div class="publication-summary-part"><dt class="publication-summary-label">Sensitivity circuits</dt><dd class="publication-summary-text">In vision, forecasting, and protein models, the parameter
+groups KPSA selects attain much of the perturbation susceptibility of a
+first-order backpropagation oracle across a fivefold range of budgets,
+and in vision and forecasting they form sparse sensitivity circuits that
 extend across depth and vary systematically with the input.</dd></div> <div class="publication-summary-part"><dt class="publication-summary-label">Feature
-attribution</dt><dd class="publication-summary-text">Secondly, we use KPSA on an activation-attribution problem for MLP
-features in transformers. It retains 81% of the gap between a backpropagation
-oracle and a constant-sensitivity baseline on vision while increasing batched
-query-time throughput from 551 to 2,041 images/s and reducing peak
-GPU memory from 4.55 to 0.44&nbsp;GB. On the protein-modeling task, it
-recovers 68% of this gap. An ablation of KPSA’s kernel aggregation shows
-that nearest-neighbor retrieval in KPSA space can remain competitive.</dd></div>
-<div class="publication-summary-part"><dt class="publication-summary-label">Significance</dt><dd class="publication-summary-text">The empirics show that compact kernel atlases can store
-useful input-dependent parameter sensitivity while amortizing repeated
-gradient attribution, a step toward scalable conditional interpretability.</dd></div>
-</dl>
+attribution</dt><dd class="publication-summary-text">When KPSA localizes MLP features in transformers, it retains 82% of
+the gap between a backpropagation oracle and a constant-sensitivity
+baseline on vision and 68% on protein modeling, and on vision it raises
+batched query throughput <span class="mathjax-inline"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="1" style="font-size: 133.1%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c34"></mjx-c><mjx-c class="mjx-c2E"></mjx-c><mjx-c class="mjx-c32"></mjx-c></mjx-mn><mjx-mo class="mjx-n"><mjx-c class="mjx-cD7"></mjx-c></mjx-mo></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>4.2</mn><mo>×</mo></math></mjx-assistive-mml></mjx-container></span> and lowers peak GPU memory <span class="mathjax-inline"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="2" style="font-size: 133.1%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c38"></mjx-c><mjx-c class="mjx-c2E"></mjx-c><mjx-c class="mjx-c39"></mjx-c></mjx-mn><mjx-mo class="mjx-n"><mjx-c class="mjx-cD7"></mjx-c></mjx-mo></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>8.9</mn><mo>×</mo></math></mjx-assistive-mml></mjx-container></span>. An 800-image
+vision atlas still recovers 74% of the gap, and with 16 functionals sharing
+one query space, end-to-end throughput rises to <span class="mathjax-inline"><mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0" ctxtmenu_counter="3" style="font-size: 133.1%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c><mjx-c class="mjx-c37"></mjx-c></mjx-mn><mjx-mo class="mjx-n"><mjx-c class="mjx-cD7"></mjx-c></mjx-mo></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>17</mn><mo>×</mo></math></mjx-assistive-mml></mjx-container></span> that of attribution.</dd></div>
+<div class="publication-summary-part"><dt class="publication-summary-label">Significance</dt><dd class="publication-summary-text">Parameter sensitivity can be estimated from a compact atlas
+instead of recomputed for every input, a step toward scalable conditional
+interpretability.</dd></div> </dl>
    <nav aria-label="Links" class="publication-links"><a class="publication-link publication-link-arxiv" href="https://arxiv.org/abs/2610.12737"><span class="publication-link-icon publication-link-emoji" aria-hidden="true">📄</span>arXiv</a><a class="publication-link publication-link-alphaxiv" href="https://www.alphaxiv.org/abs/2610.12737"><span class="publication-link-icon publication-link-glyph" aria-hidden="true">α</span>alphaXiv</a><a class="publication-link publication-link-github" href="https://github.com/Axym-Labs/kpsa"><svg class="publication-link-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg>Code</a><a class="publication-link publication-link-demo" href="https://axym.org/work/kpsa-demo/"><span class="publication-link-icon publication-link-emoji" aria-hidden="true">🧠</span>Interactive demo</a><a class="publication-link publication-link-home" href="https://axym.org/work/kpsa-class-sensitivity/"><span class="publication-link-icon publication-link-emoji" aria-hidden="true">🏠</span>Research update</a><a class="publication-link publication-link-email" href="mailto:dw@axym.org"><span class="publication-link-icon publication-link-emoji" aria-hidden="true">✉️</span>dw@axym.org</a></nav>
 </div>
 </div><div class="mx-auto max-w-[46rem]"><div class="latex-publication"><section class="publication-citation" id="citation"><h2 class="publication-citation-heading">Citation</h2><div class="publication-code"><button type="button" class="publication-copy" aria-label="Copy citation to clipboard">Copy</button><pre class="verbatim">@misc{wiest2026kpsa,

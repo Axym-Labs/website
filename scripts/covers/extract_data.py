@@ -201,11 +201,11 @@ def axobench() -> None:
 
 
 def axo() -> None:
-    """Population run of frozen pretrained AxoSim neurons substituted into the
-    full FlyVis visual circuit (45,669 neurons; axosim-demo vision_axosim.py):
-    central-cell response of each of the 65 cell types to a moving ON edge
-    (angle 0, intensity 1), over the recorded 2.42 s."""
-    path = WS / "axosim-demo/data/vision_axosim/selected-responses.npz"
+    """Population run of the frozen pretrained small AxoSim model substituted into the
+    full FlyVis visual circuit (45,669 neurons; axosim-demo vision_medium.py with
+    configs/flyvis_moving_edge_small.json): central-cell response of each of the 65
+    cell types to a moving ON edge (angle 0, intensity 1), over the recorded 2.42 s."""
+    path = WS / "axosim-demo/data/vision_small/selected-responses.npz"
     d = np.load(path)
     k = int(np.flatnonzero((d["angles"] == 0) & (d["intensities"] == 1))[0])
     _save(

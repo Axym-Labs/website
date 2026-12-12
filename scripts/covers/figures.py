@@ -133,7 +133,9 @@ def axo(fig):
     ax = fig.add_axes([0.11, 0.1, 0.87, 0.86])
     _bare(ax)
     n = len(rows)
-    scale = 2.4  # response units per row spacing, shared by all rows
+    # One amplitude scale shared by all rows, set so the 90th-percentile response spans 1.9 row spacings
+    # (the density of the first version's cover, whose scale was 2.4 response units per row).
+    scale = 1.9 / np.percentile(np.ptp(resp[rows], 1), 90)
     for r, i in enumerate(rows):
         y0 = n - 1 - r
         y = y0 + scale * (resp[i] - resp[i, 0])

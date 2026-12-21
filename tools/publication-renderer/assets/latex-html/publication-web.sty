@@ -136,6 +136,12 @@
 \publicationdemo{}
 \publicationprojectpage{}
 \publicationcorrespondence{}
+% Further links beyond the one slot per kind (e.g. a second package):
+% \publicationlink[KIND]{URL}{LABEL}, KIND defaults to package. Each call
+% adds one entry; they print after the package entry, in call order.
+\def\PublicationMoreLinks{}
+\newcommand{\publicationlink}[3][package]{%
+  \g@addto@macro\PublicationMoreLinks{\publicationweb@linkentry{#1}{#2}{#3}}}
 % Paper announced but not yet on arXiv: \publicationarxivpending prints the
 % arXiv and alphaXiv entries as disabled (unlinked) entries while
 % \publicationarxiv is empty. In HTML each is
@@ -190,6 +196,7 @@
     \publicationweb@linkentry{docs}{\PublicationDocs}{\PublicationDocsLabel}}%
   \publicationweb@ifset\PublicationPackage{%
     \publicationweb@linkentry{package}{\PublicationPackage}{\PublicationPackageLabel}}%
+  \PublicationMoreLinks
   \publicationweb@ifset\PublicationDemo{%
     \publicationweb@linkentry{demo}{\PublicationDemo}{\PublicationDemoLabel}}%
   \publicationweb@ifset\PublicationProjectPage{%

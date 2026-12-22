@@ -960,7 +960,7 @@ All colors MUST be HSL.
    fixed multiple of the wordmark's cap height (Inter: 0.727em) and it is centred
    on the capitals, so header and footer share one logo-to-text ratio. */
 .brand-mark {
-  --brand-mark-ratio: 1.45;
+  --brand-mark-ratio: 2.175;
   position: relative;
   top: calc((var(--brand-mark-ratio) - 1) * 0.3635em);
   flex-shrink: 0;

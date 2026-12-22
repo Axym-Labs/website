@@ -21,8 +21,8 @@ const About = () => (
     <p>
       We combine theoretical analysis, empirical evaluation, and implementation to develop new deep-learning methods and improve existing ones, with a
       mild preference for unconventional ideas when they offer a credible alternative to established approaches. Our work has covered continual
-      learning, local learning, interpretability, the structure of data distributions, neuron simulation, task-agnostic pretraining, and scientific
-      plotting. The individual projects are listed under <Link to="/work/">Work</Link>.
+      learning, local learning, interpretability, the structure of real-world data distributions, and simulation of biological neurons. All the details
+      are under <Link to="/work/">Work</Link>.
     </p>
 
     <h2>How we publish</h2>

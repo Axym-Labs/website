@@ -24,8 +24,8 @@ const Footer = () => (
   <footer className="border-t border-foreground/10 bg-paper px-5 pb-10 pt-[72px] sm:px-6 lg:px-8 lg:pt-[120px] min-[1800px]:pt-[143px]">
     <div className="mx-auto max-w-site">
       <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
-        <p aria-hidden="true" className="flex select-none items-baseline whitespace-nowrap text-[2.9rem] font-semibold leading-[0.85] tracking-[-0.055em] text-foreground min-[360px]:text-[3.3rem] min-[400px]:text-[3.6rem] sm:text-[5rem] lg:text-[7rem] xl:text-[8.5rem]">
-          <img src="/brand/axym-logo.svg" alt="" width={260} height={245} className="brand-mark" />
+        <p aria-hidden="true" className="flex select-none items-center whitespace-nowrap text-[2.6rem] font-semibold leading-[0.85] tracking-[-0.055em] text-foreground min-[360px]:text-[3rem] min-[400px]:text-[3.4rem] sm:text-[4.6rem] lg:text-[7rem] xl:text-[8.5rem]">
+          <img src="/brand/axym-logo.svg" alt="" width={260} height={245} className="brand-mark !top-0" />
           Axym Labs
         </p>
         <ul className="space-y-2.5 text-[0.95rem] md:pb-2">

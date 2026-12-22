@@ -31,7 +31,7 @@ const Navbar = ({ section }: { section?: Section }) => {
           <img src="/brand/axym-logo.svg" alt="" aria-hidden="true" width={260} height={245} className="brand-mark" />
           Axym<span className="hidden sm:inline">&nbsp;Labs</span>
         </Link>
-        <div className="flex items-center gap-3 min-[360px]:gap-4 sm:gap-7">
+        <div className="flex items-center gap-2.5 min-[360px]:gap-4 sm:gap-7">
           <Link to="/work/" className={link("work")} aria-current={aria("work")}>
             Work
           </Link>

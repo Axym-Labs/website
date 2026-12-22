@@ -51,11 +51,18 @@ const About = () => (
       others can reproduce the results and extend the methods. Shorter results appear as <Link to="/#updates">research updates</Link>.
     </p>
 
-    <h2>People</h2>
+    <h2>Members</h2>
+    <ul>
+      <li>
+        Davide Wiest · <a href="mailto:dw@axym.org">dw@axym.org</a> · <a href="https://davidewiest.com">davidewiest.com</a>
+      </li>
+      <li>
+        Jonathan Schäfer · <a href="https://github.com/Jonathan-Schaefer-git">GitHub</a>
+      </li>
+      <li>Ahanaf Hasan Ariq</li>
+    </ul>
     <p>
-      The core team consists of <a href="https://davidewiest.com">Davide Wiest</a>, a computer science student at TU Darmstadt, and{" "}
-      <a href="https://github.com/Jonathan-Schaefer-git">Jonathan Schäfer</a>, both based in Darmstadt. Collaborators co-author individual projects; Ahanaf
-      Hasan Ariq and Abdul Monaf Chowdhury, for example, are co-authors of the KPSA paper.
+      Collaborators co-author individual projects; Abdul Monaf Chowdhury, for example, is a co-author of the KPSA paper.
     </p>
 
     <h2>Official channels</h2>

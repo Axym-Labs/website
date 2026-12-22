@@ -28,9 +28,10 @@ const Navbar = ({ section }: { section?: Section }) => {
           aria-label="Axym Labs home"
           className="inline-flex shrink-0 items-baseline text-[1.05rem] font-semibold tracking-[-0.02em] text-foreground transition-colors hover:text-primary focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
         >
+          <img src="/brand/axym-logo.svg" alt="" aria-hidden="true" width={260} height={245} className="brand-mark" />
           Axym<span className="hidden sm:inline">&nbsp;Labs</span>
         </Link>
-        <div className="flex items-center gap-4 sm:gap-7">
+        <div className="flex items-center gap-3 min-[360px]:gap-4 sm:gap-7">
           <Link to="/work/" className={link("work")} aria-current={aria("work")}>
             Work
           </Link>

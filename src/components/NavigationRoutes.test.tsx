@@ -42,7 +42,7 @@ describe("canonical internal navigation", () => {
     expect(html).not.toContain("huggingface.co");
   });
 
-  it("renders the Axym wordmark without a graphic mark", () => {
+  it("renders the Axym wordmark with the decorative logo before it", () => {
     const html = renderToStaticMarkup(
       <StaticRouter location="/">
         <Navbar />
@@ -50,7 +50,6 @@ describe("canonical internal navigation", () => {
     );
 
     expect(html).toContain('aria-label="Axym Labs home"');
-    expect(html).toContain("Axym");
-    expect(html).not.toContain("<img");
+    expect(html).toMatch(/<img src="\/brand\/axym-logo\.svg" alt=""[^>]*>Axym/);
   });
 });

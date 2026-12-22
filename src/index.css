@@ -955,3 +955,16 @@ All colors MUST be HSL.
     padding-bottom: 64px;
   }
 }
+
+/* Logo before the "Axym Labs" wordmark in the header and footer. Its height is a
+   fixed multiple of the wordmark's cap height (Inter: 0.727em) and it is centred
+   on the capitals, so header and footer share one logo-to-text ratio. */
+.brand-mark {
+  --brand-mark-ratio: 1.45;
+  position: relative;
+  top: calc((var(--brand-mark-ratio) - 1) * 0.3635em);
+  flex-shrink: 0;
+  width: auto;
+  height: calc(var(--brand-mark-ratio) * 0.727em);
+  margin-right: 0.28em;
+}

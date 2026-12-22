@@ -2,13 +2,14 @@ import { Link } from "react-router-dom";
 import PlatformIcon from "@/components/PlatformIcon";
 import type { PlatformIconName } from "@/lib/platform-icons";
 
-// Wordmark with the platform links beside it, then one quiet row of site
-// links. Add X or LinkedIn to CHANNELS once Axym Labs has accounts; their
-// icons already exist in platform-icons.ts.
+// Logo and wordmark with the platform links beside it, then one quiet row of
+// site links. Add LinkedIn to CHANNELS once Axym Labs has an account; its icon
+// already exists in platform-icons.ts.
 const CHANNELS: { label: string; href: string; icon: PlatformIconName }[] = [
   { label: "GitHub", href: "https://github.com/Axym-Labs", icon: "github" },
   { label: "Hugging Face", href: "https://huggingface.co/Axym-Labs", icon: "huggingface" },
   { label: "Discord", href: "https://discord.gg/n3uqR4tnSv", icon: "discord" },
+  { label: "X", href: "https://x.com/axymlabs", icon: "x" },
   { label: "contact@axym.org", href: "mailto:contact@axym.org", icon: "mail" },
 ];
 
@@ -23,7 +24,8 @@ const Footer = () => (
   <footer className="border-t border-foreground/10 bg-paper px-5 pb-10 pt-[72px] sm:px-6 lg:px-8 lg:pt-[120px] min-[1800px]:pt-[143px]">
     <div className="mx-auto max-w-site">
       <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
-        <p aria-hidden="true" className="select-none text-[4.2rem] font-semibold leading-[0.85] tracking-[-0.055em] text-foreground sm:text-[6rem] lg:text-[8.5rem]">
+        <p aria-hidden="true" className="flex select-none items-baseline whitespace-nowrap text-[2.9rem] font-semibold leading-[0.85] tracking-[-0.055em] text-foreground min-[360px]:text-[3.3rem] min-[400px]:text-[3.6rem] sm:text-[5rem] lg:text-[7rem] xl:text-[8.5rem]">
+          <img src="/brand/axym-logo.svg" alt="" width={260} height={245} className="brand-mark" />
           Axym Labs
         </p>
         <ul className="space-y-2.5 text-[0.95rem] md:pb-2">

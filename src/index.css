@@ -220,11 +220,22 @@ All colors MUST be HSL.
   text-decoration-color: currentColor;
 }
 
-.publication-canvas .latex-publication .bibitem a[id] {
+/* TeX4ht emits either a definition list or one paragraph per reference. */
+.publication-canvas .latex-publication .thebibliography dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.publication-canvas .latex-publication .thebibliography :is(dt, dd) {
+  margin: 0;
+}
+
+.publication-canvas .latex-publication .thebibliography a[id] {
   scroll-margin-top: calc(var(--nav-h) + 1.5rem);
 }
 
-.publication-canvas .latex-publication .bibitem:has(a:target) {
+.publication-canvas .latex-publication .thebibliography :is(dd, .bibitem):has(a:target) {
   background-color: hsl(var(--primary) / 0.06);
 }
 

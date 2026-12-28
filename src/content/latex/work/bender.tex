@@ -25,7 +25,7 @@
 
 \textbf{TL;DR}\quad We derive a residual decoder from a model of how surfaces bend and train an encoder to find a point on the surface that explains an observation, even when individual bends lose information.
 
-Much of machine learning is empirical. We try an architecture, measure how well it works and refine it. A less explored question is how much of the architecture follows from a few assumptions. \href{https://jmlr.org/papers/v23/21-0631.html}{ReduNet} and \href{https://proceedings.neurips.cc/paper_files/paper/2023/hash/1e118ba9ee76c20df728b42a35fb4704-Abstract-Conference.html}{CRATE} approach this question through objectives for representation learning. Here we start with a model of how observations arise. We assume that a low-dimensional source generates an image through successive embeddings and bends. Each bend expresses a preference for where the same point should end up. Combining these preferences gives a residual block. We use it to build BENDER, train an encoder to estimate the coordinates of an image, and examine what those coordinates let us do. On MNIST the same decoder can reconstruct, complete and generate digits. On CIFAR-100 our transformer variant performs about as well as a closely matched autoencoder. With BENDER's decoder held fixed, we can reduce its absolute reconstruction error by 29\% just by allowing more time to find the coordinates.
+Much of machine learning is empirical. We try an architecture, measure how well it works and refine it. A less explored question is how much of the architecture follows from a few assumptions. ReduNet \cite{redunet} and CRATE \cite{crate} approach this question through objectives for representation learning. Here we start with a model of how observations arise. We assume that a low-dimensional source generates an image through successive embeddings and bends. Each bend expresses a preference for where the same point should end up. Combining these preferences gives a residual block. We use it to build BENDER, train an encoder to estimate the coordinates of an image, and examine what those coordinates let us do. On MNIST the same decoder can reconstruct, complete and generate digits. On CIFAR-100 our transformer variant performs about as well as a closely matched autoencoder. With BENDER's decoder held fixed, we can reduce its absolute reconstruction error by 29\% just by allowing more time to find the coordinates.
 
 \publicationcode[Experiment code (ZIP)]{https://axym.org/work/bender/experiments.zip}
 \publicationlink[github]{https://github.com/Axym-Labs/bender}{Repository}
@@ -81,7 +81,7 @@ Let \(A\) and \(W\) collect these directions as rows. Give the reference point p
 \]
 The matrix \(V\) depends on all the measurement directions and weights. Once they are fixed, so is \(V\). For \(L=I\) and \(b=0\) we have the familiar residual connection. For a general \(L\) the skip path can change dimension.
 
-We compose these mean maps and supply the first one with a random code. Starting from the problem of restoring a corrupted image, \href{https://doi.org/10.1109/CVPR.2014.349}{Schmidt and Roth} arrive at a similar computation in which a Gaussian field combines learned nonlinear functions of filter responses.
+We compose these mean maps and supply the first one with a random code. Starting from the problem of restoring a corrupted image, Schmidt and Roth \cite{shrinkage} arrive at a similar computation in which a Gaussian field combines learned nonlinear functions of filter responses.
 
 \section{What should the encoder recover?}
 
@@ -91,7 +91,7 @@ For a fixed decoder, a natural task is to find coordinates that best explain a g
 \]
 We train a network \(e\) to approximate this search in one pass across many images. This is a form of amortized inference. The network can use the two distances in our example jointly. It never has to decide the sign of each intermediate coordinate in isolation.
 
-There is a useful connection with conditional expectation. Let \(X\) be what we observe and \(Y\) the image we wish to predict, for example a clean image when \(X\) is noisy. Under squared error we would predict the conditional mean \(m(x)=\mathbb E[Y\mid X=x]\). If the prediction must lie on the sheet, the best answer is a nearest point on the sheet to \(m(x)\). This is the projection principle behind \href{https://arxiv.org/abs/1508.02201}{extrinsic regression}. In ordinary reconstruction \(Y=X\), so the point to project is simply \(x\).
+There is a useful connection with conditional expectation. Let \(X\) be what we observe and \(Y\) the image we wish to predict, for example a clean image when \(X\) is noisy. Under squared error we would predict the conditional mean \(m(x)=\mathbb E[Y\mid X=x]\). If the prediction must lie on the sheet, the best answer is a nearest point on the sheet to \(m(x)\). This is the projection principle behind extrinsic regression \cite{extrinsic}. In ordinary reconstruction \(Y=X\), so the point to project is simply \(x\).
 
 \textbf{Which variable we average matters.} Suppose a symmetric source generates \(X=|Z|\). Given \(X=2\), the mean source position is zero. Decoding it gives zero. Either position \(2\) or \(-2\) reconstructs the observation perfectly. There is no contradiction. The first estimate minimizes squared error in the original coordinates. The second solves the image prediction problem. When we care about reconstructing an image, either explanation can be satisfactory. When the sign represents a physical quantity we want to measure, we would want to retain the uncertainty.
 
@@ -105,13 +105,13 @@ For an observation \(x\) of a single stage, start with a learned linear read \(r
 \]
 The encoder and decoder share \(W,c\). We learn the read \(R\) and correction \(C\) by backpropagation. Sharing these features is a modeling choice. In particular, evaluating a nonlinear feature at our current estimate is an approximation.
 
-Three convolutional blocks share the same local rules across locations. A dense block with a nonlinear branch connects them to a code of 256 numbers. We assume that the mean maps are local and that the same rule applies at translated positions, the usual motivation for \href{https://arxiv.org/abs/1602.07576}{convolutional weight sharing}. A single position can influence overlapping neighborhoods.
+Three convolutional blocks share the same local rules across locations. A dense block with a nonlinear branch connects them to a code of 256 numbers. We assume that the mean maps are local and that the same rule applies at translated positions, the usual motivation for convolutional weight sharing \cite{conv}. A single position can influence overlapping neighborhoods.
 
-We favor bends near the center of the data and penalize sensitivity of the nonlinear response to perturbations propagated from earlier generative stages. A paired-view objective favors coordinates that retain information shared across two views of the same example.
+We favor bends near the center of the data and penalize sensitivity of the nonlinear response to perturbations propagated from earlier generative stages. A contrastive objective \cite{simclr} favors coordinates that retain information shared across two views of the same example.
 
 \subsection{A transformer with context-dependent bends}
 
-Patches in an image may depend on a shared cause. Suppose a patch draws on one neighbor whose probability is proportional to the exponential of a scaled query--key inner product. The expected value vector under this distribution is \href{https://arxiv.org/abs/1706.03762}{softmax attention}. We use that context to condition the local response. Let \(h=x+a(x)\) be the input with its attention context added. With \(f\) denoting the feedforward branch, we compare two blocks,
+Patches in an image may depend on a shared cause. Suppose a patch draws on one neighbor whose probability is proportional to the exponential of a scaled query--key inner product. The expected value vector under this distribution is softmax attention \cite{attention}. We use that context to condition the local response. Let \(h=x+a(x)\) be the input with its attention context added. With \(f\) denoting the feedforward branch, we compare two blocks,
 \[
 \begin{aligned}
   \text{BENDER}\quad &x+f(h),\\
@@ -126,7 +126,7 @@ Context and normalization require a more general measurement of a group of input
 
 \subsection{MNIST}
 
-We first fit the compact model to unlabeled digits. Encoding an image and decoding its coordinates loses 1.20\% of the pixel variance. A vote among the eight nearest training codes classifies 97.28\% of the validation digits correctly. Labels enter only at evaluation.
+Pixio \cite{pixio} learns visual representations by predicting masked pixels. WithinVAE \cite{withinvae} uses self-distillation to improve the representation inside an autoencoder. Here we ask how well the same code supports recognition and generation. We first fit the compact model to unlabeled digits. Encoding an image and decoding its coordinates loses 1.20\% of the pixel variance. A vote among the eight nearest training codes classifies 97.28\% of the validation digits correctly. Labels enter only at evaluation.
 
 \publicationfigure[\linewidth]
   {figures/bender-digits.png}{/work/bender/digits.png}
@@ -142,11 +142,11 @@ The mixture also gives us clusters by assigning each code to its most probable c
   {Twenty decoded samples from a Gaussian mixture above twenty from a learned flow.}
   {The decoder is identical in all four rows. Only the distribution from which we draw its inputs changes.}
 
-To generate a digit, sample a position and decode it. The distribution of positions matters a great deal. Replacing the mixture with a learned flow reduces the Fréchet distance in a digit classifier's feature space from 140.1 to 26.3. Two equally sized sets of real digits give 0.86. Even for handwritten digits, the distribution we need for sampling appears more complicated than we had hoped.
+To generate a digit, sample a position and decode it. The distribution of positions matters a great deal. Replacing the mixture with a flow trained by flow matching \cite{flow} reduces the Fréchet distance in a digit classifier's feature space from 140.1 to 26.3. Two equally sized sets of real digits give 0.86. Even for handwritten digits, the distribution we need for sampling appears more complicated than we had hoped.
 
 \subsection{CIFAR-100}
 
-We use the same compact setup on natural images. We also train the two transformers with the same initialization, parameter count, data, losses and training budget. Each model produces 256 coordinates. We label the two BENDER variants by their architecture, Conv and ViT. Error is the fraction of pixel variance lost. Lower sample FID indicates closer agreement with real images in the evaluation feature space.
+We use the same compact setup on natural images. We also train the two transformers with the same initialization, parameter count, data, losses and training budget. Each model produces 256 coordinates. We label the two BENDER variants by their architecture, Conv and ViT. Error is the fraction of pixel variance lost. Lower sample FID \cite{fid} indicates closer agreement with real images in the evaluation feature space.
 
 \publicationfigure[\linewidth]
   {figures/bender-color.png}{/work/bender/color.png}
@@ -204,7 +204,7 @@ Write \(H=P+A^\top\Lambda A\) and \(k=A^\top\Lambda u\). Expanding the second te
 \[
   2E(d)=d^\top H d-2d^\top k+\|u\|_\Lambda^2.
 \]
-Completing the square gives covariance \(H^{-1}\) and mean \(Vu\), with \(V=H^{-1}A^\top\Lambda\). This is a product of Gaussian factors on a shared variable, a setting also discussed by \href{https://arxiv.org/abs/2010.03505}{Pignat, Silvério and Calinon}. We fit \(V\) directly. For any \(V\), take \(\lambda>\|V\|_2^2\), \(\Lambda=\lambda I\), \(A=V^\top/\lambda\) and \(P=I-VV^\top/\lambda\). Then \(P\succ0\) and \(H=I\). Requiring locality of \(V\) is an extra assumption since the inverse of a sparse precision matrix can be dense.
+Completing the square gives covariance \(H^{-1}\) and mean \(Vu\), with \(V=H^{-1}A^\top\Lambda\). This is a product of Gaussian factors on a shared variable, a setting also discussed by Pignat, Silvério and Calinon \cite{poe}. We fit \(V\) directly. For any \(V\), take \(\lambda>\|V\|_2^2\), \(\Lambda=\lambda I\), \(A=V^\top/\lambda\) and \(P=I-VV^\top/\lambda\). Then \(P\succ0\) and \(H=I\). Requiring locality of \(V\) is an extra assumption since the inverse of a sparse precision matrix can be dense.
 
 The experiments compose deterministic mean responses. If we sampled a displacement at every stage, composing the means would generally give a different result from averaging the final images.
 
@@ -228,8 +228,24 @@ The compact networks use three local stages and one dense stage with 512 nonline
 
 For denoising and completion we use the first 1,024 validation digits. Starting from the encoded observation, we take 80 optimization steps on the code under the fitted mixture prior and a Gaussian likelihood on observed pixels. We evaluate completion only on missing pixels. For sampling we compare the mixture with a flow learned on frozen codes. The digit feature extractor is a small classifier trained separately for evaluation.
 
-The transformers have two attention blocks at \(8\times8\) and three at \(4\times4\) in each direction. Each encoder--decoder pair has 9,203,971 parameters. Training lasts 30 epochs with absolute pixel error, a contrastive loss of weight 0.32 through a temporary head on all coordinates and a discriminator on reconstructions with weight rising to 0.04. Sampling uses a flow trained on codes of training images and their reflections. We use 5,000 flow updates and one draw per validation image. CIFAR-100 FID uses \href{https://github.com/mseitzer/pytorch-fid}{Inception features}. Its units differ from those of the digit score.
+The transformers have two attention blocks at \(8\times8\) and three at \(4\times4\) in each direction. Each encoder--decoder pair has 9,203,971 parameters. Training lasts 30 epochs with absolute pixel error, a contrastive loss of weight 0.32 through a temporary head on all coordinates and a discriminator on reconstructions with weight rising to 0.04. Sampling uses a flow trained on codes of training images and their reflections. We use 5,000 flow updates and one draw per validation image. We compute CIFAR-100 FID with the PyTorch implementation by Seitzer \cite{fidcode}. Its units differ from those of the digit score.
 
 For the projection check we use every CIFAR-100 validation image, with the decoder in evaluation mode. We optimize each code in units of its training standard deviations, using Adam at learning rate 0.05 for 32 steps. We report the best pixel loss reached for each image, averaged over images, in units where the input ranges from zero to one. Decoder outputs remain unclipped. These refined codes enter no other result.
+
+\begin{thebibliography}{99}
+\bibitem{redunet} K. H. R. Chan, Y. Yu, C. You, H. Qi, J. Wright and Y. Ma. \href{https://jmlr.org/papers/v23/21-0631.html}{ReduNet: A White-box Deep Network from the Principle of Maximizing Rate Reduction}. \textit{Journal of Machine Learning Research}, 23(114), 2022.
+\bibitem{crate} Y. Yu, S. Buchanan, D. Pai, T. Chu, Z. Wu, S. Tong, B. Haeffele and Y. Ma. \href{https://proceedings.neurips.cc/paper_files/paper/2023/hash/1e118ba9ee76c20df728b42a35fb4704-Abstract-Conference.html}{White-Box Transformers via Sparse Rate Reduction}. \textit{NeurIPS}, 2023.
+\bibitem{shrinkage} U. Schmidt and S. Roth. \href{https://doi.org/10.1109/CVPR.2014.349}{Shrinkage Fields for Effective Image Restoration}. \textit{CVPR}, 2014.
+\bibitem{extrinsic} L. Lin, B. St. Thomas, H. Zhu and D. B. Dunson. \href{https://arxiv.org/abs/1508.02201}{Extrinsic Local Regression on Manifold-Valued Data}. \textit{Journal of the American Statistical Association}, 112, 2017.
+\bibitem{conv} T. S. Cohen and M. Welling. \href{https://proceedings.mlr.press/v48/cohenc16.html}{Group Equivariant Convolutional Networks}. \textit{ICML}, 2016.
+\bibitem{simclr} T. Chen, S. Kornblith, M. Norouzi and G. Hinton. \href{https://proceedings.mlr.press/v119/chen20j.html}{A Simple Framework for Contrastive Learning of Visual Representations}. \textit{ICML}, 2020.
+\bibitem{attention} A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, \L{}. Kaiser and I. Polosukhin. \href{https://arxiv.org/abs/1706.03762}{Attention Is All You Need}. \textit{NeurIPS}, 2017.
+\bibitem{pixio} L. Yang, S.-W. Li, Y. Li, X. Lei, D. Wang, A. Mohamed, H. Zhao and H. Xu. \href{https://arxiv.org/abs/2512.15715}{In Pursuit of Pixel Supervision for Visual Pre-training}. arXiv:2512.15715, 2025.
+\bibitem{withinvae} Y. Ji, J. Wang, T. Jin, L. Ma, H. Huang, C. Zhang and X. Li. \href{https://arxiv.org/abs/2610.36593}{WithinVAE: Compact Visual Autoencoding with Self-Distilled Semantics}. arXiv:2610.36593, 2026.
+\bibitem{flow} Y. Lipman, R. T. Q. Chen, H. Ben-Hamu, M. Nickel and M. Le. \href{https://arxiv.org/abs/2210.02747}{Flow Matching for Generative Modeling}. \textit{ICLR}, 2023.
+\bibitem{fid} M. Heusel, H. Ramsauer, T. Unterthiner, B. Nessler and S. Hochreiter. \href{https://proceedings.neurips.cc/paper_files/paper/2017/hash/8a1d694707eb0fefe65871369074926d-Abstract.html}{GANs Trained by a Two Time-Scale Update Rule Converge to a Local Nash Equilibrium}. \textit{NeurIPS}, 2017.
+\bibitem{poe} E. Pignat, J. Silvério and S. Calinon. \href{https://arxiv.org/abs/2010.03505}{Learning from Demonstration Using Products of Experts: Applications to Manipulation and Task Prioritization}. \textit{The International Journal of Robotics Research}, 41, 2022.
+\bibitem{fidcode} M. Seitzer. \href{https://github.com/mseitzer/pytorch-fid}{pytorch-fid: FID Score for PyTorch}. Version 0.3.0, 2020.
+\end{thebibliography}
 
 \end{document}

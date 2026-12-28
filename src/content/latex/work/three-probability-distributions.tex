@@ -23,13 +23,13 @@
 \makepublicationtitle
 \end{publicationhead}
 
-Knowing how much images vary within a class and how much they vary across classes already tells us something about how to generate them. We derive two distributions by maximizing entropy subject to measurements of this kind. A third distribution describes how a few features, selected from a large collection, can appear with varying strength.
+Knowing how much images vary within a class and how much they vary across classes already tells us something about how to generate them. We derive two distributions by maximizing entropy \cite{maxent} subject to measurements of this kind. A third distribution describes how a few features, selected from a large collection, can appear with varying strength.
 
 \section{The hierarchical data hypothesis (HDH)}
 
-Two variants of an aircraft share much of their design. Does this show up in photographs? On FGVC-Aircraft, the image distributions of variants in the same family are more alike, on average, than those of variants grouped at random with the same group sizes. The pattern repeats one level up, where manufacturers group families. This is an instance of the \href{https://arxiv.org/abs/2612.20107}{hierarchical data hypothesis} (HDH). Where it holds, each finer label reveals variation that the broader categories help organize.
+Two variants of an aircraft share much of their design. Does this show up in photographs? On FGVC-Aircraft \cite{aircraft}, the image distributions of variants in the same family are more alike, on average, than those of variants grouped at random with the same group sizes. The pattern repeats one level up, where manufacturers group families. This is an instance of the hierarchical data hypothesis (HDH) \cite{hdh}. Where it holds, each finer label reveals variation that the broader categories help organize.
 
-The HDH paper compares entire distributions using the energy distance. For a simpler model, consider only the changes in the class means. Let \(X\) be a \(D\)-dimensional observation and \(m_j\) the mean of its class at level \(j\), from the population mean \(m_0\) to the finest class mean \(m_L\). With the same population weights throughout the hierarchy, the additional variance explained at level \(j\) is
+The HDH paper compares entire distributions using the energy distance \cite{energy}. For a simpler model, consider only the changes in the class means. Let \(X\) be a \(D\)-dimensional observation and \(m_j\) the mean of its class at level \(j\), from the population mean \(m_0\) to the finest class mean \(m_L\). With the same population weights throughout the hierarchy, the additional variance explained at level \(j\) is
 \[
 I_j=\mathbb E\lVert m_j-m_{j-1}\rVert^2.
 \]
@@ -43,7 +43,7 @@ The variance constraints generally leave the arrangement of the means open. A se
 
 \section{A density on a union of manifolds (HDH + UoM)}
 
-If we normalize every embedding to unit length, all embeddings lie on a sphere, a set to which the Gaussian above assigns zero probability. The \href{https://arxiv.org/abs/2207.02862}{union of manifolds hypothesis} allows several such surfaces, even of different dimensions. Suppose we know which surface each leaf occupies, and allow several leaves to share one. We can now specify a density with respect to volume on that surface.
+If we normalize every embedding to unit length, all embeddings lie on a sphere, a set to which the Gaussian above assigns zero probability. The union of manifolds hypothesis \cite{uom} allows several such surfaces, even of different dimensions. Suppose we know which surface each leaf occupies, and allow several leaves to share one. We can now specify a density with respect to volume on that surface.
 
 To retain information beyond class means, use the ordinary Euclidean distances that enter the HDH paper's energy distance. At each level \(j\), draw a class with its population probability, then draw \(X,X'\) independently from that class. Fix the mean distance \(\Delta_j=\mathbb E\lVert X-X'\rVert\) of such pairs. Half the drop, \((\Delta_{j-1}-\Delta_j)/2\), measures the variation revealed by the finer labels under these fixed weights.
 
@@ -58,7 +58,7 @@ When two variants in one family share a surface, their common ancestor terms can
 
 \section{The shifted spike-and-slab Gaussian (3SG)}
 
-A handwritten seven sometimes has a crossbar. Even when present, the stroke varies in length and darkness. A \href{https://papers.neurips.cc/paper_files/paper/2016/file/de03beffeed9da5f3639a621bcab5dd4-Paper.pdf}{spike-and-slab model} separates the discrete question of whether a feature is present from the continuous question of how strongly it appears.
+A handwritten seven sometimes has a crossbar. Even when present, the stroke varies in length and darkness. A spike-and-slab model \cite{slab} separates the discrete question of whether a feature is present from the continuous question of how strongly it appears.
 
 If an image contains only a few of the strokes in a large dictionary, a sparse code is a natural prior. Draw an independent bit \(S_i\) for each feature, with a small probability \(\pi_i\) of switching on. Given these bits, draw the coordinates independently from
 \[
@@ -75,6 +75,16 @@ Why shift the slab? With a common center, equally large deviations above and bel
 \]
 For \(\delta=t=\sigma\), the odds of activation at \(m+\sigma\) are about \(7.4\) times those at \(m-\sigma\), regardless of how rare the feature is.
 
-Conditional on the sparse code, the whole vector is Gaussian. With \(d\) coordinates there are up to \(2^d\) codes, yet evaluating the density takes only \(d\) two-component mixtures and their product. On fixed axes, we can therefore fit each mixture separately by expectation maximization. A lower bound on the spike width prevents it from collapsing onto a single observation.
+Conditional on the sparse code, the whole vector is Gaussian. With \(d\) coordinates there are up to \(2^d\) codes, yet evaluating the density takes only \(d\) two-component mixtures and their product. On fixed axes, we can therefore fit each mixture separately by expectation maximization \cite{em}. A lower bound on the spike width prevents it from collapsing onto a single observation.
+
+\begin{thebibliography}{99}
+\bibitem{maxent} E. T. Jaynes. \href{https://doi.org/10.1103/PhysRev.106.620}{Information Theory and Statistical Mechanics}. \textit{Physical Review}, 106, 1957.
+\bibitem{aircraft} S. Maji, E. Rahtu, J. Kannala, M. Blaschko and A. Vedaldi. \href{https://arxiv.org/abs/1306.5151}{Fine-Grained Visual Classification of Aircraft}. arXiv:1306.5151, 2013.
+\bibitem{hdh} D. Wiest. \href{https://arxiv.org/abs/2612.20107}{The Hierarchical Data Hypothesis: Testing Coarse-to-Fine Organization in Data Distributions}. arXiv:2612.20107, 2026.
+\bibitem{energy} G. J. Székely and M. L. Rizzo. \href{https://doi.org/10.1016/j.jspi.2013.03.018}{Energy Statistics: A Class of Statistics Based on Distances}. \textit{Journal of Statistical Planning and Inference}, 143, 2013.
+\bibitem{uom} B. C. A. Brown, A. L. Caterini, B. L. Ross, J. C. Cresswell and G. Loaiza-Ganem. \href{https://arxiv.org/abs/2207.02862}{Verifying the Union of Manifolds Hypothesis for Image Data}. \textit{ICLR}, 2023.
+\bibitem{slab} A.-S. Sheikh and J. Lücke. \href{https://papers.neurips.cc/paper_files/paper/2016/file/de03beffeed9da5f3639a621bcab5dd4-Paper.pdf}{Select-and-Sample for Spike-and-Slab Sparse Coding}. \textit{NeurIPS}, 2016.
+\bibitem{em} A. P. Dempster, N. M. Laird and D. B. Rubin. \href{https://doi.org/10.1111/j.2517-6161.1977.tb01600.x}{Maximum Likelihood from Incomplete Data via the EM Algorithm}. \textit{Journal of the Royal Statistical Society, Series B}, 39, 1977.
+\end{thebibliography}
 
 \end{document}

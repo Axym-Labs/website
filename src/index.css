@@ -220,6 +220,14 @@ All colors MUST be HSL.
   text-decoration-color: currentColor;
 }
 
+.publication-canvas .latex-publication .bibitem a[id] {
+  scroll-margin-top: calc(var(--nav-h) + 1.5rem);
+}
+
+.publication-canvas .latex-publication .bibitem:has(a:target) {
+  background-color: hsl(var(--primary) / 0.06);
+}
+
 /* Title block */
 .publication-canvas .latex-publication .publication-head {
   margin-bottom: 2.75rem;

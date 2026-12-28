@@ -47,6 +47,15 @@
       "url": "https://axym.org/work/kpsa-class-sensitivity/"
     },
     {
+      "slug": "three-probability-distributions",
+      "title": "Three Interesting Probability Distributions for Machine Learning",
+      "eyebrow": "DATA DISTRIBUTIONS",
+      "category": "update",
+      "summary": "A class hierarchy and a few measurements of variation give us a Gaussian mixture. Specifying where the data lie gives us a density on a union of manifolds. For features that switch on occasionally, a shifted spike-and-slab Gaussian separates presence from strength.",
+      "date": "2026-12-28",
+      "url": "https://axym.org/work/three-probability-distributions/"
+    },
+    {
       "slug": "axobench-leaderboard",
       "title": "AxoBench Leaderboard",
       "eyebrow": "LEADERBOARD",

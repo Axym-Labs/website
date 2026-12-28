@@ -60,7 +60,7 @@
       "title": "Three Interesting Probability Distributions for Machine Learning",
       "eyebrow": "DATA DISTRIBUTIONS",
       "category": "update",
-      "summary": "A class hierarchy and a few measurements of variation give us a Gaussian mixture. Specifying where the data lie gives us a density on a union of manifolds. For features that switch on occasionally, a shifted spike-and-slab Gaussian separates presence from strength.",
+      "summary": "What can measurements of a hierarchy tell us about a probability density? Maximum entropy gives a Gaussian mixture in Euclidean space and a coupled system of densities on a union of manifolds. A third model combines a sparse feature code with a continuous Gaussian realization.",
       "date": "2026-12-28",
       "url": "https://axym.org/work/three-probability-distributions/"
     },

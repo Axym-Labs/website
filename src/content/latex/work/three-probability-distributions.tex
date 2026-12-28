@@ -3,7 +3,7 @@
 % title: Three Interesting Probability Distributions for Machine Learning
 % category: update
 % eyebrow: DATA DISTRIBUTIONS
-% summary: A class hierarchy and a few measurements of variation give us a Gaussian mixture. Specifying where the data lie gives us a density on a union of manifolds. For features that switch on occasionally, a shifted spike-and-slab Gaussian separates presence from strength.
+% summary: What can measurements of a hierarchy tell us about a probability density? Maximum entropy gives a Gaussian mixture in Euclidean space and a coupled system of densities on a union of manifolds. A third model combines a sparse feature code with a continuous Gaussian realization.
 % author: Davide Wiest
 % correspondence: dw@axym.org
 % draft: false
@@ -23,66 +23,164 @@
 \makepublicationtitle
 \end{publicationhead}
 
-Knowing how much images vary within a class and how much they vary across classes already tells us something about how to generate them. We derive two distributions by maximizing entropy \cite{maxent} subject to measurements of this kind. A third distribution describes how a few features, selected from a large collection, can appear with varying strength.
+Real-world data often vary at several scales. We can measure how much variation a broad category explains and how much more its subdivisions reveal, even when we know very little about the distribution within each category. What density can we infer from these measurements? We use the principle of maximum entropy \cite{maxent} to select a density of greatest entropy subject to the measurements, first in the ambient space and then on a union of manifolds. Our third model describes a different regularity of real-world data. Of many possible features, only a few may be present in any one observation, each with a continuously varying strength.
 
-\section{The hierarchical data hypothesis (HDH)}
+\section{A Gaussian mixture from the hierarchical data hypothesis (HDH)}
 
-Two variants of an aircraft share much of their design. Does this show up in photographs? On FGVC-Aircraft \cite{aircraft}, the image distributions of variants in the same family are more alike, on average, than those of variants grouped at random with the same group sizes. The pattern repeats one level up, where manufacturers group families. This is an instance of the hierarchical data hypothesis (HDH) \cite{hdh}. Where it holds, each finer label reveals variation that the broader categories help organize.
+Broad categories capture what their subcategories have in common. Finer distinctions reveal new variation, but the distributions of subcategories with the same parent tend to be more alike than those with different parents. The hierarchical data hypothesis (HDH) \cite{hdh} proposes that this pattern recurs at multiple scales in real-world distributions. Across images, text, speech and accelerometry, the paper found that siblings were more alike than expected under random groupings of the same sizes in 18 of 22 combinations of hierarchy level and data representation.
 
-The HDH paper compares entire distributions using the energy distance \cite{energy}. For a simpler model, consider only the changes in the class means. Let \(X\) be a \(D\)-dimensional observation and \(m_j\) the mean of its class at level \(j\), from the population mean \(m_0\) to the finest class mean \(m_L\). With the same population weights throughout the hierarchy, the additional variance explained at level \(j\) is
+Where this pattern holds, observations from one class can inform our model of its siblings. We first model the part of this structure visible in the class means. The next section uses the full distributions, as in the HDH paper.
+
+Let \(X\in\mathbb R^D\) have nested labels \(C_0,\ldots,C_L\) from a common root to the finest classes, the leaves. Write \(M_j=\mathbb E[X\mid C_j]\) for the mean given the label at level \(j\). The root mean is \(M_0=m_0\). Measure the total variance \(T\) and the additional variance \(I_j\) explained by each refinement. The variance \(W\) left within leaves then follows from the law of total variance.
 \[
-I_j=\mathbb E\lVert m_j-m_{j-1}\rVert^2.
+\begin{aligned}
+T &= \mathbb E\lVert X-m_0\rVert^2,\\
+I_j &= \mathbb E\lVert M_j-M_{j-1}\rVert^2,\\
+W &= \mathbb E\lVert X-M_L\rVert^2\\
+  &= T-\sum_{j=1}^L I_j .
+\end{aligned}
 \]
-If the total variance is \(T=\mathbb E\lVert X-m_0\rVert^2\), the variance left within the finest classes, or leaves, is \(W=T-\sum_{j=1}^L I_j\). For \(W>0\), maximizing the probability-weighted average of the leaf entropies on \(\mathbb R^D\) gives
+Fix the leaf probabilities \(\pi_\ell\), the root mean and these measurements, with \(W>0\). Write \(h(p_\ell)\) for the differential entropy of leaf density \(p_\ell\) on \(\mathbb R^D\). Setting \(\sigma^2=W/D\), the maximum conditional entropy is
 \[
-X\mid \ell\sim\mathcal N\!\left(m_\ell,\frac{W}{D}\,\mathrm{Id}_D\right).
+\max \sum_\ell \pi_\ell h(p_\ell)
+=\frac D2\log(2\pi e\,\sigma^2).
 \]
-This gives a Gaussian mixture with the same spread in every leaf, even though we specified only the average. To sample, draw a leaf \(\ell\) with its class probability and add isotropic Gaussian noise to its mean \(m_\ell\).
+Every maximizing leaf is an isotropic Gaussian. Although we specified only the average within-leaf variance, all leaves have the same covariance. Writing \(m_\ell\) for the leaf mean and \(\mathrm{Id}_D\) for the identity matrix gives the sampling rule and density
+\[
+\begin{aligned}
+\ell &\sim \mathrm{Categorical}(\pi),\\
+\varepsilon &\sim \mathcal N(0,\sigma^2\mathrm{Id}_D),\\
+X &=m_\ell+\varepsilon,\\
+p(x)&=\sum_\ell\pi_\ell\,
+  \mathcal N(x;m_\ell,\sigma^2\mathrm{Id}_D).
+\end{aligned}
+\]
+Translating a component leaves its entropy unchanged. Any arrangement of leaf means with the prescribed root mean and innovations \(I_j\) attains the same entropy.
 
-The variance constraints generally leave the arrangement of the means open. A separate prior on the means gives each node at level \(j\ge 1\) an independent, zero-mean Gaussian offset with variance \(\tau_j^2\) per coordinate. Starting from a fixed root, sum the offsets along the path to each leaf. If two leaves last share an ancestor at level \(k\), the covariance between their means in any one coordinate is \(\sum_{j=1}^k\tau_j^2\). Thus two variants in one family share both the manufacturer and family effects.
+How should we choose the locations when some classes have few observations? A second application of maximum entropy gives a prior on the means. Assign each nonroot node \(c\) at level \(j\) a random offset \(B_c\) with \(\mathbb E\lVert B_c\rVert^2=D\tau_j^2\). With only these constraints, the joint entropy is largest for independent Gaussian offsets. If \(a_j(\ell)\) is the ancestor of \(\ell\) at level \(j\), including the leaf itself at \(L\), set
+\[
+\begin{aligned}
+ B_c&\sim\mathcal N(0,\tau_j^2\mathrm{Id}_D),\\
+ m_\ell &= b+\sum_{j=1}^L B_{a_j(\ell)} .
+\end{aligned}
+\]
+Here \(b\) is the prior mean. Draw the offsets once for the whole hierarchy. Two leaves whose last common ancestor is at level \(k\) share exactly the first \(k\) offsets, so
+\[
+\operatorname{Cov}(m_\ell,m_{\ell'})
+=\left(\sum_{j=1}^k\tau_j^2\right)\mathrm{Id}_D .
+\]
+An observation in one leaf thus informs the means of its relatives through the offsets they share. The prior controls variation in expectation. A finite draw need not reproduce the measured innovations or root mean exactly.
 
 \section{A density on a union of manifolds (HDH + UoM)}
 
-If we normalize every embedding to unit length, all embeddings lie on a sphere, a set to which the Gaussian above assigns zero probability. The union of manifolds hypothesis \cite{uom} allows several such surfaces, even of different dimensions. Suppose we know which surface each leaf occupies, and allow several leaves to share one. We can now specify a density with respect to volume on that surface.
+Many variables in an observation can vary together because they depend on the same underlying factors. The number of factors free to vary can differ across the population. The union of manifolds hypothesis (UoM) \cite{uom} describes this geometry by allowing several low-dimensional manifolds of different dimensions. HDH describes how probability mass is organized across categories. Together they let us specify both where an observation can occur and how its location relates to the distributions of its ancestors.
 
-To retain information beyond class means, use the ordinary Euclidean distances that enter the HDH paper's energy distance. At each level \(j\), draw a class with its population probability, then draw \(X,X'\) independently from that class. Fix the mean distance \(\Delta_j=\mathbb E\lVert X-X'\rVert\) of such pairs. Half the drop, \((\Delta_{j-1}-\Delta_j)/2\), measures the variation revealed by the finer labels under these fixed weights.
-
-For each class \(c\), let \(U_c(x)\) be the mean distance from \(x\) to a draw from \(c\). Writing \(a_j(\ell)\) for the class containing leaf \(\ell\) at level \(j\), a regular interior maximum of the average within-leaf entropy must satisfy
+Take the manifolds \(\mathcal M_1,\ldots,\mathcal M_K\subset\mathbb R^D\) as given. Assign each leaf \(\ell\) to one manifold \(\mathcal M_{k(\ell)}\), allowing several leaves to share it. Write \(\mu_\ell\) for the intrinsic volume measure on that manifold. The probability of a region \(A\) is
 \[
-p_\ell(x)=\frac{1}{Z_\ell}
-\exp\!\left[-\sum_{j=0}^L\beta_j U_{a_j(\ell)}(x)\right].
+ P(X\in A)=\sum_\ell\pi_\ell\int_A p_\ell(x)\,d\mu_\ell(x).
 \]
-Here \(Z_\ell\) normalizes the density on the leaf's surface and the \(\beta_j\) enforce the measured distances. The equation is implicit because the densities determine the mean distances \(U_c\) in turn.
+This remains meaningful when the components have different dimensions and the mixture has no ordinary density in the ambient space.
 
-When two variants in one family share a surface, their common ancestor terms cancel in the likelihood ratio. Up to an additive constant, the log ratio depends only on the difference in mean distance from \(x\) to the two variants. This can distinguish variants even when their class means coincide.
+Two classes can have identical means while differing in almost every other respect. To retain information about such differences, use the energy distance \cite{energy} as in the HDH paper. Let \(d(P,Q)\) denote the mean Euclidean distance between independent draws from \(P\) and \(Q\). The energy distance compares draws across distributions with draws within each one.
+\[
+\begin{aligned}
+\mathcal E(P,Q)&=2d(P,Q)\\
+&\quad-d(P,P)-d(Q,Q).
+\end{aligned}
+\]
+For each class \(c\), let \(P_c\) be the mixture of its descendant leaves weighted by their conditional probabilities. Write \(\pi_c\) for the class probability and \(c^-\) for its parent. At level \(j\), measure the mean distance \(\Delta_j\) between two independent draws from the same class. Using population weights at every level gives
+\[
+\begin{aligned}
+\Delta_j&=\sum_{c\text{ at }j}\pi_c\,d(P_c,P_c),\\
+\Delta_{j-1}-\Delta_j
+&=\sum_{c\text{ at }j}\pi_c\,\mathcal E(P_c,P_{c^-}).
+\end{aligned}
+\]
+Half this drop is the innovation in the paper's convention. Fixing the innovations and the within-leaf distance \(\Delta_L\) sets every \(\Delta_j\). The additional constraint on \(\Delta_L\) sets the scale within the finest categories.
+
+Maximize the same average leaf entropy, now relative to each manifold's volume and subject to these distance constraints. Write \(U_c(x)\) for the mean distance from \(x\) to members of class \(c\). At a regular interior maximum the leaf density must satisfy
+\[
+\begin{aligned}
+U_c(x)&=\mathbb E_{Y\sim P_c}\lVert x-Y\rVert,\\
+V_\ell(x)&=\sum_{j=0}^L\beta_j U_{a_j(\ell)}(x),\\
+Z_\ell&=\int e^{-V_\ell(x)}\,d\mu_\ell(x),\\
+p_\ell(x)&=Z_\ell^{-1}e^{-V_\ell(x)},
+\quad x\in \mathcal M_{k(\ell)} .
+\end{aligned}
+\]
+The multipliers \(\beta_j\) enforce the measured distances. The density of each leaf depends on the distance to every ancestral distribution. Those distributions in turn depend on the leaf densities. The equation therefore specifies the density implicitly. We have yet to solve it on general manifolds.
+
+We can still compare two classes directly. For sibling leaves \(r,s\) on the same manifold, every shared ancestor term cancels in the log likelihood ratio.
+\[
+\begin{aligned}
+\log\frac{p_r(x)}{p_s(x)}
+&=\log\frac{Z_s}{Z_r}\\
+&\quad-\beta_L\big[U_r(x)-U_s(x)\big].
+\end{aligned}
+\]
+Only the difference in mean distances to the two leaves varies with \(x\). It can separate classes whose means coincide, a distinction the first model loses.
 
 \section{The shifted spike-and-slab Gaussian (3SG)}
 
-A handwritten seven sometimes has a crossbar. Even when present, the stroke varies in length and darkness. A spike-and-slab model \cite{slab} separates the discrete question of whether a feature is present from the continuous question of how strongly it appears.
+When many features are possible but few occur in any one observation, sparsity is a natural prior. A discrete code can record which features are present while continuous variables describe how they appear. A crossbar on a handwritten seven, for instance, can vary in strength whenever it occurs.
 
-If an image contains only a few of the strokes in a large dictionary, a sparse code is a natural prior. Draw an independent bit \(S_i\) for each feature, with a small probability \(\pi_i\) of switching on. Given these bits, draw the coordinates independently from
+In a spike-and-slab model \cite{slab}, a narrow component describes fluctuations around a baseline and a wider component allows substantial deviations. If both components share a center, a large deviation in either direction gives the same evidence for activation. A feature with a characteristic direction of effect calls for a shift in the active mean.
+
+For each of \(d\) coordinates, draw an independent bit \(S_i\) with small activation probability \(\pi_i\). Given the code, draw the coordinates independently. The whole vector is then Gaussian conditional on the code.
 \[
 \begin{aligned}
-Z_i\mid S_i=0 &\sim \mathcal N(m_i,\tau_i^2),\\
-Z_i\mid S_i=1 &\sim \mathcal N(m_i+\delta_i,\sigma_i^2).
+S_i&\sim\mathrm{Bernoulli}(\pi_i),\\
+Z_i\mid S_i=0&\sim\mathcal N(m_i,\tau_i^2),\\
+Z_i\mid S_i=1&\sim\mathcal N(m_i+\delta_i,\sigma_i^2),
 \end{aligned}
 \]
-The narrow spike describes fluctuations around the baseline \(m_i\). The wider slab, with \(\sigma_i>\tau_i>0\), shifts the typical response by \(\delta_i\).
-
-Why shift the slab? With a common center, equally large deviations above and below it give identical odds of activation. Write the odds for a single coordinate as \(O(z)=P(S=1\mid z)/P(S=0\mid z)\). Shifting the slab gives
+where \(0<\tau_i<\sigma_i\). The expected number of active features is \(\sum_i\pi_i\). There are up to \(2^d\) codes, yet evaluating their mixture takes linear time. Write \(f_{i0},f_{i1}\) for the two Gaussian densities above. Then
 \[
-\frac{O(m+t)}{O(m-t)}=\exp\!\left(\frac{2\delta t}{\sigma^2}\right).
+\begin{aligned}
+p_i(z)&=(1-\pi_i)f_{i0}(z)+\pi_i f_{i1}(z),\\
+\log p(z)&=\sum_{i=1}^d\log p_i(z_i).
+\end{aligned}
 \]
-For \(\delta=t=\sigma\), the odds of activation at \(m+\sigma\) are about \(7.4\) times those at \(m-\sigma\), regardless of how rare the feature is.
+For a single coordinate, omit the index \(i\). The shift changes both the marginal variance and how an observation informs the code.
+\[
+\begin{aligned}
+\mathbb E Z &=m+\pi\delta,\\
+\operatorname{Var}(Z)&=(1-\pi)\tau^2+\pi\sigma^2\\
+&\quad+\pi(1-\pi)\delta^2 .
+\end{aligned}
+\]
+The last term is the variance due to switching the feature on and off. For posterior odds \(O(z)=P(S=1\mid z)/P(S=0\mid z)\),
+\[
+\frac{O(m+t)}{O(m-t)}
+=\exp\!\left(\frac{2\delta t}{\sigma^2}\right).
+\]
+Thus the shift controls the preference for one direction independently of both the activation rate and the spike width.
 
-Conditional on the sparse code, the whole vector is Gaussian. With \(d\) coordinates there are up to \(2^d\) codes, yet evaluating the density takes only \(d\) two-component mixtures and their product. On fixed axes, we can therefore fit each mixture separately by expectation maximization \cite{em}. A lower bound on the spike width prevents it from collapsing onto a single observation.
+With fixed feature axes, maximum likelihood separates into \(d\) one-dimensional problems. For a sample of \(n\) observations of one coordinate, indexed by \(a\), an expectation-maximization step \cite{em} first computes the probability that each observation came from the slab.
+\[
+\begin{aligned}
+r_a &= \frac{\pi f_1(z_a)}
+ {(1-\pi)f_0(z_a)+\pi f_1(z_a)},\\
+w_{a1}&=r_a,\qquad w_{a0}=1-r_a .
+\end{aligned}
+\]
+The updates for each component \(s\in\{0,1\}\) are weighted sample moments. When both weights are positive and the variance constraints are inactive,
+\[
+\begin{aligned}
+N_s&=\sum_a w_{as},\qquad \pi' = N_1/n,\\
+\mu_s'&=\frac{1}{N_s}\sum_a w_{as}z_a,\\
+v_s'&=\frac{1}{N_s}\sum_a w_{as}(z_a-\mu_s')^2,\\
+m'&=\mu_0',\qquad\delta'=\mu_1'-\mu_0',\\
+(\tau')^2&=v_0',\qquad(\sigma')^2=v_1'.
+\end{aligned}
+\]
+In practice the variances need a positive floor because a Gaussian can collapse onto a single observation and drive the likelihood to infinity. After each step, label the narrower component as the spike and update the activation probability accordingly. The computational advantage comes from independence, which also limits the model. If two features tend to occur together, the product density cannot capture that dependence.
 
 \begin{thebibliography}{99}
 \bibitem{maxent} E. T. Jaynes. \href{https://doi.org/10.1103/PhysRev.106.620}{Information Theory and Statistical Mechanics}. \textit{Physical Review}, 106, 1957.
-\bibitem{aircraft} S. Maji, E. Rahtu, J. Kannala, M. Blaschko and A. Vedaldi. \href{https://arxiv.org/abs/1306.5151}{Fine-Grained Visual Classification of Aircraft}. arXiv:1306.5151, 2013.
 \bibitem{hdh} D. Wiest. \href{https://arxiv.org/abs/2612.20107}{The Hierarchical Data Hypothesis: Testing Coarse-to-Fine Organization in Data Distributions}. arXiv:2612.20107, 2026.
-\bibitem{energy} G. J. Székely and M. L. Rizzo. \href{https://doi.org/10.1016/j.jspi.2013.03.018}{Energy Statistics: A Class of Statistics Based on Distances}. \textit{Journal of Statistical Planning and Inference}, 143, 2013.
 \bibitem{uom} B. C. A. Brown, A. L. Caterini, B. L. Ross, J. C. Cresswell and G. Loaiza-Ganem. \href{https://arxiv.org/abs/2207.02862}{Verifying the Union of Manifolds Hypothesis for Image Data}. \textit{ICLR}, 2023.
+\bibitem{energy} G. J. Székely and M. L. Rizzo. \href{https://doi.org/10.1016/j.jspi.2013.03.018}{Energy Statistics: A Class of Statistics Based on Distances}. \textit{Journal of Statistical Planning and Inference}, 143, 2013.
 \bibitem{slab} A.-S. Sheikh and J. Lücke. \href{https://papers.neurips.cc/paper_files/paper/2016/file/de03beffeed9da5f3639a621bcab5dd4-Paper.pdf}{Select-and-Sample for Spike-and-Slab Sparse Coding}. \textit{NeurIPS}, 2016.
 \bibitem{em} A. P. Dempster, N. M. Laird and D. B. Rubin. \href{https://doi.org/10.1111/j.2517-6161.1977.tb01600.x}{Maximum Likelihood from Incomplete Data via the EM Algorithm}. \textit{Journal of the Royal Statistical Society, Series B}, 39, 1977.
 \end{thebibliography}

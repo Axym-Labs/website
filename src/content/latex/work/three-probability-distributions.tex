@@ -1,0 +1,80 @@
+%---
+% slug: three-probability-distributions
+% title: Three Interesting Probability Distributions for Machine Learning
+% category: update
+% eyebrow: DATA DISTRIBUTIONS
+% summary: A class hierarchy and a few measurements of variation give us a Gaussian mixture. Specifying where the data lie gives us a density on a union of manifolds. For features that switch on occasionally, a shifted spike-and-slab Gaussian separates presence from strength.
+% author: Davide Wiest
+% correspondence: dw@axym.org
+% draft: false
+% listed: true
+% date: 2026-12-28
+% rank: 1
+% cover_image: /work/covers/three-probability-distributions.svg
+%---
+\documentclass[11pt]{article}
+\usepackage{publication-web}
+\begin{document}
+\publicationtitle{Three Interesting Probability Distributions for Machine Learning}
+\publicationauthors{Davide Wiest}
+\publicationaffiliations{Axym Labs}
+
+\begin{publicationhead}
+\makepublicationtitle
+\end{publicationhead}
+
+Knowing how much images vary within a class and how much they vary across classes already tells us something about how to generate them. We derive two distributions by maximizing entropy subject to measurements of this kind. A third distribution describes how a few features, selected from a large collection, can appear with varying strength.
+
+\section{The hierarchical data hypothesis (HDH)}
+
+Two variants of an aircraft share much of their design. Does this show up in photographs? On FGVC-Aircraft, the image distributions of variants in the same family are more alike, on average, than those of variants grouped at random with the same group sizes. The pattern repeats one level up, where manufacturers group families. This is an instance of the \href{https://arxiv.org/abs/2612.20107}{hierarchical data hypothesis} (HDH). Where it holds, each finer label reveals variation that the broader categories help organize.
+
+The HDH paper compares entire distributions using the energy distance. For a simpler model, consider only the changes in the class means. Let \(X\) be a \(D\)-dimensional observation and \(m_j\) the mean of its class at level \(j\), from the population mean \(m_0\) to the finest class mean \(m_L\). With the same population weights throughout the hierarchy, the additional variance explained at level \(j\) is
+\[
+I_j=\mathbb E\lVert m_j-m_{j-1}\rVert^2.
+\]
+If the total variance is \(T=\mathbb E\lVert X-m_0\rVert^2\), the variance left within the finest classes, or leaves, is \(W=T-\sum_{j=1}^L I_j\). For \(W>0\), maximizing the probability-weighted average of the leaf entropies on \(\mathbb R^D\) gives
+\[
+X\mid \ell\sim\mathcal N\!\left(m_\ell,\frac{W}{D}\,\mathrm{Id}_D\right).
+\]
+This gives a Gaussian mixture with the same spread in every leaf, even though we specified only the average. To sample, draw a leaf \(\ell\) with its class probability and add isotropic Gaussian noise to its mean \(m_\ell\).
+
+The variance constraints generally leave the arrangement of the means open. A separate prior on the means gives each node at level \(j\ge 1\) an independent, zero-mean Gaussian offset with variance \(\tau_j^2\) per coordinate. Starting from a fixed root, sum the offsets along the path to each leaf. If two leaves last share an ancestor at level \(k\), the covariance between their means in any one coordinate is \(\sum_{j=1}^k\tau_j^2\). Thus two variants in one family share both the manufacturer and family effects.
+
+\section{A density on a union of manifolds (HDH + UoM)}
+
+If we normalize every embedding to unit length, all embeddings lie on a sphere, a set to which the Gaussian above assigns zero probability. The \href{https://arxiv.org/abs/2207.02862}{union of manifolds hypothesis} allows several such surfaces, even of different dimensions. Suppose we know which surface each leaf occupies, and allow several leaves to share one. We can now specify a density with respect to volume on that surface.
+
+To retain information beyond class means, use the ordinary Euclidean distances that enter the HDH paper's energy distance. At each level \(j\), draw a class with its population probability, then draw \(X,X'\) independently from that class. Fix the mean distance \(\Delta_j=\mathbb E\lVert X-X'\rVert\) of such pairs. Half the drop, \((\Delta_{j-1}-\Delta_j)/2\), measures the variation revealed by the finer labels under these fixed weights.
+
+For each class \(c\), let \(U_c(x)\) be the mean distance from \(x\) to a draw from \(c\). Writing \(a_j(\ell)\) for the class containing leaf \(\ell\) at level \(j\), a regular interior maximum of the average within-leaf entropy must satisfy
+\[
+p_\ell(x)=\frac{1}{Z_\ell}
+\exp\!\left[-\sum_{j=0}^L\beta_j U_{a_j(\ell)}(x)\right].
+\]
+Here \(Z_\ell\) normalizes the density on the leaf's surface and the \(\beta_j\) enforce the measured distances. The equation is implicit because the densities determine the mean distances \(U_c\) in turn.
+
+When two variants in one family share a surface, their common ancestor terms cancel in the likelihood ratio. Up to an additive constant, the log ratio depends only on the difference in mean distance from \(x\) to the two variants. This can distinguish variants even when their class means coincide.
+
+\section{The shifted spike-and-slab Gaussian (3SG)}
+
+A handwritten seven sometimes has a crossbar. Even when present, the stroke varies in length and darkness. A \href{https://papers.neurips.cc/paper_files/paper/2016/file/de03beffeed9da5f3639a621bcab5dd4-Paper.pdf}{spike-and-slab model} separates the discrete question of whether a feature is present from the continuous question of how strongly it appears.
+
+If an image contains only a few of the strokes in a large dictionary, a sparse code is a natural prior. Draw an independent bit \(S_i\) for each feature, with a small probability \(\pi_i\) of switching on. Given these bits, draw the coordinates independently from
+\[
+\begin{aligned}
+Z_i\mid S_i=0 &\sim \mathcal N(m_i,\tau_i^2),\\
+Z_i\mid S_i=1 &\sim \mathcal N(m_i+\delta_i,\sigma_i^2).
+\end{aligned}
+\]
+The narrow spike describes fluctuations around the baseline \(m_i\). The wider slab, with \(\sigma_i>\tau_i>0\), shifts the typical response by \(\delta_i\).
+
+Why shift the slab? With a common center, equally large deviations above and below it give identical odds of activation. Write the odds for a single coordinate as \(O(z)=P(S=1\mid z)/P(S=0\mid z)\). Shifting the slab gives
+\[
+\frac{O(m+t)}{O(m-t)}=\exp\!\left(\frac{2\delta t}{\sigma^2}\right).
+\]
+For \(\delta=t=\sigma\), the odds of activation at \(m+\sigma\) are about \(7.4\) times those at \(m-\sigma\), regardless of how rare the feature is.
+
+Conditional on the sparse code, the whole vector is Gaussian. With \(d\) coordinates there are up to \(2^d\) codes, yet evaluating the density takes only \(d\) two-component mixtures and their product. On fixed axes, we can therefore fit each mixture separately by expectation maximization. A lower bound on the spike width prevents it from collapsing onto a single observation.
+
+\end{document}

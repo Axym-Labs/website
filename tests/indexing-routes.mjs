@@ -12,6 +12,7 @@ const routes = [
   "/work/fisher-from-a-small-model/",
   "/work/fisher-atlas/",
   "/work/axosim-fly-geometry/",
+  "/work/bender/",
   "/work/hierarchical-data-hypothesis/",
   "/work/kpsa-class-sensitivity/",
   "/work/three-probability-distributions/",

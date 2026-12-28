@@ -1,0 +1,307 @@
+%---
+% slug: bender
+% title: BENDER — Autoencoders from Bent Sheets
+% category: update
+% eyebrow: REPRESENTATION LEARNING
+% summary: If a low-dimensional distribution reaches image space through a sequence of expansions and bends, what should its encoder look like? We derive a residual autoencoder, fit it by two routes, and use the same decoder to reconstruct, complete and generate images.
+% author: Davide Wiest
+% correspondence: dw@axym.org
+% draft: false
+% listed: true
+% date: 2026-12-28
+% rank: 1
+% cover_image: /work/covers/bender.svg
+%---
+\documentclass[11pt]{article}
+\usepackage{publication-web}
+\begin{document}
+\publicationtitle{BENDER --- Autoencoders from Bent Sheets}
+\publicationauthors{Davide Wiest}
+\publicationaffiliations{Axym Labs}
+
+\begin{publicationhead}
+\makepublicationtitle
+\end{publicationhead}
+
+\textbf{TL;DR}\quad A decoder that leaves certain coordinates unchanged as it bends a sheet gives us an exact inverse on the sheet and a residual autoencoder we can fit either by backpropagation or by local regressions.
+
+Much of machine learning is empirical. We try an architecture, measure how well it works and refine it. A less explored question is how much of the architecture we could have derived from a few assumptions. \href{https://jmlr.org/papers/v23/21-0631.html}{ReduNet} and \href{https://proceedings.neurips.cc/paper_files/paper/2023/hash/1e118ba9ee76c20df728b42a35fb4704-Abstract-Conference.html}{CRATE} give two precedents, deriving network layers from objectives for representation learning. Here we start with a model of how observations arise. We assume that a simple distribution in a low-dimensional space reaches the ambient space through a sequence of up-projections and invertible bends. This gives us BENDER, a ResNet-like autoencoder whose generative path determines its encoder. We can train it by backpropagation or construct it from the observations, one block at a time. We test both approaches on MNIST and CIFAR-100. On digits, the same fitted sheets support reconstruction, completion, sampling and recognition. On natural images, a good reconstruction still tells us surprisingly little about the quality of new samples.
+
+\publicationcode{https://github.com/Axym-Labs/bender}
+\publicationcorrespondence{dw@axym.org}
+\makepublicationlinks
+
+\section{How to bend a sheet without losing its coordinates}
+
+Consider a number \(t\) drawn from a Gaussian. Put it on the horizontal axis of a plane and move it vertically by some function of \(t\). No matter how complicated the resulting curve, we can recover \(t\) by looking at the horizontal coordinate. For a point slightly off the curve, we now have two reasonable answers. We could read the horizontal coordinate or find the point on the curve closest to the observation. They need not agree.
+
+\publicationfigure[\linewidth]
+  {figures/bender-geometry.png}{/work/bender/geometry.png}
+  {A vertical displacement preserves horizontal positions. A point above a sloping line has different horizontal readings under vertical and perpendicular projection.}
+  {Left, a vertical displacement bends the line while preserving the horizontal coordinate of every point. Right, projection onto the sloping segment changes the coordinate. Its displacement from the observation is shorter.}
+
+The manifold hypothesis says that much of the variation in high-dimensional data can be described by a few coordinates. We make a stronger assumption about how such a set arises. Draw \(z\) from a low-dimensional density. Embed it into a larger space, add small variations in the extra directions, and bend the space. Repeat, changing the directions available for reading and bending at each stage. The image of the original space with all extra variations set to zero is what we call the \emph{sheet}. The observations can have thickness around it.
+
+\subsection{One invertible bend}
+
+Let \(N\) read a set of linear combinations of an ambient vector \(x\), and let the columns of \(V\) give the directions in which points may move. Require \(NV=0\). Then
+\[
+  \begin{aligned} F(x)&=x+V\phi(Nx-c),\\
+  F^{-1}(y)&=y-V\phi(Ny-c). \end{aligned}
+\]
+The reason is just \(NF(x)=Nx\). To undo the displacement we can calculate it from the result. The function \(\phi\) can even discard information. Only its inputs need to survive the bend. This is the additive coupling idea of \href{https://arxiv.org/abs/1410.8516}{NICE} in a learned coordinate system.
+
+For example, \(\phi(s)=\max(0,s)\) leaves one side of a hyperplane untouched and moves points on the other side in proportion to their distance from it. The slope changes at the hyperplane. This is the concrete choice in our experiments. A smooth profile gives a smooth transition. The inverse works for either choice and, more generally, for any deterministic finite displacement that depends only on the preserved readings.
+
+\subsection{One block}
+
+An up-projection \(t\mapsto b+Lt\) followed by a bend gives a decoder of the form
+\[
+  g(t)=b+Lt+V\phi(Wt-c).
+\]
+We require a linear read \(R\) with \(RL=I\) and \(RV=0\). Thus \(R(g(t)-b)=t\). The path through \(L\) carries the coordinates directly. In parallel, a two-layer network produces a correction perpendicular to the reading directions. This is how a residual block enters the model.
+
+A consequence is easy to miss. The decoder can be highly nonlinear even though a linear map recovers every noiseless code. If all we ever did was read, the composition of the encoders would itself be affine. The nonlinear computation in our encoder comes from estimating where an observation belongs on each sheet.
+
+Starting at \(t_0=R(x-b)\), we take a step toward minimizing \(\lVert x-g(t)\rVert^2\). We pass the corrected coordinates to the next block and repeat. This implements the nearest-point criterion approximately. It is appropriate when we model the local mismatch as isotropic. If the disturbance lay entirely in the directions invisible to \(R\), the direct read would already recover the generating coordinates.
+
+The decoder runs these blocks in reverse order. A bend is invertible in the entire ambient space, and the noiseless decoder has a left inverse. Compression discards deviations from the sheet, so we cannot expect to recover an arbitrary input exactly.
+
+\subsection{What we assume when fitting}
+
+\begin{itemize}
+\item \textbf{Where the sheet bends.} We expect changes of slope near the data along the direction that triggers them. This is a weak preference. A bend supported by observations can lie far from the center.
+\item \textbf{Which variation should propagate.} Small fluctuations introduced earlier in generation should have a limited effect on the nonlinear part of a later block. This prior applies to the intermediate sheets.
+\item \textbf{What two views share.} When two views come from one example, their codes should help identify each other. Each must still carry enough information to reconstruct its own view. We can fit with or without this additional prior.
+\end{itemize}
+
+\subsection{What a fitted sheet gives us}
+
+Write \(E\) for the encoder and \(G\) for the decoder. We can estimate a distribution \(p\) from the low-dimensional points \(E(x_i)\). A Gaussian mixture gives a particularly simple set of operations.
+
+\begin{itemize}
+\item \textbf{Compress and reconstruct.} Store \(E(x)\) and recover \(G(E(x))\).
+\item \textbf{Generate.} Draw a component, sample its Gaussian and decode the result with \(G\). The decoder is exactly the one used for reconstruction.
+\item \textbf{Recognize and cluster.} Find nearby training codes for a labeled readout, or assign each code to its most probable mixture component without labels.
+\item \textbf{Score anomalies.} Use \(-\log p(E(x))\) as a measure of how unusual a code is. A point far from the sheet may still project to a typical code. This score alone misses that kind of anomaly.
+\item \textbf{Denoise and complete.} Find a likely code whose decoded image agrees with the observed pixels to within the assumed noise. For completion, copy the known pixels back into the result.
+\end{itemize}
+
+\section{What the same sheets can do}
+
+\subsection{MNIST}
+
+We use four blocks and keep 256 coordinates per image. The forward fit estimates one sheet after another. The gradient fit optimizes them jointly. Neither fit uses digit labels. The first comparison uses the same nine test examples for both fits.
+
+\publicationfigure[\linewidth]
+  {figures/bender-reconstruction.png}{/work/bender/reconstruction.png}
+  {Nine test digits and their reconstructions from forward and gradient fits.}
+  {The first nine test images and their reconstructions. The differences between the fits are small at the scale of a digit.}
+
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Test measurement & Forward & Gradient \\
+\midrule
+Pixel variance lost & 1.01\% & 0.57\% \\
+8-neighbor accuracy & 90.92\% & 91.67\% \\
+Cluster agreement (NMI) & 0.524 & 0.520 \\
+Denoising RMSE & 0.179 & 0.137 \\
+Missing-pixel RMSE & 0.199 & 0.193 \\
+\bottomrule
+\end{tabular}
+
+The neighborhoods use the final coordinates, whitened on the fitting set. For clustering we measure normalized mutual information (NMI) between 32 mixture components and the ten digit labels. For comparison, 256 principal components lose 2.06\% of the pixel variance and reach 92.54\% with the same readout. The forward fit roughly halves the error of PCA while giving slightly worse digit neighborhoods. As a simple anomaly check, we permute the pixel locations with one fixed permutation. Both fits separate these severely corrupted images from unaltered digits with area under the ROC curve above 0.999. The test is deliberately easy. It says little about an unfamiliar digit style or a plausible image of another object.
+
+\publicationfigure[\linewidth]
+  {figures/bender-observations.png}{/work/bender/observations.png}
+  {The same digits with Gaussian noise and half their pixels missing, followed by estimates from the two models.}
+  {The top group shows denoising with noise standard deviation 0.30 on a pixel scale of zero to one. In the lower group each pixel is independently hidden with probability one half. Filling missing pixels with zero gives an RMSE of 0.322 on those pixels.}
+
+Reconstruction lets each digit choose its own location on the sheet. For generation we have to choose the location ourselves. This tests a second part of the hypothesis, whether a simple distribution gives mass to the right places.
+
+\publicationfigure[\linewidth]
+  {figures/bender-draws.png}{/work/bender/draws.png}
+  {Unconditional MNIST samples from a Gaussian mixture and a learned flow for each frozen decoder.}
+  {The first nine unconditional draws from each model. Each pair of rows uses the same sampling procedure for the two fits. Switching from a Gaussian mixture (GMM) to a flow leaves both decoders frozen.}
+
+The mixture produces broken and superimposed strokes. We can do better by learning a more flexible distribution on precisely the same codes. We fit a flow that transports Gaussian noise to the distribution of training codes. In a digit classifier's feature space, the Fréchet distance between samples and test images falls from 406.35 to 55.62 for the forward fit and from 303.59 to 27.38 for the gradient fit. Two samples of real digits, one from training and one from test, give 1.97. Even with the flow some digits are ambiguous. This improvement requires another trained model, so it leaves the simple-density part of our hypothesis open.
+
+\subsection{CIFAR-100}
+
+How much does accurate reconstruction tell us about the distribution of newly generated images? We use the Fréchet Inception Distance (FID), which compares the means and covariances of image features. Lower values indicate closer agreement. A low score alone cannot tell us whether we will recognize the objects in the images.
+
+\publicationfigure[\linewidth]
+  {figures/bender-cifar.png}{/work/bender/cifar.png}
+  {CIFAR-100 inputs, reconstructions under both fits, and fresh samples from the corresponding latent flows.}
+  {The first three rows compare the same natural images. The last two show unconditional samples. They have no corresponding input in the top row.}
+
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Model & Variance lost & 8-NN & Sample FID \\
+\midrule
+BENDER, forward & 3.97\% & 22.90\% & 124.54 \\
+BENDER, gradient & 3.20\% & 24.66\% & 96.25 \\
+Plain CNN & 3.36\% & 23.15\% & 104.24 \\
+CNN with pooling and critic & 14.39\% & 47.49\% & 48.70 \\
+Hybrid transformer & 15.59\% & 48.88\% & 41.51 \\
+\bottomrule
+\end{tabular}
+
+Both fits preserve the orange band of the sunset in the fifth image and the pale sky in the ninth. It is much harder to name an object in either row of new samples.
+
+We compare with two convolutional autoencoders and a hybrid vision transformer. All models store 256 numbers per image and use the same flow architecture to sample them. The plain CNN learns by squared error. The two stronger models each devote 224 numbers to a pooled description of the image and 32 to spatial detail. They match two views through a temporary head on the pooled part. An image discriminator learns to tell reconstructions from real images. These are comparisons of complete systems. The stronger models use more parameters and train longer on a different objective.
+
+On the test set, keeping the first 256 principal components gives 22.79\% accuracy. Gradient BENDER improves on that by less than two points and reconstructs slightly better than the plain autoencoder. The stronger CNN loses more than four times as much pixel variance as gradient BENDER. Yet it roughly doubles the accuracy and halves the sample FID. The transformer does slightly better on both measures. A sheet that passes close to each observation need not arrange its coordinates in a way that makes the distribution on the sheet easy to learn.
+
+\section{Fitting the sheets by gradient descent}
+
+The only network we have to parameterize is the decoder. We learn an orthonormal frame for the readings, remove the components of each proposed displacement along this frame and insist that the linear path carry all coordinates through it. We recompute these constraints at every update. The encoder reads the current coordinates, evaluates the decoder and uses its local derivative to make one correction. We differentiate the reconstruction loss through that entire computation, including the correction.
+
+For each ReLU bend we penalize the squared distance between the center of the data and the hyperplane where the slope changes. We measure distance in units of movement on the sheet. Multiplying the hinge input by ten and dividing its output weight by ten cannot weaken the preference. To implement the second prior, we compare the response of the sheet to a small perturbation with the response of a fitted affine map. We draw perturbations from the centered coordinate maps and weight this discrepancy by the estimated fraction of unexplained variation. This lets the linear path carry information freely.
+
+The paired prior can act directly on the final code. We give each image two views. From the first code we ask which other code in the batch belongs to the same image, and vice versa. A softmax over cosine similarities gives a probability for each candidate. The penalty is the negative log probability of the correct partner. We whiten the batch of codes for this comparison and decode the unmodified first code to reconstruct the first view. Exact equality between the two codes would be a poor objective, since the images can differ.
+
+\section{Constructing the network from the observations}
+
+How could we find a bend without already knowing the latent coordinates? For a single ReLU bend, consider parallel slices perpendicular to the reading direction. The bend translates each slice as a whole. If its mean was changing smoothly, the bend introduces a change of slope shared across the slice. This suggests fitting many such changes at once, beginning with the last bend applied in generation.
+
+For one block we cycle through three operations.
+
+\begin{enumerate}
+\item Estimate positions on the current sheet, starting with a flat sheet.
+\item Move the bends. Holding each observation on its current side of each hyperplane, a small change in the hyperplanes produces a linear change in the predicted observations. Regress the residuals on these changes, allowing the linear coefficients to readjust.
+\item With positions and bend profiles fixed, regress the observations on the positions and the bend activations. Enforce the reading constraint and measure the resulting sheet in its new coordinates.
+\end{enumerate}
+
+Once this fit is complete, the estimated coordinates form the dataset for the next block. Nothing is differentiated through the earlier blocks. In a synthetic control with ten planted bends we recovered all ten reading directions, up to sign, at an absolute correlation above 0.95. Relative squared error fell from 0.00393 for PCA to 0.00010, matching the error obtained by undoing the true bends. On a noisy flat sheet both methods gave 0.00010. On real images there is no corresponding ground truth for the bends.
+
+The center prior enters the second operation with the weight of one observation pulling each offset toward the middle. If a hyperplane has moved outside the data, there may be little else to move it back. The sensitivity prior enters the third operation as a quadratic cost, so the coefficients still follow from a linear system.
+
+\subsection{How does a prior on the final code reach an outer block?}
+
+The final code does not exist yet during forward construction. Consider a pair of views. The hypothesis that they share a source already makes a prediction about the observations, namely that a reading of one view may help predict a reading of the other. The strength of this prediction in a particular linear coordinate system depends on the transformations between the latent and that block.
+
+We use a local approximation. Among readings with unit covariance, favor those that explain much of the observation and agree across the two views. Both quantities are quadratic, so a generalized eigenvalue problem selects the reading subspace. We then fit bends that leave this subspace unchanged. This constrains the initial read. It does not impose agreement on every nonlinear correction. Invertibility alone gives no reason for the prior to decay with depth.
+
+On CIFAR-100 validation images, the paired rule gave 22.52\% accuracy and 138.56 sample FID. Estimating the reading subspace from the regression residuals instead gave 21.32\% and 128.90. Fixed local PCA readings gave 21.78\%, and deliberately mismatched pairs gave 21.74\%. This leaves little evidence that the gain is due to the pairing itself. We use the regression rule for the forward results above.
+
+\section{When the sheet is an image}
+
+What makes a convolutional block a reasonable generative model? Suppose we can arrange the coordinates on a grid, that one spatial step on this grid corresponds to one patch in the image, and that the same local rule applies everywhere. A linear map that commutes with translations is a convolution on the translation grid. Locality limits the kernel size. This is the familiar \href{https://arxiv.org/abs/1602.07576}{equivariance argument}, formalized more generally by \href{https://proceedings.mlr.press/v80/kondor18a.html}{Kondor and Trivedi}. If the distribution on the grid is itself translation invariant, the equivariant decoder carries this symmetry to its output, as in \href{https://arxiv.org/abs/2006.02425}{equivariant flows}. Image borders and the dense block can break that symmetry.
+
+We collect each nonoverlapping patch into a vector, as in the squeezing operation in \href{https://arxiv.org/abs/1605.08803}{Real NVP}. Each patch has its own reading of \(M\) coordinates. Neighboring patches can influence its displacement, provided every contribution lies perpendicular to its reading directions. A patch with side length \(p\) and \(C\) channels has \(Cp^2\) entries. To leave at least one direction in which it can bend, we need
+\[
+  M < Cp^2.
+\]
+For a \(2\times2\) RGB patch this allows at most eleven independent readings. It places no such limit on the number of hidden units used to compute a displacement. This distinction matters when comparing to convolutional autoencoders that expand the channel count aggressively. We use three convolutional blocks and finish with one dense block, which can relate positions across the whole image.
+
+\section{What follows from the model}
+
+The useful restriction is that a bend leaves behind the information needed to undo it. From that restriction we get the residual path, the tied encoder and a way to construct the network one block at a time. The experiments also separate three questions. Can a sheet pass close to the data? Do nearby positions carry similar meaning? Can we put a simple distribution on those positions and draw convincing new examples? The MNIST reconstructions answer the first question well. The gap on natural images leaves the other two open at scale.
+
+\section{Appendix}
+
+\subsection{The geometric conditions}
+
+Choose an orthonormal frame \(Q\) for the readings and an orthonormal complement \(U\). Write \(A=Q^\top L\) and require \(A\) to be square and nonsingular. Set \(R=A^{-1}Q^\top\). An expanded observation is \(x=b+Lt+Ue\), where \(e\) describes transverse variation. A bend with reading \(N=WR\) and \(Q^\top V=0\) gives \(g(t)+Ue\). The identity \(NV=0\) holds across every pair of readings and displacements, so the parallel bends commute. In a convolutional block, at every noncentral kernel offset the linear contribution must also be perpendicular to \(Q\).
+
+For a probability model, take \(\phi\) measurable. Every fiber with fixed readings is translated, so the bend preserves volume. Where derivatives exist, the same result follows from
+\[
+\det(I+V D\phi\,N)=\det(I+D\phi\,NV)=1.
+\]
+This statement concerns the bend alone. An affine expansion with transverse coordinates can change volume. Marginalizing or discarding these coordinates precludes reading off an image likelihood from the latent likelihood.
+
+Continuous profiles give continuous sheets. Finite second moments make the regressions meaningful, and the local solvers need usable derivatives. The ReLU parameterization additionally allows us to normalize the input weights of a hinge and absorb their scale into its output. Smooth alternatives such as \(\tanh\) and softplus keep this scale. The \href{https://github.com/Axym-Labs/bender/blob/main/GEOMETRY.md}{geometry notes} distinguish the conditions for inversion, projection and fitting.
+
+\subsection{Projection and inference}
+
+For one block, let \(J=L+V D\phi(Wt-c)W\). Linearizing the decoder at the current position gives the normal equations
+\[
+  J^\top J\,\Delta t=J^\top(x-g(t)).
+\]
+We take one conjugate-gradient step from zero, then pass on \(t+\Delta t\). Evaluating \(g\), applying \(J^\top\) to the residual, and applying \(J\) and \(J^\top\) to a search direction costs four directional passes. Sequential projection is an approximation to the closest-point problem on the full composed sheet.
+
+For noisy or incomplete digits, let \(P\) keep only the observed pixels and let \(\sigma^2\) include the fitted residual variance. We approximately minimize
+\[
+  \frac{\lVert P(x-G(z))\rVert^2}{2\sigma^2}-\log p(z)
+\]
+over \(z\), with 80 Adam steps from the encoding of the zero-filled observation. Only the code changes. This is a separate inference procedure for corrupted inputs.
+
+\subsection{Local regressions and the paired prior}
+
+A change in a preactivation has first-order effect \(V D\phi(Wt-c)(\Delta W\,t-\Delta c)\). In the local least-squares system we remove the part explainable by changing the linear coefficients. With the new activations fixed we solve for the linear terms again. For the ordinary reading rule, let \(Bt\) be the slope contribution in a local affine fit and \(S\) its residual covariance. The reading subspace is the span of \((S+\epsilon I)^{-1}B\), with a small ridge. This favors directions with a strong linear signal relative to the remaining variation.
+
+For the paired alternative let \(C\) be the pooled input covariance, \(K\) the symmetrized cross-covariance of corresponding views and \(d\) the number of readings. For \(H^\top C H=I\) the best linear prediction from \(H^\top x\) explains variance \(\lVert CH\rVert_F^2\). The expected inner product of paired readings is \(\operatorname{tr}(H^\top K H)\). Adding them gives the problem
+\[
+\max_{H^\top C H=I}\ \operatorname{tr}
+\left[H^\top\left(\frac{C^2}{\operatorname{tr}C}
+              +\frac{\lambda}{d}K\right)H\right].
+\]
+The leading generalized eigenvectors give the desired span. For spatial layers we sample the locations of the two views independently, so the cross moment uses image-wise spatial averages. We use \(\lambda=1\) at each block in this comparison. This is a second-moment approximation. An exact marginalization would require a model of the blocks we have yet to fit.
+
+\subsection{Image experiments}
+
+We fit on 50,000 MNIST and 45,000 CIFAR-100 images and reserve 10,000 and 5,000 images respectively for validation. Each test set contains 10,000 images. We report one fit per setting. The input is \(32\times32\), with a two-pixel zero border added to MNIST. Each spatial block uses \(2\times2\) patches and \(3\times3\) kernels. The channel caps are 6, 12 and 24, lowered to \(4C-1\) if necessary, giving 3, 11 and 24 on digits. The four blocks have 128, 192, 256 and 512 ReLU units per site. The forward fit uses 30 rounds per spatial block and 160 for the dense block. The gradient fit uses 60 epochs of Adam with a peak learning rate of 0.001 and batches of 256. The digit views use translations. The color views also allow flips, crops and color perturbations.
+
+For 8-NN we whiten on the fitting set and vote among the eight nearest training codes by cosine similarity, breaking ties by proximity. Relative squared error divides total squared error by the sum of squared deviations from the test mean image. CIFAR-100 reconstructions are clipped to the pixel range for the comparison with the autoencoders. Corruption errors use the first 1,024 digits and the original \(28\times28\) canvas. Missing-pixel errors use only hidden pixels.
+
+The 32-component Gaussian mixture uses full covariances with shrinkage toward the global covariance. It supports the digit modes independently of the sampler used for generation. The second sampler fits a small residual network by \href{https://arxiv.org/abs/2210.02747}{flow matching} on fixed codes, with 20,000 updates and 40 midpoint integration steps. On CIFAR-100 the fitting set for the flow includes horizontal reflections. We compare 10,000 generated images with the corresponding test set using Fréchet distance. On digits we use the penultimate features of a digit classifier with 98.47\% test accuracy. On CIFAR-100 we use Inception features. The two distances have different units, and lower values indicate closer feature moments.
+
+We chose the gradient loss on CIFAR-100 validation images, weighing classification and generation equally. The partner loss acts on all 256 whitened coordinates with temperature 0.15. In the squared-error runs its coefficient is relative to the total pixel variance. In the absolute-error runs the pixel term is mean absolute error on a scale from \(-2\) to \(2\). The wide model has 8.79 million trainable parameters and uses 100 epochs. All models of the same size train for the same number of epochs. Each entry uses 5,000 validation images and 5,000 generated samples.
+
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Size & Pixel loss / weight & 8-NN & FID \\
+\midrule
+Compact & Squared / 0.02 & 23.28\% & 100.70 \\
+Compact & Squared / 0.04 & 24.70\% & 108.88 \\
+Wide & Squared / 0.02 & 24.54\% & 104.59 \\
+Wide & Absolute / 0.02 & 23.32\% & 108.72 \\
+Wide & Absolute / 0.32 & 29.72\% & 341.28 \\
+\bottomrule
+\end{tabular}
+
+At weight 0.02 on the wide model, squared error does a little better on both measures. Increasing the partner weight under absolute error gains 6.40 percentage points but raises sample FID by more than 230. Even the reconstructions reach a FID of 302.14. Much of the failure is already visible before sampling any codes. In the compact model, doubling the partner weight gains 1.42 percentage points and costs 8.18 FID. We use the compact model with squared error and weight 0.02 on both datasets.
+
+The stronger convolutional baseline uses 100 epochs, absolute error, a partner weight of 0.32 through a separate projection head and an adversarial weight rising to 0.04. A coefficient on a learned projection has a different effect from the same coefficient on the coordinates used to reconstruct the image. Our choices draw on work on global and spatial information in \href{https://arxiv.org/abs/2512.15715}{Pixio} and \href{https://arxiv.org/abs/2610.36593}{WithinVAE}.
+
+\subsection{Can a patch use attention and still be invertible?}
+
+One way to model dependence between patches is to let each patch borrow a cue from a source patch. Given the shared latent grid, suppose source \(j\) for patch \(i\) has prior mass proportional to \(\exp B_{ij}\), with relative evidence \(\exp(q_i^\top k_j/\sqrt{r})\) in a head of width \(r\). Under squared error the best estimate of its cue is the conditional mean
+\[
+  \sum_j \operatorname{softmax}_j\left(B_{ij}+
+  q_i^\top k_j/\sqrt{r}\right)v_j .
+\]
+This choice of evidence supplies the attention rule. Dependence alone would allow many other rules. Shared functions of the preserved readings produce the queries, keys and values. The output moves each patch only in its complementary subspace. Thus the whole bend is invertible even though we never invert the attention matrix. Concatenating the final readings of the 16 patches gives one image code.
+
+We compared this \href{https://github.com/Axym-Labs/bender/blob/main/token_bender.py}{token model} with a transformer autoencoder of similar parameter count, using three blocks per direction. Each cell gives validation 8-NN accuracy and sample distance after 20 epochs. Here MNIST uses 64 coordinates and the mixture. The color datasets use 256 coordinates and 5,000 flow updates. These are separate comparisons from the test results above.
+
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Dataset & Token BENDER & Transformer AE \\
+\midrule
+MNIST & 96.27\% / 119.69 & 94.99\% / 227.65 \\
+CIFAR-100 & 20.56\% / 127.04 & 24.86\% / 185.83 \\
+Tiny ImageNet & 6.73\% / 193.65 & 9.18\% / 246.08 \\
+\bottomrule
+\end{tabular}
+
+The token model has lower sample distances in all three comparisons. The color samples remain indistinct. In particular, token BENDER's Tiny ImageNet accuracy was already 6.76\% at initialization with patch PCA. On CIFAR-100 it was 20.86\%. The trained model reconstructed color images better without improving those two readouts.
+
+\subsection{How strong is the transformer comparison?}
+
+A four-by-four grid of tokens leaves each output token responsible for the pixels of a relatively large patch. Both \href{https://arxiv.org/abs/2501.09755}{ViTok} and \href{https://arxiv.org/abs/2502.03444}{MAETok} train the decoder for a time with the encoder frozen. This gives us a way to ask how much the output stage alone can improve. Keeping the original transformer autoencoder's CIFAR-100 codes and draws fixed, we fine-tuned its decoder with a discriminator. Sample FID fell from 185.83 to 180.54. Training a new decoder that also uses attention at eight by eight brought it to 114.89. This changes capacity and training time as well as spatial resolution.
+
+For a stronger reference we use \href{https://arxiv.org/abs/2106.14881}{overlapping convolutions at the input} and \href{https://arxiv.org/abs/2102.07074}{progressively finer grids during generation}. Both directions have five transformer blocks operating at two resolutions. We use the pooled and spatial coordinates, training objective and flow of the stronger convolutional autoencoder. This \href{https://github.com/Axym-Labs/bender/blob/main/baselines/vision.py}{hybrid} is a more demanding baseline. On Tiny ImageNet it has 9.23 million parameters, compared with about one million in either pilot. On CIFAR-100 validation images after 30 epochs, with the same 5,000 flow updates as in the token comparison, it reaches 43.02\% and 60.03 FID. On Tiny ImageNet at epoch 20 of a 50-epoch schedule, the hybrid reaches 25.23\% and 101.12 FID on the same 9,999 internal validation images as the pilot. Its relative squared error is 39.82\%, up from 16.77\% for the small transformer. The favorable comparison for token BENDER on sample quality therefore depends heavily on the choice of baseline.
+
+With the full training budget and 20,000 flow updates, the hybrid reaches 48.88\% and 41.51 FID on the CIFAR-100 test set after 100 epochs. After 50 epochs at \(64\times64\) on Tiny ImageNet, it reaches 27.99\% and 78.63 FID on the official validation set. The convolutional reference reaches 27.91\% and 86.01 on that set. We use 10,000 images for each of these comparisons. The earlier token results use different evaluation sets and budgets.
+
+We can also hold the codes of the stronger transformer fixed. On Tiny ImageNet, ten more epochs of \href{https://github.com/Axym-Labs/bender/blob/main/refine_vision.py}{decoder training} with a fresh discriminator bring sample FID to 74.42. Adding a distance between the features of the original and the reconstruction in five layers of an ImageNet-trained AlexNet brings it to 67.84. This last result uses external supervision. Both refinements increase pixel error. The initial codes, their 8-NN accuracy and the distribution used to sample them are unchanged.
+
+\publicationfigure[\linewidth]
+  {figures/bender-vision.png}{/work/bender/vision.png}
+  {Real images, reconstructions and independent samples from the larger transformer autoencoder on CIFAR-100 and Tiny ImageNet.}
+  {The first ten observations, reconstructions and unconditional draws for the hybrid transformer. The last two rows decode the same ten sampled Tiny ImageNet codes after extra fitting, without and with the AlexNet feature loss.}
+
+Some contours sharpen in the last row. It remains difficult to name most of the objects. The scores tell us that a feature distribution is getting closer. The samples show how much of the problem is still open.
+\end{document}

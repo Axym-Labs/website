@@ -21,8 +21,8 @@ Labs</p></div></header>
 train an encoder to find a point on the surface that explains an observation, even
 when individual bends lose information.
 </p><!-- l. 28 --><p class='indent'>   Much of machine learning is empirical. We try an architecture, measure how
-well it works and refine it. A less explored question is how much of
-the architecture follows from a few assumptions. <a href='https://jmlr.org/papers/v23/21-0631.html'>ReduNet</a> and <a href='https://proceedings.neurips.cc/paper_files/paper/2023/hash/1e118ba9ee76c20df728b42a35fb4704-Abstract-Conference.html'>CRATE</a>
+well it works and refine it. A less explored question is how much of the
+architecture follows from a few assumptions. ReduNet <span class='cite'>[<a href='#Xredunet'>1</a>]</span> and CRATE <span class='cite'>[<a href='#Xcrate'>2</a>]</span>
 approach this question through objectives for representation learning.
 Here we start with a model of how observations arise. We assume that a
 low-dimensional source generates an image through successive embeddings
@@ -112,7 +112,7 @@ directions and weights. Once they are fixed, so is <span class='mathjax-inline'>
 familiar residual connection. For a general <span class='mathjax-inline'>\\(L\\)</span> the skip path can change
 dimension.
 <!-- l. 84 --></p><p class='indent'>   We compose these mean maps and supply the first one with a random code.
-Starting from the problem of restoring a corrupted image, <a href='https://doi.org/10.1109/CVPR.2014.349'>Schmidt and Roth</a>
+Starting from the problem of restoring a corrupted image, Schmidt and Roth <span class='cite'>[<a href='#Xshrinkage'>3</a>]</span>
                                                                      
 
                                                                      
@@ -131,8 +131,8 @@ coordinate in isolation.
 observe and <span class='mathjax-inline'>\\(Y\\)</span> the image we wish to predict, for example a clean image
 when <span class='mathjax-inline'>\\(X\\)</span> is noisy. Under squared error we would predict the conditional
 mean <span class='mathjax-inline'>\\(m(x)=\\mathbb E[Y\\mid X=x]\\)</span>. If the prediction must lie on the sheet, the best answer is a nearest
-point on the sheet to <span class='mathjax-inline'>\\(m(x)\\)</span>. This is the projection principle behind <a href='https://arxiv.org/abs/1508.02201'>extrinsic
-regression</a>. In ordinary reconstruction <span class='mathjax-inline'>\\(Y=X\\)</span>, so the point to project is simply
+point on the sheet to <span class='mathjax-inline'>\\(m(x)\\)</span>. This is the projection principle behind extrinsic
+regression <span class='cite'>[<a href='#Xextrinsic'>4</a>]</span>. In ordinary reconstruction <span class='mathjax-inline'>\\(Y=X\\)</span>, so the point to project is simply
 <span class='mathjax-inline'>\\(x\\)</span>.
 </p><!-- l. 96 --><p class='indent'>   <span class='pplb7t-x-x-109'>Which variable we average matters. </span>Suppose a symmetric source generates <span class='mathjax-inline'>\\(X=|Z|\\)</span>.
 Given <span class='mathjax-inline'>\\(X=2\\)</span>, the mean source position is zero. Decoding it gives zero. Either position <span class='mathjax-inline'>\\(2\\)</span>
@@ -159,11 +159,11 @@ current estimate is an approximation.
 <!-- l. 108 --></p><p class='indent'>   Three convolutional blocks share the same local rules across locations. A
 dense block with a nonlinear branch connects them to a code of 256 numbers. We
 assume that the mean maps are local and that the same rule applies at translated
-positions, the usual motivation for <a href='https://arxiv.org/abs/1602.07576'>convolutional weight sharing</a>. A single
+positions, the usual motivation for convolutional weight sharing <span class='cite'>[<a href='#Xconv'>5</a>]</span>. A single
 position can influence overlapping neighborhoods.
 </p><!-- l. 110 --><p class='indent'>   We favor bends near the center of the data and penalize sensitivity of the
 nonlinear response to perturbations propagated from earlier generative stages. A
-paired-view objective favors coordinates that retain information shared across
+contrastive objective <span class='cite'>[<a href='#Xsimclr'>6</a>]</span> favors coordinates that retain information shared across
 two views of the same example.
    
 </p>
@@ -171,7 +171,7 @@ two views of the same example.
 <!-- l. 114 --><p class='noindent'>Patches in an image may depend on a shared cause. Suppose a patch draws on
 one neighbor whose probability is proportional to the exponential of a scaled
 query–key inner product. The expected value vector under this distribution is
-<a href='https://arxiv.org/abs/1706.03762'>softmax attention</a>. We use that context to condition the local response.
+softmax attention <span class='cite'>[<a href='#Xattention'>7</a>]</span>. We use that context to condition the local response.
 Let <span class='mathjax-inline'>\\(h=x+a(x)\\)</span> be the input with its attention context added. With <span class='mathjax-inline'>\\(f\\)</span> denoting the
 feedforward branch, we compare two blocks, </p><div class='mathjax-block'>\\[ \\begin {aligned} \\text {BENDER}\\quad &amp;x+f(h),\\\\ \\text {Transformer AE}\\quad &amp;h+f(h). \\end {aligned} \\]</div><p> The second block gives attention
 a direct path to the output as well. We make this change in both the
@@ -191,10 +191,13 @@ autoencoder.
    <h2 class='sectionHead' id='what-do-we-get-from-the-fitted-sheet'>  <a id='x1-8000'></a>What do we get from the fitted sheet?</h2>
    
    <h3 class='subsectionHead' id='mnist'>  <a id='x1-9000'></a>MNIST</h3>
-<!-- l. 129 --><p class='noindent'>We first fit the compact model to unlabeled digits. Encoding an image and
-decoding its coordinates loses 1.20% of the pixel variance. A vote among the
-eight nearest training codes classifies 97.28% of the validation digits correctly.
-Labels enter only at evaluation.
+<!-- l. 129 --><p class='noindent'>Pixio <span class='cite'>[<a href='#Xpixio'>8</a>]</span> learns visual representations by predicting masked pixels. WithinVAE
+<span class='cite'>[<a href='#Xwithinvae'>9</a>]</span> uses self-distillation to improve the representation inside an autoencoder.
+Here we ask how well the same code supports recognition and generation. We
+first fit the compact model to unlabeled digits. Encoding an image and decoding
+its coordinates loses 1.20% of the pixel variance. A vote among the eight nearest
+training codes classifies 97.28% of the validation digits correctly. Labels enter
+only at evaluation.
 <a id='x1-9001r2'></a>
 </p>
    <figure class='publication-figure'><img alt='Ten validation digits in six rows showing inputs, reconstructions, noisy digits, denoised digits, masked digits and completed digits.' decoding='async' loading='lazy' src='/work/bender/digits.png' /><figcaption><span class='pplb7t-x-x-109'>Figure 2. </span>Each column starts from one of the first ten validation images.
@@ -217,22 +220,22 @@ image.
    <figure class='publication-figure'><img alt='Twenty decoded samples from a Gaussian mixture above twenty from a learned flow.' decoding='async' loading='lazy' src='/work/bender/digit-draws.png' /><figcaption><span class='pplb7t-x-x-109'>Figure 3. </span>The decoder is identical in all four rows. Only the distribution from
 which we draw its inputs changes.</figcaption></figure>
 <!-- l. 145 --><p class='indent'>   To generate a digit, sample a position and decode it. The distribution of
-positions matters a great deal. Replacing the mixture with a learned flow reduces
-the Fréchet distance in a digit classifier’s feature space from 140.1 to 26.3. Two
-equally sized sets of real digits give 0.86. Even for handwritten digits, the
-distribution we need for sampling appears more complicated than we had
-hoped.
-   
+positions matters a great deal. Replacing the mixture with a flow trained by flow
+matching <span class='cite'>[<a href='#Xflow'>10</a>]</span> reduces the Fréchet distance in a digit classifier’s feature space
+from 140.1 to 26.3. Two equally sized sets of real digits give 0.86. Even for
+handwritten digits, the distribution we need for sampling appears more
+complicated than we had hoped.
                                                                      
 
                                                                      
+   
 </p>
    <h3 class='subsectionHead' id='cifar'>  <a id='x1-10000'></a>CIFAR-100</h3>
 <!-- l. 149 --><p class='noindent'>We use the same compact setup on natural images. We also train the two
 transformers with the same initialization, parameter count, data, losses and
 training budget. Each model produces 256 coordinates. We label the two
 BENDER variants by their architecture, Conv and ViT. Error is the fraction of
-pixel variance lost. Lower sample FID indicates closer agreement with real
+pixel variance lost. Lower sample FID <span class='cite'>[<a href='#Xfid'>11</a>]</span> indicates closer agreement with real
 images in the evaluation feature space.
 <a id='x1-10001r4'></a>
 </p>
@@ -262,12 +265,12 @@ samples still lack a recognizable subject.</figcaption></figure>
 the image, or the encoder may have chosen the wrong point on it. We can
 separate part of the second effect by holding the sheet fixed and moving only the
 position, starting at the encoder’s estimate. We measure the pixel loss used in
-each fit, mean squared error for Conv and mean absolute error for both
-transformers. We compare the initial loss to the best loss reached within 32
-steps.
                                                                      
 
                                                                      
+each fit, mean squared error for Conv and mean absolute error for both
+transformers. We compare the initial loss to the best loss reached within 32
+steps.
 </p>
    <div class='tabular'>
  <table class='tabular' id='TBL-2'><colgroup id='TBL-2-1g'><col id='TBL-2-1' /><col id='TBL-2-2' /><col id='TBL-2-3' /><col id='TBL-2-4' /></colgroup><tr id='TBL-2-1-' style='vertical-align:baseline;'><td class='td01' id='TBL-2-1-1' style='white-space:normal; text-align:left;'>Model   </td><td class='td11' id='TBL-2-1-2' style='white-space:normal; text-align:right;'>  Initial  </td><td class='td11' id='TBL-2-1-3' style='white-space:normal; text-align:right;'>    Best  </td><td class='td10' id='TBL-2-1-4' style='white-space:normal; text-align:right;'>  Drop</td>
@@ -301,17 +304,17 @@ here.
 </p>
    <h2 class='sectionHead' id='appendix'>  <a id='x1-13000'></a>Appendix</h2>
    
-   <h3 class='subsectionHead' id='the-gaussian-calculation'>  <a id='x1-14000'></a>The Gaussian calculation</h3>
                                                                      
 
                                                                      
+   <h3 class='subsectionHead' id='the-gaussian-calculation'>  <a id='x1-14000'></a>The Gaussian calculation</h3>
 <!-- l. 199 --><p class='noindent'>Put <span class='mathjax-inline'>\\(u=\\phi (Wt-c)\\)</span>. The reference contributes a quadratic cost for <span class='mathjax-inline'>\\(d\\)</span> and each measurement a
 quadratic cost for its discrepancy. For a fixed <span class='mathjax-inline'>\\(t\\)</span>, take <span class='mathjax-inline'>\\(p(d\\mid t)\\propto \\exp (-E(d))\\)</span> and normalize over <span class='mathjax-inline'>\\(d\\)</span>. With <span class='mathjax-inline'>\\(\\|r\\|_M^2=r^\\top M r\\)</span>,
 the total cost satisfies </p><div class='mathjax-block'>\\[ 2E(d)=\\|d\\|_P^2+\\|Ad-u\\|_\\Lambda ^2. \\]</div><p> Write <span class='mathjax-inline'>\\(H=P+A^\\top \\Lambda A\\)</span> and <span class='mathjax-inline'>\\(k=A^\\top \\Lambda u\\)</span>. Expanding the second term gives </p><div class='mathjax-block'>\\[ 2E(d)=d^\\top H d-2d^\\top k+\\|u\\|_\\Lambda ^2. \\]</div><p> Completing
 the square gives covariance <span class='mathjax-inline'>\\(H^{-1}\\)</span> and mean <span class='mathjax-inline'>\\(Vu\\)</span>, with <span class='mathjax-inline'>\\(V=H^{-1}A^\\top \\Lambda \\)</span>. This is a product of Gaussian
-factors on a shared variable, a setting also discussed by <a href='https://arxiv.org/abs/2010.03505'>Pignat, Silvério and
-Calinon</a>. We fit <span class='mathjax-inline'>\\(V\\)</span> directly. For any <span class='mathjax-inline'>\\(V\\)</span>, take <span class='mathjax-inline'>\\(\\lambda &gt;\\|V\\|_2^2\\)</span>, <span class='mathjax-inline'>\\(\\Lambda =\\lambda I\\)</span>, <span class='mathjax-inline'>\\(A=V^\\top /\\lambda \\)</span> and <span class='mathjax-inline'>\\(P=I-VV^\\top /\\lambda \\)</span>. Then <span class='mathjax-inline'>\\(P\\succ 0\\)</span> and <span class='mathjax-inline'>\\(H=I\\)</span>. Requiring locality of <span class='mathjax-inline'>\\(V\\)</span>
-is an extra assumption since the inverse of a sparse precision matrix can be
+factors on a shared variable, a setting also discussed by Pignat, Silvério and
+Calinon <span class='cite'>[<a href='#Xpoe'>12</a>]</span>. We fit <span class='mathjax-inline'>\\(V\\)</span> directly. For any <span class='mathjax-inline'>\\(V\\)</span>, take <span class='mathjax-inline'>\\(\\lambda &gt;\\|V\\|_2^2\\)</span>, <span class='mathjax-inline'>\\(\\Lambda =\\lambda I\\)</span>, <span class='mathjax-inline'>\\(A=V^\\top /\\lambda \\)</span> and <span class='mathjax-inline'>\\(P=I-VV^\\top /\\lambda \\)</span>. Then <span class='mathjax-inline'>\\(P\\succ 0\\)</span> and <span class='mathjax-inline'>\\(H=I\\)</span>. Requiring locality
+of <span class='mathjax-inline'>\\(V\\)</span> is an extra assumption since the inverse of a sparse precision matrix can be
 dense.
 <!-- l. 209 --></p><p class='indent'>   The experiments compose deterministic mean responses. If we sampled a
 displacement at every stage, composing the means would generally give a
@@ -338,11 +341,11 @@ training codes and use cosine similarity for eight-neighbor classification.
 Variance lost is total squared error divided by total variation about the
 validation mean image. We clip the CIFAR-100 reconstructions to the display
 range for that measurement.
-</p><!-- l. 227 --><p class='indent'>   The compact networks use three local stages and one dense stage with 512
-nonlinear units. We zero-pad digits to <span class='mathjax-inline'>\\(32\\times 32\\)</span>. We train for ten epochs with relative
                                                                      
 
                                                                      
+</p><!-- l. 227 --><p class='indent'>   The compact networks use three local stages and one dense stage with 512
+nonlinear units. We zero-pad digits to <span class='mathjax-inline'>\\(32\\times 32\\)</span>. We train for ten epochs with relative
 squared error, the two geometric penalties and a contrastive loss on whitened
 codes with weight 0.02. On digits, paired views are translations. Color views also
 use reflections, crops and color perturbations.
@@ -355,10 +358,11 @@ small classifier trained separately for evaluation.
 </p><!-- l. 231 --><p class='indent'>   The transformers have two attention blocks at <span class='mathjax-inline'>\\(8\\times 8\\)</span> and three at <span class='mathjax-inline'>\\(4\\times 4\\)</span> in each direction.
 Each encoder–decoder pair has 9,203,971 parameters. Training lasts 30 epochs
 with absolute pixel error, a contrastive loss of weight 0.32 through a temporary
-head on all coordinates and a discriminator on reconstructions with weight
-rising to 0.04. Sampling uses a flow trained on codes of training images and their
-reflections. We use 5,000 flow updates and one draw per validation image.
-CIFAR-100 FID uses <a href='https://github.com/mseitzer/pytorch-fid'>Inception features</a>. Its units differ from those of the digit
+head on all coordinates and a discriminator on reconstructions with
+weight rising to 0.04. Sampling uses a flow trained on codes of training
+images and their reflections. We use 5,000 flow updates and one draw
+per validation image. We compute CIFAR-100 FID with the PyTorch
+implementation by Seitzer <span class='cite'>[<a href='#Xfidcode'>13</a>]</span>. Its units differ from those of the digit
 score.
 </p><!-- l. 233 --><p class='indent'>   For the projection check we use every CIFAR-100 validation image, with the
 decoder in evaluation mode. We optimize each code in units of its training
@@ -366,6 +370,61 @@ standard deviations, using Adam at learning rate 0.05 for 32 steps. We report th
 best pixel loss reached for each image, averaged over images, in units where the
 input ranges from zero to one. Decoder outputs remain unclipped. These refined
 codes enter no other result.
+   
 </p>
+   <h2 class='likesectionHead' id='references'>  <a id='x1-17000'></a>References</h2>
+<!-- l. 235 --><p class='noindent'>
+     </p><section class='thebibliography' role='doc-bibliography'><dl><dt>
+  [1]</dt><dd><a id='Xredunet'></a>K. H. R. Chan, Y. Yu, C. You, H. Qi, J. Wright and Y. Ma. <a href='https://jmlr.org/papers/v23/21-0631.html'>ReduNet:
+     A White-box Deep Network from the Principle of Maximizing Rate
+     Reduction</a>. <span class='pplri7t-x-x-109'>Journal of Machine Learning Research</span>, 23(114), 2022.
+     </dd><dt>
+  [2]</dt><dd><a id='Xcrate'></a>Y. Yu, S. Buchanan, D. Pai, T. Chu, Z. Wu, S. Tong, B. Haeffele and
+                                                                     
+
+                                                                     
+     Y. Ma. <a href='https://proceedings.neurips.cc/paper_files/paper/2023/hash/1e118ba9ee76c20df728b42a35fb4704-Abstract-Conference.html'>White-Box Transformers via Sparse Rate Reduction</a>. <span class='pplri7t-x-x-109'>NeurIPS</span>,
+     2023.
+     </dd><dt>
+  [3]</dt><dd><a id='Xshrinkage'></a>U.   Schmidt   and   S.   Roth.   <a href='https://doi.org/10.1109/CVPR.2014.349'>Shrinkage   Fields   for   Effective   Image
+     Restoration</a>. <span class='pplri7t-x-x-109'>CVPR</span>, 2014.
+     </dd><dt>
+  [4]</dt><dd><a id='Xextrinsic'></a>L.  Lin,  B.  St.  Thomas,  H.  Zhu  and  D.  B.  Dunson.  <a href='https://arxiv.org/abs/1508.02201'>Extrinsic  Local
+     Regression on Manifold-Valued Data</a>. <span class='pplri7t-x-x-109'>Journal of the American Statistical
+     Association</span>, 112, 2017.
+     </dd><dt>
+  [5]</dt><dd><a id='Xconv'></a>T.   S.   Cohen   and   M.   Welling.   <a href='https://proceedings.mlr.press/v48/cohenc16.html'>Group   Equivariant   Convolutional
+     Networks</a>. <span class='pplri7t-x-x-109'>ICML</span>, 2016.
+     </dd><dt>
+  [6]</dt><dd><a id='Xsimclr'></a>T.   Chen,   S.   Kornblith,   M.   Norouzi   and   G.   Hinton.   <a href='https://proceedings.mlr.press/v119/chen20j.html'>A   Simple
+     Framework for Contrastive Learning of Visual Representations</a>. <span class='pplri7t-x-x-109'>ICML</span>,
+     2020.
+     </dd><dt>
+  [7]</dt><dd><a id='Xattention'></a>A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez,
+     Ł. Kaiser and I. Polosukhin. <a href='https://arxiv.org/abs/1706.03762'>Attention Is All You Need</a>. <span class='pplri7t-x-x-109'>NeurIPS</span>, 2017.
+     </dd><dt>
+  [8]</dt><dd><a id='Xpixio'></a>L.  Yang,  S.-W.  Li,  Y.  Li,  X.  Lei,  D.  Wang,  A.  Mohamed,  H.  Zhao
+     and  H.  Xu.  <a href='https://arxiv.org/abs/2512.15715'>In  Pursuit  of  Pixel  Supervision  for  Visual  Pre-training</a>.
+     arXiv:2512.15715, 2025.
+     </dd><dt>
+  [9]</dt><dd><a id='Xwithinvae'></a>Y.   Ji,   J.   Wang,   T.   Jin,   L.   Ma,   H.   Huang,   C.   Zhang   and   X.
+     Li.  <a href='https://arxiv.org/abs/2610.36593'>WithinVAE:  Compact  Visual  Autoencoding  with  Self-Distilled
+     Semantics</a>. arXiv:2610.36593, 2026.
+     </dd><dt>
+ [10]</dt><dd><a id='Xflow'></a>Y. Lipman, R. T. Q. Chen, H. Ben-Hamu, M. Nickel and M. Le. <a href='https://arxiv.org/abs/2210.02747'>Flow
+     Matching for Generative Modeling</a>. <span class='pplri7t-x-x-109'>ICLR</span>, 2023.
+     </dd><dt>
+ [11]</dt><dd><a id='Xfid'></a>M. Heusel, H. Ramsauer, T. Unterthiner, B. Nessler and S. Hochreiter.
+     <a href='https://proceedings.neurips.cc/paper_files/paper/2017/hash/8a1d694707eb0fefe65871369074926d-Abstract.html'>GANs Trained by a Two Time-Scale Update Rule Converge to a Local
+     Nash Equilibrium</a>. <span class='pplri7t-x-x-109'>NeurIPS</span>, 2017.
+                                                                     
+
+                                                                     
+     </dd><dt>
+ [12]</dt><dd><a id='Xpoe'></a>E.  Pignat,  J.  Silvério  and  S.  Calinon.  <a href='https://arxiv.org/abs/2010.03505'>Learning  from  Demonstration
+     Using  Products  of  Experts:  Applications  to  Manipulation  and  Task
+     Prioritization</a>. <span class='pplri7t-x-x-109'>The International Journal of Robotics Research</span>, 41, 2022.
+     </dd><dt>
+ [13]</dt><dd><a id='Xfidcode'></a>M. Seitzer. <a href='https://github.com/mseitzer/pytorch-fid'>pytorch-fid: FID Score for PyTorch</a>. Version 0.3.0, 2020.</dd></dl></section>
 </div>
 `;export{e as default};

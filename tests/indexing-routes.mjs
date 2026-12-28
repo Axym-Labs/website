@@ -14,6 +14,7 @@ const routes = [
   "/work/axosim-fly-geometry/",
   "/work/hierarchical-data-hypothesis/",
   "/work/kpsa-class-sensitivity/",
+  "/work/three-probability-distributions/",
   "/work/axobench-leaderboard/",
   "/work/qwen-sensitivity-hubs/",
   "/work/kpsa/",

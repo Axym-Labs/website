@@ -33,7 +33,7 @@
       "title": "BENDER — Autoencoders from Bent Sheets",
       "eyebrow": "REPRESENTATION LEARNING",
       "category": "update",
-      "summary": "If a low-dimensional distribution reaches image space through a sequence of expansions and bends, what should its encoder look like? We derive a residual autoencoder, fit it by two routes, and use the same decoder to reconstruct, complete and generate images.",
+      "summary": "How much of a residual autoencoder follows from a model of how data arises? We derive a decoder from simultaneous bends, examine what the encoder can recover, and test the resulting models on MNIST and CIFAR-100.",
       "date": "2026-12-28",
       "url": "https://axym.org/work/bender/"
     },

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <title>Estimating the diagonal Fisher from a smaller donor model</title>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0 0 7 3.5 0 7Z" fill="#273443"/>
+    </marker>
+    <g id="layer" stroke="#006f71" stroke-width="4">
+      <rect width="286" height="110" rx="14" fill="#edf6f5"/>
+      <path d="M0 55H286"/>
+      <g fill="#fff">
+        <rect x="48" y="21" width="80" height="68" rx="7"/>
+        <rect x="170" y="21" width="80" height="68" rx="7"/>
+      </g>
+      <g fill="#006f71"><circle cx="23" cy="55" r="6"/><circle cx="149" cy="55" r="6"/></g>
+    </g>
+    <pattern id="grid" width="52" height="52" patternUnits="userSpaceOnUse">
+      <path d="M0 52V0H52" fill="none" stroke="#bca4d4" stroke-width="5"/>
+    </pattern>
+  </defs>
+  <g fill="none" stroke="#273443" stroke-width="6" marker-end="url(#arrow)">
+    <path d="M380 290H449V504H567"/>
+    <path d="M380 718H449V504H567"/>
+    <path d="M380 504H567"/>
+    <path d="M851 504H971"/>
+    <path d="M1026 300V449"/>
+    <path d="M1080 504H1191"/>
+  </g>
+  <use href="#layer" x="94" y="235"/>
+  <use href="#layer" x="94" y="449"/>
+  <use href="#layer" x="94" y="663"/>
+  <rect x="576" y="398" width="275" height="212" fill="#f7f4fa" stroke="#75449b" stroke-width="5" rx="16"/>
+  <rect x="850" y="170" width="352" height="130" fill="#fcf5ee" stroke="#a14e03" stroke-width="5" rx="16"/>
+  <circle cx="1026" cy="504" r="46" stroke="#273443" stroke-width="6" fill="#fff"/>
+  <circle cx="1026" cy="504" r="12" fill="#273443"/>
+  <g transform="translate(1221 374)">
+    <path fill="#3f007d" d="M0 0h52v52H0zM52 52h52v52H52zM104 104h52v52H104zM156 156h52v52H156zM208 208h52v52H208z"/>
+    <rect width="260" height="260" fill="url(#grid)" stroke="#bca4d4" stroke-width="2"/>
+    <path d="M4 -16H-15V276H4M256 -16H275V276H256" stroke="#273443" stroke-width="7" fill="none"/>
+  </g>
+  <g text-anchor="middle" font-family="Georgia, serif" font-size="54">
+    <text x="237" y="173" fill="#006f71">Donor layers</text>
+    <text x="714" y="487" fill="#3f007d">Activation<tspan x="714" dy="61">energy</tspan></text>
+    <text x="1026" y="253" fill="#a14e03">Calibration</text>
+    <text x="1351" y="737" fill="#3f007d">Diagonal EF</text>
+  </g>
+</svg>

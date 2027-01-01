@@ -17,7 +17,10 @@ content_format: html
 <div class="latex-publication">
 <header class='publication-head'> <div class='publication-title-block'><h1 class='publication-title'>Platonic Fisher Atlas: A Large Model’s Fisher from a Small Model</h1><p class='publication-authors'>Davide
 Wiest</p><p class='publication-affiliations'>Axym Labs</p></div></header>
-<!-- l. 27 --><p class='noindent'>We estimate the Fisher information of a large language model on a set of texts
+   <aside class='publication-version-note'><span class='pplb7t-x-x-109'>Newer version. </span>The <a href='/work/platonic-fisher-atlas/'>Platonic Fisher Atlas preprint</a> revises the estimator
+and extends the original Qwen3 experiments to Qwen3.5 and DINOv3.
+</aside>
+<!-- l. 40 --><p class='indent'>   We estimate the Fisher information of a large language model on a set of texts
 without running the large model on these texts. A much smaller model reads
 them instead: for Qwen3-4B this is Qwen3-0.6B, which is about seven times
 smaller <span class='cite'>[<a href='#Xqwen3'>1</a>]</span>. The estimator builds on the platonic representation hypothesis <span class='cite'>[<a href='#Xprh'>2</a>]</span>.
@@ -26,7 +29,7 @@ small model’s states can stand in for those of the large model, and they
 determine the part of the Fisher that depends on the texts. To our knowledge,
 this is the first estimate of a model’s Fisher that is obtained from a different,
 smaller model.
-</p><!-- l. 29 --><p class='indent'>   On sets of 64 texts from ten corpora, the estimate has a rank correlation of
+</p><!-- l. 42 --><p class='indent'>   On sets of 64 texts from ten corpora, the estimate has a rank correlation of
 0.68 with the exact Fisher of Qwen3-4B over its 350,208 MLP features,
 compared with 0.48 for a generic Fisher of the large model and 0.81 for the
 exact Fisher of a second sample of the task. From four texts or fewer it is
@@ -35,7 +38,7 @@ methods that use it in place of the exact Fisher keep most of their effect: 89%
 of the gain of a Fisher mask in sparse fine-tuning, 83% to 97% of the
 forgetting in unlearning, and 73% of what Fisher merging adds to plain
 averaging.
-</p><!-- l. 31 --><p class='indent'>   The design follows from what carries over between the two models.
+</p><!-- l. 44 --><p class='indent'>   The design follows from what carries over between the two models.
 Hidden states do, the directions of backpropagated errors do not, and the
 energy of the gradients does in part. The estimator therefore takes the
 forward half of the Fisher from the small model and the backward half from
@@ -54,7 +57,7 @@ large model.</figcaption></figure>
 
                                                                      
    <h2 class='sectionHead' id='definition'>  <a id='x1-1000'></a>Definition</h2>
-<!-- l. 41 --><p class='noindent'>The Fisher here is the one that structured methods use. Every MLP feature <span class='mathjax-inline'>\\(j\\)</span> of the
+<!-- l. 54 --><p class='noindent'>The Fisher here is the one that structured methods use. Every MLP feature <span class='mathjax-inline'>\\(j\\)</span> of the
 large model has a gain <span class='mathjax-inline'>\\(m_j\\)</span> that multiplies its activation, and the Fisher of a set of
 texts is the mean over the texts of the squared gradient of the loss with respect to <span class='mathjax-inline'>\\(m_j\\)
 </span><span class='cite'>[<a href='#Xtheis2018'>5</a>, <a href='#Xkwon2022'>6</a>]</span>. This gradient is a sum over positions of the feature’s activation
@@ -63,7 +66,7 @@ and a backward factor. The <a href='https://axym.org/work/fisher-atlas/'>Fisher 
 every feature once, measured on generic text, and estimates the Fisher of
 any set of texts as <span class='mathjax-inline'>\\(\\hat F_j=A_j\\,b_j\\)</span>, where <span class='mathjax-inline'>\\(A_j\\)</span> is the activation energy of the feature on the
 set.
-</p><!-- l. 43 --><p class='indent'>   The platonic variant obtains <span class='mathjax-inline'>\\(A_j\\)</span> without the large model’s forward pass. The
+</p><!-- l. 56 --><p class='indent'>   The platonic variant obtains <span class='mathjax-inline'>\\(A_j\\)</span> without the large model’s forward pass. The
 small model reads the texts, linear maps carry its hidden states into the large
 model’s space, and the large model’s own weights turn the mapped states into
 the activations of its features, which gives <span class='mathjax-inline'>\\(\\hat A_j\\)</span> and the estimate <span class='mathjax-inline'>\\(\\hat F_j=\\hat A_j\\,b_j\\)</span>. The maps are ridge
@@ -73,7 +76,7 @@ atlas.
    
 </p>
    <h2 class='sectionHead' id='results'>  <a id='x1-2000'></a>Results</h2>
-<!-- l. 47 --><p class='noindent'>The sets come from ten corpora that resemble the data of Fisher applications:
+<!-- l. 60 --><p class='noindent'>The sets come from ten corpora that resemble the data of Fisher applications:
 Python problems (MBPP), fictitious-author questions for unlearning (TOFU),
 hazardous-knowledge questions (WMDP-bio), sentiment classification (SST-2),
 natural language inference in English (MNLI) and German (XNLI), news (AG
@@ -86,10 +89,10 @@ other.
      <ul class='itemize1'>
      <li class='itemize'><span class='pplb7t-x-x-109'>The  estimate  recovers  most  of  what  is  specific  to  a  task.  </span>Its  rank
      correlation  with  the  exact  Fisher  is  0.68  over  all  features,  where  a
-     generic Fisher of the large model reaches 0.48 and the exact Fisher
                                                                      
 
                                                                      
+     generic Fisher of the large model reaches 0.48 and the exact Fisher
      of 64 other texts of the same task 0.81. Within single layers the three
      values are 0.56, 0.36 and 0.75.
      </li>
@@ -143,7 +146,7 @@ fine-tuning uses a random mask.</figcaption></figure>
 </tr><tr id='TBL-1-5-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-5-1' style='white-space:normal; text-align:left;'>Unlearning <span class='mathjax-inline'>\\(\\uparrow \\)</span>                            </td><td class='td11' id='TBL-1-5-2' style='white-space:normal; text-align:right;'>  0.86  </td><td class='td11' id='TBL-1-5-3' style='white-space:normal; text-align:right;'>  <span class='pplb7t-x-x-109'>0.83  </span></td><td class='td11' id='TBL-1-5-4' style='white-space:normal; text-align:right;'>       1.28  </td><td class='td11' id='TBL-1-5-5' style='white-space:normal; text-align:right;'>    0.03  </td><td class='td10' id='TBL-1-5-6' style='white-space:normal; text-align:right;'>        –</td>
 </tr><tr id='TBL-1-6-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-6-1' style='white-space:normal; text-align:left;'>Merging <span class='mathjax-inline'>\\(\\uparrow \\)</span>                                 </td><td class='td11' id='TBL-1-6-2' style='white-space:normal; text-align:right;'>  0.23  </td><td class='td11' id='TBL-1-6-3' style='white-space:normal; text-align:right;'>  <span class='pplb7t-x-x-109'>0.20  </span></td><td class='td11' id='TBL-1-6-4' style='white-space:normal; text-align:right;'>       0.19  </td><td class='td11' id='TBL-1-6-5' style='white-space:normal; text-align:right;'>       –  </td><td class='td10' id='TBL-1-6-6' style='white-space:normal; text-align:right;'>     0.13</td>
 </tr></table>                                                   </div>
-<!-- l. 87 --><p class='indent'>   Table 1: Fisher methods on Qwen3-4B with different scores in place of the
+<!-- l. 100 --><p class='indent'>   Table 1: Fisher methods on Qwen3-4B with different scores in place of the
 Fisher, as means over the ten tasks. Pruning: loss increase after removing 30% of
 the features. Unlearning: loss increase on the forget task at a cost of 0.02 nats on
 the other tasks. Merging: loss reduction kept after merging ten models.
@@ -155,7 +158,7 @@ pass.
    <h2 class='sectionHead' id='the-design-of-the-estimator'>  <a id='x1-3000'></a>The design of the estimator</h2>
    
    <h3 class='subsectionHead' id='states-transfer-between-models-error-directions-do-not'>  <a id='x1-4000'></a>States transfer between models, error directions do not</h3>
-<!-- l. 93 --><p class='noindent'>The platonic representation hypothesis states that models trained on
+<!-- l. 106 --><p class='noindent'>The platonic representation hypothesis states that models trained on
 different data and objectives converge to a shared representation <span class='cite'>[<a href='#Xprh'>2</a>]</span>.
 For language models a rotation and one scale already align the hidden
 states of two models well enough to swap them <span class='cite'>[<a href='#Xplatoskey'>4</a>]</span>. We measured this
@@ -174,7 +177,7 @@ error.
 scale and the same quantities of Qwen3-0.6B, at the prediction position of
 held-out Wikipedia contexts, for the best-matching block of the small model.
 Hidden states are centered.</figcaption></figure>
-<!-- l. 101 --><p class='indent'>   The hypothesis thus holds for the forward half of a gradient and fails for the
+<!-- l. 114 --><p class='indent'>   The hypothesis thus holds for the forward half of a gradient and fails for the
 backward half. The signed gradient of a model is therefore out of reach from
 another model. A Fisher needs less, since it consists of squared gradients, in
 which the backward half enters only through its energy, and the atlas supplies
@@ -182,7 +185,7 @@ this energy from the large model itself.
    
 </p>
    <h3 class='subsectionHead' id='gradient-energy-transfers-as-well'>  <a id='x1-5000'></a>Gradient energy transfers as well</h3>
-<!-- l. 105 --><p class='noindent'>The directions of backpropagated errors do not transfer between models, but
+<!-- l. 118 --><p class='noindent'>The directions of backpropagated errors do not transfer between models, but
 their energy does. We predict the Fisher mass of every layer of Qwen3-4B on a
 set of 64 texts, that is the sum of the Fisher over the layer’s features, with a
 log-linear model that is fit on generic text. The generic mean is off by a typical
@@ -191,7 +194,7 @@ the energies of its backward pass it is 1.27. For the total mass of a set the fa
 are 1.91, 1.50 and 1.22. The small model’s gradients therefore predict how
 much gradient a set of texts sends to each layer of a model seven times
 larger.
-</p><!-- l. 107 --><p class='indent'>   Which features inside a layer receive this gradient is decided by the forward
+</p><!-- l. 120 --><p class='indent'>   Which features inside a layer receive this gradient is decided by the forward
 half, and the ranking of features is what pruning, unlearning, merging and
 sparse fine-tuning use. For these, the forward pass of the small model is
 sufficient, and its backward pass is an option when a use needs the absolute
@@ -202,7 +205,7 @@ scale of the Fisher.
 
                                                                      
    <h3 class='subsectionHead' id='better-maps-give-a-better-estimate'>  <a id='x1-6000'></a>Better maps give a better estimate</h3>
-<!-- l. 111 --><p class='noindent'>The maps are the only part of the estimate that the large model’s own forward
+<!-- l. 124 --><p class='noindent'>The maps are the only part of the estimate that the large model’s own forward
 pass does not share. In layers 2 to 4 they explain between 95% and 97% of the
 variance of the large model’s MLP inputs, and the estimate is as accurate there as
 a second exact Fisher. In layers 9 to 22 they explain between 52% and 63%, and
@@ -215,7 +218,7 @@ maps.
    
 </p>
    <h3 class='subsectionHead' id='runtime'>  <a id='x1-7000'></a>Runtime</h3>
-<!-- l. 115 --><p class='noindent'>We measured all costs on one RTX 5090 in 16-bit precision, for texts of up to
+<!-- l. 128 --><p class='noindent'>We measured all costs on one RTX 5090 in 16-bit precision, for texts of up to
 128 tokens and at the fastest batch size of each pass. Exact gradients of
 Qwen3-4B take 13.0 ms per text. The estimate takes 2.7 ms, a factor of 4.8, of
 which 0.6 ms are the forward pass of Qwen3-0.6B and the rest evaluates
@@ -226,13 +229,13 @@ texts.
    
 </p>
    <h3 class='subsectionHead' id='relationship-to-other-estimators'>  <a id='x1-8000'></a>Relationship to other estimators</h3>
-<!-- l. 119 --><p class='noindent'><span class='pplb7t-x-x-109'>KPSA and the Fisher atlas. </span>KPSA estimates an input’s normalized sensitivity
+<!-- l. 132 --><p class='noindent'><span class='pplb7t-x-x-109'>KPSA and the Fisher atlas. </span>KPSA estimates an input’s normalized sensitivity
 profile by kernel regression over stored source profiles in a query space <span class='cite'>[<a href='#Xkpsa'>3</a>]</span>. The
 Fisher atlas keeps the amortization and restricts it to the backward factor of the
 Fisher, and the forward factor is computed on the new inputs. The platonic
 variant in this update moves this forward computation to a different
 model.
-</p><!-- l. 121 --><p class='indent'>   <span class='pplb7t-x-x-109'>Perturbation-based estimators. </span>The Fisher can be estimated from
+</p><!-- l. 134 --><p class='indent'>   <span class='pplb7t-x-x-109'>Perturbation-based estimators. </span>The Fisher can be estimated from
 loss values alone by simultaneous perturbation <span class='cite'>[<a href='#Xspall2005'>9</a>]</span>, and zeroth-order
 fine-tuning uses the same differences as gradient estimates <span class='cite'>[<a href='#Xmezo'>10</a>]</span>. These
 estimators need many perturbed forward passes of the model itself to
@@ -241,7 +244,7 @@ estimators need many perturbed forward passes of the model itself to
                                                                      
 resolve single features, whereas our estimate needs one pass of a smaller
 model.
-</p><!-- l. 123 --><p class='indent'>   <span class='pplb7t-x-x-109'>Activation-based scores. </span>Pruning and merging methods use squared
+</p><!-- l. 136 --><p class='indent'>   <span class='pplb7t-x-x-109'>Activation-based scores. </span>Pruning and merging methods use squared
 activations with weight norms as importance scores <span class='cite'>[<a href='#Xwanda'>7</a>, <a href='#Xregmean'>8</a>]</span>. The atlas adds the
 calibration across layers that such scores lack. In sparse fine-tuning, a mask
 chosen with an activation score from the large model’s own forward pass
@@ -269,7 +272,7 @@ activation score raises the loss by 4.9 nats where the estimate raises it by
 
                                                                      
    <h2 class='likesectionHead' id='references'>  <a id='x1-10000'></a>References</h2>
-<!-- l. 134 --><p class='noindent'>
+<!-- l. 147 --><p class='noindent'>
      </p><section class='thebibliography' role='doc-bibliography'><dl><dt>
   [1]</dt><dd><a id='Xqwen3'></a>Qwen Team. <a href='https://arxiv.org/abs/2505.09388'>Qwen3 Technical Report</a>. arXiv:2505.09388, 2025.
      </dd><dt>

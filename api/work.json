@@ -11,6 +11,15 @@
       "url": "https://axo.axym.org"
     },
     {
+      "slug": "platonic-fisher-atlas",
+      "title": "Platonic Fisher Atlases Enable Novel Applications of the Platonic Representation Hypothesis",
+      "eyebrow": "PARAMETER SENSITIVITY",
+      "category": "research",
+      "summary": "We use a smaller model's hidden states to estimate the empirical Fisher of a larger model. The resulting scores guide pruning, sparse fine-tuning and model merging in language models, but pruning with them substantially reduces accuracy in vision.",
+      "date": "2026-12-31",
+      "url": "https://axym.org/work/platonic-fisher-atlas/"
+    },
+    {
       "slug": "fisher-from-a-small-model",
       "title": "Platonic Fisher Atlas: A Large Model's Fisher from a Small Model",
       "eyebrow": "PARAMETER SENSITIVITY",

@@ -311,6 +311,20 @@ All colors MUST be HSL.
   font-size: 1.35rem;
 }
 
+.publication-canvas .latex-publication .publication-version-note {
+  margin-block: 0 2rem;
+  padding: 0.9rem 1.2rem;
+  border-left: 3px solid hsl(var(--primary));
+  background: hsl(var(--primary) / 5%);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.publication-canvas.project-page .latex-publication .publication-figure > img[src="/work/platonic-fisher-atlas/architecture.svg"] {
+  width: min(100%, 30rem);
+  margin-inline: auto;
+}
+
 /* Figures: transparent plates with a thin border, captions in small muted type */
 .publication-canvas .latex-publication .publication-figure {
   margin: 2.5rem 0;

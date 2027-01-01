@@ -1,0 +1,58 @@
+%---
+% slug: platonic-fisher-atlas
+% title: Platonic Fisher Atlases Enable Novel Applications of the Platonic Representation Hypothesis
+% category: research
+% eyebrow: PARAMETER SENSITIVITY
+% summary: We use a smaller model's hidden states to estimate the empirical Fisher of a larger model. The resulting scores guide pruning, sparse fine-tuning and model merging in language models, but pruning with them substantially reduces accuracy in vision.
+% author: Davide Wiest, Ahanaf Hasan Ariq
+% draft: false
+% date: 2026-12-31
+% rank: 0.85
+% cover_image: /work/covers/platonic-fisher-atlas.svg
+% citation: |
+%   @misc{wiest2026platonic,
+%     author = {Wiest, Davide and Ariq, Ahanaf Hasan},
+%     title  = {Platonic Fisher Atlases Enable Novel Applications
+%               of the Platonic Representation Hypothesis},
+%     year   = {2026},
+%     note   = {Preprint},
+%     url    = {https://axym.org/work/platonic-fisher-atlas/platonic-fisher-atlas.pdf}
+%   }
+%---
+\documentclass[11pt]{article}
+\usepackage{publication-web}
+\begin{document}
+
+\publicationtitle{Platonic Fisher Atlases Enable Novel Applications of the Platonic Representation Hypothesis}
+\publicationauthors{Davide Wiest\textsuperscript{1,2}, Ahanaf Hasan Ariq\textsuperscript{3}}
+\publicationaffiliations{\textsuperscript{1}Department of Computer Science, TU Darmstadt; \textsuperscript{2}Axym Labs; \textsuperscript{3}Daffodil International School}
+
+\begin{publicationhead}
+\makepublicationtitle
+\end{publicationhead}
+
+\publicationfigure[0.6\linewidth]
+  {figures/platonic-fisher-atlas.png}{/work/platonic-fisher-atlas/architecture.svg}
+  {An affine map takes hidden states from three neighboring donor layers to the input of a target feedforward layer. The product of each feature's mean activation energy and its calibration coefficient estimates its diagonal empirical Fisher entry.}
+  {Transfer from Qwen3.5-0.8B to Qwen3.5-4B. We fit the maps and calibration coefficients once on generic data. On a new task, the smaller model supplies the hidden states used to reconstruct feature activations in each layer of the larger model.}
+
+\begin{publicationsummary}
+\publicationsummarypart{Motivation}{The Platonic Representation Hypothesis posits that independently trained models converge toward a shared representation of the data. We investigate whether this alignment allows us to transfer the empirical Fisher (EF) across models for use in a range of interventions.}
+\publicationsummarypart{Method}{We introduce the \emph{Platonic Fisher Atlas} (PFA), which uses a smaller model's representations to estimate how sensitive a larger model's loss is to changes in individual feedforward features. For each feature, PFA combines an estimate of its activation energy on the task with a calibration factor fitted to the larger model's gradients on generic data.}
+\publicationsummarypart{Transfer}{In two language model pairs, feature activations transfer more accurately than backpropagated error directions in every layer.}
+\publicationsummarypart{Language}{Across ten language tasks, PFA reduces mean loss relative to task-independent scores in three applications of the EF, namely structured pruning, sparse fine-tuning and model merging. After pruning $30\%$ of features, mean loss differs by only $0.005$ nats between PFA and direct EF.}
+\publicationsummarypart{Vision}{In vision, PFA and generic scores yield similar errors in relative feature sensitivity, yet pruning with PFA substantially reduces classification accuracy.}
+\publicationsummarypart{Implication}{Shared representations can thus guide interventions in a larger model even when its gradients on the task examples are unavailable for scoring.}
+\end{publicationsummary}
+
+\publicationdocs[Preprint (PDF)]{/work/platonic-fisher-atlas/platonic-fisher-atlas.pdf}
+\publicationlink[github]{https://github.com/Axym-Labs/platonic-fisher-atlas}{Code}
+\publicationprojectpage[Earlier research update]{/work/fisher-from-a-small-model/}
+\publicationcorrespondence{dw@axym.org}
+\makepublicationlinks
+
+\section{Which features does pruning remove?}
+
+The effect of pruning depends on the sensitivity of the features at the bottom of the ranking. We measured their share of the total diagonal EF on an independent sample from each task. In language, features selected for removal accounted for 8.5\% of the total with PFA and 13.4\% with task-independent scores. On CIFAR-100, the ordering reversed. PFA removed features accounting for 12.7\% of the total, over three times the 3.8\% removed with task-independent scores. The largest differences in the vision models occurred near the output.
+
+\end{document}

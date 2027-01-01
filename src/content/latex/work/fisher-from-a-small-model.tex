@@ -24,6 +24,19 @@
 \makepublicationtitle
 \end{publicationhead}
 
+\ifdefined\HCode
+  \ifvmode\IgnorePar\fi\EndP
+  \HCode{<aside class="publication-version-note">}%
+\else
+  \begin{quote}
+\fi
+\textbf{Newer version.} The \href{/work/platonic-fisher-atlas/}{Platonic Fisher Atlas preprint} revises the estimator and extends the original Qwen3 experiments to Qwen3.5 and DINOv3.
+\ifdefined\HCode
+  \HCode{</aside>}\ShowPar
+\else
+  \end{quote}
+\fi
+
 We estimate the Fisher information of a large language model on a set of texts without running the large model on these texts. A much smaller model reads them instead: for Qwen3-4B this is Qwen3-0.6B, which is about seven times smaller \cite{qwen3}. The estimator builds on the platonic representation hypothesis \cite{prh}. Because the hidden states of two language models agree up to a linear map, the small model's states can stand in for those of the large model, and they determine the part of the Fisher that depends on the texts. To our knowledge, this is the first estimate of a model's Fisher that is obtained from a different, smaller model.
 
 On sets of 64 texts from ten corpora, the estimate has a rank correlation of 0.68 with the exact Fisher of Qwen3-4B over its 350,208 MLP features, compared with 0.48 for a generic Fisher of the large model and 0.81 for the exact Fisher of a second sample of the task. From four texts or fewer it is closer to the Fisher of the task than the exact Fisher of those texts. Fisher methods that use it in place of the exact Fisher keep most of their effect: 89\% of the gain of a Fisher mask in sparse fine-tuning, 83\% to 97\% of the forgetting in unlearning, and 73\% of what Fisher merging adds to plain averaging.
